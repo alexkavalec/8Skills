@@ -31,6 +31,7 @@ two or three sentences. Rendered shots are kept in .work/ and only redone when t
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -86,7 +87,7 @@ def render_shot(reel_dir, work, k, shot, dur):
         print(f'shot {k} ({skill}): unchanged, kept', flush=True)
         return mp4
     print(f'shot {k} ({skill}): rendering {dur:.1f} s ...', flush=True)
-    r = subprocess.run([sys.executable, str(builder), str(spec_path)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(builder), str(spec_path)], capture_output=True, text=True, env={**os.environ, 'NO_OUTRO': '1'})
     if not mp4.exists():
         sys.exit(f'shot {k} ({skill}) failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}')
     key.write_text(h.hexdigest())
@@ -185,6 +186,7 @@ def main():
             events.append({**ev, 't': steps[k]['start'] + float(ev['t'])})
     sfx = anim.make_sfx(events, voice['total'] + .9, work / 'sfx' / 'sfx.wav') if events else None
     anim.run([anim.voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out] + ([sfx] if sfx else []))
+    anim.add_outro(out, reel)
     anim.sheet(out, out.with_suffix('.sheet.jpg'), 8)
     print(f'done: {out}  ({voice["total"] + .9:.1f} s, {len(mp4s)} shots)')
 
