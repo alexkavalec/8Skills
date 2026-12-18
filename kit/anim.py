@@ -23,6 +23,9 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 HYPERFRAMES = 'hyperframes@0.8.34'
 W, H, FPS = 1080, 1920, 30
+for _var in ('PUPPETEER_EXECUTABLE_PATH', 'PRODUCER_HEADLESS_SHELL_PATH'):      # use the Chromium a cloud session already has
+    if not os.environ.get(_var) and os.access('/opt/pw-browsers/chromium', os.X_OK):
+        os.environ[_var] = '/opt/pw-browsers/chromium'
 SAFE_TOP, SAFE_BOTTOM, SAFE_SIDE = 220, 1500, 100      # Instagram covers the top ~220 px and the bottom ~420 px
 
 

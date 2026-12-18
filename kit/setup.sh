@@ -51,6 +51,12 @@ say "installing three.js and Playwright into kit/node_modules"
 
 # Playwright's own installer can hang while unzipping on new Node releases (the download finishes, the unzip never does).
 # So download and unzip each browser here, then write the marker Playwright looks for; its installer then has nothing left to do.
+# A Chromium that is already installed (cloud sessions ship one) is used as it is: nothing to download.
+SYS_CHROMIUM=""
+for c in "${PUPPETEER_EXECUTABLE_PATH:-}" /opt/pw-browsers/chromium; do
+  if [ -n "$c" ] && [ -x "$c" ]; then SYS_CHROMIUM="$c"; break; fi
+done
+if [ -n "$SYS_CHROMIUM" ]; then say "using the Chromium already installed at $SYS_CHROMIUM"; else
 say "installing Playwright's Chromium (the /zach-d-films and /stick-figure engines render with it)"
 unzip_to() {  # unzip_to <zip> <dir>
   if command -v ditto >/dev/null; then ditto -x -k "$1" "$2"
@@ -79,11 +85,15 @@ install_browsers() {
 }
 install_browsers || echo "  could not unzip the browsers here; handing over to Playwright's installer"
 (cd "$KIT" && npx --yes playwright install chromium >/dev/null)
+fi
 
 mkdir -p "$KIT/vendor"
 if [ ! -s "$KIT/vendor/gsap.min.js" ]; then
   say "fetching GSAP"
-  fetch "$KIT/vendor/gsap.min.js" https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js
+  fetch "$KIT/vendor/gsap.min.js" https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js || {
+    # the CDN is blocked on some networks: the same file ships in the npm package
+    (cd "$TMP" && npm pack gsap@3.12.5 --silent >/dev/null && tar xzf gsap-3.12.5.tgz && cp package/dist/gsap.min.js "$KIT/vendor/gsap.min.js")
+  }
 fi
 
 say "warming up HyperFrames (first run downloads it)"
