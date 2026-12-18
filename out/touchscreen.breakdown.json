@@ -1,0 +1,7 @@
+{
+  "title": "Touchscreen", "subtitle": "How it works",
+  "labels": [["Cover glass", "your finger lands here"], ["Display + sensor", "pixels under an e-grid"], ["Frame", "holds it all flat"],
+             ["Touch chip", "finds your finger"], ["Battery", "powers every scan"], ["Back glass", "seals it in"]],
+  "time": "9:41", "date": "Saturday 1 November", "accent": "#F08A5D",
+  "out": "touchscreen.mp4"
+}
