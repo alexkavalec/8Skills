@@ -35,7 +35,7 @@ Needs ffmpeg and Node. The voice is free and runs on this computer (about 1 GB, 
 ```json
 {
   "voice": ["Small steps feel like nothing.", "A penny, doubled every day... looks harmless.", "By day thirty, it's over five million dollars."],
-  "voice_name": "af_heart", "voice_speed": 1.0,
+  "voice_name": "am_michael", "voice_speed": 1.0,
   "transition": 0.5,
   "shots": [
     {"skill": "dan-koe", "lines": [0], "spec": {}},
@@ -47,7 +47,7 @@ Needs ffmpeg and Node. The voice is free and runs on this computer (about 1 GB, 
 ```
 - **`voice`**: the whole script, one entry per sentence.
 - **`shots`**: in script order; `"lines"` starts at the sentence a shot comes in on (the first shot starts at 0) and it stays until the next shot comes in. `"skill"` is any skill that has a `build.py` (not `/stick-figure` or `/zach-d-films`, which are whole reels already).
-- **`voice_name`**: `af_heart` (default, the best-rated Kokoro voice), `af_bella`, `am_fenrir`, `am_michael`, `bf_emma`, `bm_george` and others. The female `af_` voices are the cleanest; the male ones are a little rougher.
+- **`voice_name`**: `am_michael` (default, a male voice; the user prefers a guy's voice), `am_fenrir`, `am_puck`, or female `af_heart`, `af_bella`. Keep it male unless asked.
 
 ## Taste
 - The voice sells it: plain, specific, one claim per sentence, no filler openers ("Did you know").

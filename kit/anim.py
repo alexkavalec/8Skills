@@ -146,7 +146,7 @@ def make_voice(spec, work_root):
             (isinstance(x, str) and x.strip()) or (isinstance(x, dict) and str(x.get('text', '')).strip()) for x in lines):
         sys.exit('spec: "voice" must be a list of sentences (or {"text", "speed", "pause"} objects), '
                  'e.g. ["Your touch changes a field.", "The chip finds it."]')
-    name, speed = spec.get('voice_name', 'af_heart'), float(spec.get('voice_speed', 1.0))
+    name, speed = spec.get('voice_name', 'am_michael'), float(spec.get('voice_speed', 1.0))
     d = work_root / 'voice'
     key = hashlib.sha1(json.dumps([lines, name, speed, (KIT / 'narrate.py').read_text()]).encode()).hexdigest()
     if not ((d / 'voice.json').exists() and (d / 'key').exists() and (d / 'key').read_text() == key):

@@ -40,7 +40,7 @@ def plain(text):
     return re.sub(r'\s+', ' ', t).strip()
 
 
-def synth(lines, outdir, voice='af_heart', speed=1.0):
+def synth(lines, outdir, voice='am_michael', speed=1.0):
     import numpy as np
     import soundfile as sf
     import espeakng_loader
@@ -205,7 +205,7 @@ def mux(video, voice_json, wav, out, sfx=None):
 def main():
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == 'synth':
-        synth(json.load(open(a[1])), a[2], a[3] if len(a) > 3 else 'af_heart', float(a[4]) if len(a) > 4 else 1.0)
+        synth(json.load(open(a[1])), a[2], a[3] if len(a) > 3 else 'am_michael', float(a[4]) if len(a) > 4 else 1.0)
     elif len(a) in (5, 6) and a[0] == 'mux':
         mux(a[1], a[2], a[3], a[4], a[5] if len(a) == 6 else None)
     else:

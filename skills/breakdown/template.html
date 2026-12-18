@@ -290,9 +290,15 @@ function renderAt(t) {
   const partW = parts.map((_, pi) => Math.max(0, ...L.map(([n, tt, ss, p2], j) => p2 === pi ? awL[j] : 0)));
   const fwAll = Math.max(0, ...awL);
   parts.forEach((p, i) => {
-    p.position.y += .55 * partW[i]; p.rotation.y = THREE.MathUtils.degToRad(9 * partW[i]);
-    const dim = 1 - .72 * fwAll * (1 - partW[i]);
-    MATS[i].forEach(({ m, o, t: tr, d }) => { m.opacity = o * dim; m.transparent = tr || dim < .999; m.depthWrite = dim < .999 ? false : d; });
+    p.position.y += .9 * partW[i]; p.rotation.y = THREE.MathUtils.degToRad(9 * partW[i]);
+    // the part being explained must be seen clearly: whatever sits ABOVE it in the stack all but disappears, the rest ghosts back
+    const aboveW = Math.min(1, L.reduce((acc, [n, tt, ss, p2], j) => acc + (parts[p2].userData.y1 < p.userData.y1 ? awL[j] : 0), 0));
+    const dim = 1 - (1 - partW[i]) * (.55 * fwAll + .4 * aboveW);
+    MATS[i].forEach(({ m, o, t: tr, d }) => {
+      const tn = tr || dim < .999;
+      if (m.transparent !== tn) { m.transparent = tn; m.needsUpdate = true; }     // an opaque material's shader ignores opacity until it is rebuilt
+      m.opacity = o * dim; m.depthWrite = dim < .999 ? false : d;
+    });
   });
   // transitions: a flash as the phone comes apart, an accent sweep across the frame at every new section
   flashEl.style.opacity = V ? Math.max(0, .5 * Math.sin(Math.PI * clamp((t - T_EX + .05) / .5, 0, 1))) : 0;
@@ -315,7 +321,7 @@ function renderAt(t) {
     else m.material.opacity = t > T_EX + 1.0 ? (.65 + .25 * Math.sin(t * 7)) * vis * live : 0;
   });
   const look = new THREE.Vector3(0, (.4 + 2.5 * ex) * (1 - fw) + fy * fw, 0);
-  const dist = (46 + 9 * ex) * (1 - .16 * fw), el = THREE.MathUtils.degToRad(34 - 8 * ex);
+  const dist = (46 + 9 * ex) * (1 - .16 * fw), el = THREE.MathUtils.degToRad(34 - 8 * ex + 12 * fw);
   camera.position.set(look.x + dist * Math.cos(el) * .22, look.y + dist * Math.sin(el), look.z + dist * Math.cos(el));
   camera.lookAt(look.x, look.y, look.z);
   camera.updateMatrixWorld(); phone.updateMatrixWorld(true);
@@ -351,6 +357,7 @@ renderAt(3.4);
   const over = Math.max(0, prev - 1440); LY = out.map(y => Math.max(400, y - over));
   order.forEach(([y, i], k) => { labEls[i].querySelector('.n').textContent = String(k + 1).padStart(2, '0'); });
 }
+window.__bd = { parts, MATS, L };
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);
 built(true);
