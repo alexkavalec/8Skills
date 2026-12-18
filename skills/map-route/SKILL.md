@@ -51,3 +51,8 @@ The route shape is fixed: up, right, up, right, ending at the pin. To change it,
 ## Taste
 - Short, real-sounding names. The destination card holds about 26 characters.
 - Keep it calm: one route, one pin, no extra arrows or callouts.
+
+## Make it fit the idea, and give it a voice
+- **Fit the scene to the idea.** The built-in scene is a starting point, not the answer. When the user's idea is not what the template shows, copy `"$SKILL_DIR/template.html"` next to the spec, change what is drawn and said (not just the words), and set `"template": "template.html"` in the spec. Do not hand over the stock scene with new labels on it.
+- **Voice and captions.** Add `"voice": ["Hook.", "One short sentence per beat.", ...]` to the spec: 7 to 10 sentences of about 2 to 3 seconds, the first one a hook. `build.py` records them with the free voice, burns in black-box captions in the lower third and returns an mp4 with sound, as long as the voice. Run `bash "$KIT/setup.sh" --voice` once first (about 1 GB, on your computer, no API key). A template can pace its scenes to the sentences with `SPEC._voice.lines[i].start` and `.dur` (seconds); one that does not simply holds its last frame, so keep the voice short for it. Optional: `"voice_name"` (default `am_michael`) and `"voice_speed"` (default `1.08`).
+- 3D scenes render at about one second per frame, so a 25-second narrated reel takes 10 minutes or more. Say so before you start.

@@ -4,10 +4,15 @@
 A builder fills a skill's template.html with its spec and renders it with HyperFrames:
     anim.build(template, defaults, duration=lambda spec: 4.0, three=False)
 
+Add  "voice": ["Sentence one.", "Sentence two."]  to any spec for a narrated reel: the free voice reads it, captions
+are burned in (black box, lower third) and the video runs as long as the voice. A template that wants its scenes
+paced to the voice reads SPEC._voice.lines[i].start / .dur (seconds); the others simply hold their last frame.
+
 From the command line:
     python3 kit/anim.py sheet <video.mp4> <out.jpg> [n]     # contact sheet; the red frame is Instagram's safe area
     python3 kit/anim.py still <video.mp4> <t> <out.jpg>     # one frame
 """
+import hashlib
 import json
 import os
 import shutil
@@ -53,7 +58,7 @@ def load_spec(path, defaults):
     spec = json.loads(Path(path).read_text(encoding='utf-8'))
     for k, v in defaults.items():
         spec.setdefault(k, v)
-    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template'})
+    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template', 'voice', 'voice_name', 'voice_speed'})
     if unknown:
         print(f'note: ignoring unknown spec fields: {", ".join(unknown)}')
     return spec
@@ -121,11 +126,35 @@ def still(video, t, out):
     run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', video, '-frames:v', '1', out])
 
 
+def voice_python():
+    for rel in ('.venv/bin/python', '.venv/Scripts/python.exe'):
+        if (KIT / rel).exists():
+            return KIT / rel
+    sys.exit(f'the voice is not set up: run  bash "{KIT}/setup.sh" --voice  once (about 1 GB), then build again')
+
+
+def make_voice(spec, work_root):
+    """spec["voice"] -> voice/vo.wav + voice/voice.json (cached while the lines stay the same); returns (dir, voice dict)"""
+    lines = spec['voice']
+    if not isinstance(lines, list) or not lines or not all(isinstance(x, str) and x.strip() for x in lines):
+        sys.exit('spec: "voice" must be a list of sentences, e.g. ["Your touch changes a field.", "The chip finds it."]')
+    name, speed = spec.get('voice_name', 'am_michael'), float(spec.get('voice_speed', 1.08))
+    d = work_root / 'voice'
+    key = hashlib.sha1(json.dumps([lines, name, speed]).encode()).hexdigest()
+    if not ((d / 'voice.json').exists() and (d / 'key').exists() and (d / 'key').read_text() == key):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'lines.json').write_text(json.dumps(lines), encoding='utf-8')
+        print('recording the voiceover ...', flush=True)
+        run([voice_python(), KIT / 'narrate.py', 'synth', d / 'lines.json', d, name, speed])
+        (d / 'key').write_text(key)
+    return d, json.loads((d / 'voice.json').read_text(encoding='utf-8'))
+
+
 def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None):
     """the whole builder CLI:  build.py <spec.json> [--snap 1.5,3.2]  ->  <spec>.mp4 + <spec>.sheet.jpg"""
     args = sys.argv[1:]
     if not args or args[0] in ('-h', '--help'):
-        sys.exit(f'usage: {Path(sys.argv[0]).name} <spec.json> [--snap 1.5,3.2]')
+        sys.exit(f'usage: {Path(sys.argv[0]).name} <spec.json> [--snap 1.5,3.2] [--remux]')
     spec_path = Path(args[0]).resolve()
     snap = None
     if '--snap' in args:
@@ -141,11 +170,22 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     if spec.get('template'):                      # a customised copy of the skill's template, next to the spec
         template = (spec_path.parent / spec['template']).resolve()
     work = spec_path.parent / '.work' / out.stem
+    vdir = voice = None
+    if spec.get('voice'):
+        vdir, voice = make_voice(spec, spec_path.parent / '.work' / (out.stem + '-voice'))
+        spec['_voice'] = voice
+        dur = max(dur, voice['total'] + 0.9)
     prepare(template, spec, dur, work, three)
     if snap:
         snapshots(work, snap, out.with_suffix('.snaps'))
         return
-    render(work, out)
+    if voice:
+        silent = work.parent / (out.stem + '.silent.mp4')      # kept: `--remux` redoes captions and sound without a render
+        if '--remux' not in args or not silent.exists():
+            render(work, silent)
+        run([voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out])
+    else:
+        render(work, out)
     sh = out.with_suffix('.sheet.jpg')
     sheet(out, sh)
     print(f'done: {out}\nsheet: {sh}')

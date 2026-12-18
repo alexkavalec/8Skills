@@ -1,7 +1,17 @@
 {
   "title": "Touchscreen", "subtitle": "How it works",
-  "labels": [["Cover glass", "your finger lands here"], ["Display + sensor", "pixels under an e-grid"], ["Frame", "holds it all flat"],
+  "sensor": true,
+  "labels": [["Cover glass", "your finger lands here"], ["Sensor grid", "invisible wires"], ["Display", "draws, never feels"], ["Frame", "holds it all flat"],
              ["Touch chip", "finds your finger"], ["Battery", "powers every scan"], ["Back glass", "seals it in"]],
+  "voice": ["Your screen can feel your finger. Here's how.",
+            "Glass on top. Your finger never touches electronics.",
+            "Under it, a grid of invisible wires.",
+            "The display only draws. It can't feel a thing.",
+            "The frame keeps it all flat.",
+            "A chip pings every wire, hundreds of times a second.",
+            "The battery pays for all that scanning.",
+            "Back glass seals it in.",
+            "Your finger steals a little charge. The chip spots where, and that's your tap."],
   "time": "9:41", "date": "Saturday 1 November", "accent": "#F08A5D",
   "out": "touchscreen.mp4"
 }

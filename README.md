@@ -37,14 +37,16 @@ cd ~/claude-animation-skills && ./install.sh
 Then open Claude Code anywhere and type a skill's name with your idea.
 
 - **Update:** `git pull && ./install.sh`
-- **Voice:** `/stick-figure` and `/zach-3d-films` need a free voice and word timings. They run on your computer with no API key. Run `./install.sh --voice` once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own `python3` is 3.9, so run `brew install python@3.12` if you have nothing newer, and the setup finds it.
+- **Voice on any skill:** ask for a narrated reel ("with a voiceover") and Claude adds a `voice` script to the spec; `build.py` records it, burns in black-box captions and returns an mp4 with sound. It uses the same free voice, so run `./install.sh --voice` once. The skills also fit the scene to your idea instead of reusing the stock one.
+- **In this repo:** `.claude/skills/` links every skill, so `/breakdown`, `/minecraft` ... work in a Claude Code session opened here without installing anything (the voice setup and ffmpeg/Node are still needed).
+- **Voice (the two explainer skills):** `/stick-figure` and `/zach-3d-films` need a free voice and word timings. They run on your computer with no API key. Run `./install.sh --voice` once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own `python3` is 3.9, so run `brew install python@3.12` if you have nothing newer, and the setup finds it.
 - **Windows:** `/zach-d-films` has its own PowerShell setup (`kit\setup.ps1`, see the "On Windows" section of its `SKILL.md`), and the older quick skills have been run from Git Bash. The rest is only tested on macOS and Linux.
 - **Slow downloads:** if IPv6 stalls on your network, the setup switches to IPv4 by itself. `ANIM_IPV4=1 ./install.sh` forces it.
 - **As a plugin:** run `/plugin marketplace add artemnovitckii/claude-animation-skills`, then `/plugin install animation-skills@claude-animation-skills`. The names get a prefix (`/animation-skills:graph`). The git clone above is the route tested end to end.
 
 ## What to expect
 
-- **Most skills are quick.** You get an mp4 (1080x1920, 30 fps, no sound) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes.
+- **Most skills are quick.** You get an mp4 (1080x1920, 30 fps, silent unless you ask for a voice) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes.
 - **The new five come with a kit of parts:** people, cars, rooms, worlds and paper, listed in each `SKILL.md`. Changing the words is quick. For your own story, Claude keeps the kit and writes a new scene, so plan on a few rounds.
 - **`/stick-figure` and `/zach-3d-films` are full explainer reels** with a script, a voiceover and timed captions. Plan on a working session, not one command.
 
