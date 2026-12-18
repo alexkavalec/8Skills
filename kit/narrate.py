@@ -4,16 +4,16 @@
     narrate.py synth <lines.json> <outdir> [voice] [speed]
         lines.json is a list of sentences. Writes <outdir>/vo.wav and <outdir>/voice.json:
         {"total": s, "lines": [{"text", "start", "dur"}], "words": [{"w", "s", "e"}]}
-    narrate.py mux <silent.mp4> <voice.json> <vo.wav> <out.mp4>
-        burns black-box captions (a few words at a time, in the lower third, clear of Instagram's UI)
-        and adds the voiceover.
+    narrate.py mux <silent.mp4> <voice.json|-> <vo.wav|-> <out.mp4> [sfx.wav]
+        burns black-box captions (a few words at a time, in the lower third, clear of Instagram's UI),
+        adds the voiceover and mixes in sound effects made by kit/sfx.py.
 
-Delivery. Each entry of "voice" is a sentence or an object {"text", "speed", "voice", "pause"}. In the text:
-    *word*   stress it: said slower and a little louder, with a breath around it
-    |        a short pause (0.35 s);   ...  a long one (0.6 s)
-    : ; —    pause where they stand (0.3 s)
-Without markup the pace still moves: questions are a touch slower and get a longer beat after, the hook is brisker,
-the last line lands slower. Pauses follow the punctuation, and a pause is kept after a sentence so each one can land.
+Delivery. Each entry of "voice" is a sentence or an object {"text", "speed", "voice", "pause"}.
+Every sentence is spoken in one piece, so its intonation stays natural: write it the way it should be said, with
+commas, colons and "..." where a speaker would pause (the voice follows punctuation). Between sentences there is a
+breath that follows the end mark (longer after a question and after the hook). "speed" (about 0.9 to 1.1) and "pause"
+(seconds after the sentence) override that for one sentence. Do not cut a sentence into pieces or pitch-shift words:
+that is what makes a voice crack.
 
 anim.build calls both for you when a spec has a "voice" list, so you rarely run this by hand.
 """
@@ -26,44 +26,21 @@ import sys
 import tempfile
 
 KIT = os.path.dirname(os.path.realpath(__file__))
-LIFT_ST = 2.5      # semitones a stressed word is raised
 GAP = 0.14          # seconds of air between sentences
 LEAD = 0.45         # silence before the first word, so the picture starts first
 TAIL = 0.9          # picture left running after the last word
 
 
-PAUSE = {'|': .35, '…': .6, '—': .3, ':': .3, ';': .3}
-SENT_GAP = {'.': .28, '?': .48, '!': .34}
-
-
-def parse(text):
-    """-> [(segment text, stressed, pause after)]; markup in the module docstring"""
-    text = text.replace('...', '…')
-    parts = [p for p in re.split(r'(\*[^*]+\*|\||…|—|:|;)', text) if p and p.strip()]
-    segs = []
-    for p in parts:
-        p = p.strip()
-        if p.startswith('*') and p.endswith('*') and len(p) > 2:
-            segs.append([p[1:-1], True, .07])
-        elif p in PAUSE:
-            if segs:
-                segs[-1][2] = max(segs[-1][2], PAUSE[p])
-                if p in (':', ';') and not segs[-1][0].endswith((':', ';')):
-                    segs[-1][0] += p
-        else:
-            segs.append([p, False, 0.0])
-    for k in range(len(segs) - 1):                      # a breath before a stressed word
-        if segs[k + 1][1]:
-            segs[k][2] = max(segs[k][2], .09)
-    return segs
+SENT_GAP = {'.': .30, '?': .50, '!': .36}
+FADE = .006         # seconds faded at each end of a sentence, so joins never click
 
 
 def plain(text):
-    t = text.replace('*', '').replace('|', ' ').replace('...', ' ').replace('…', ' ').replace('—', ' ')
+    t = text.replace('*', '').replace('|', ',').replace('—', ',')
     return re.sub(r'\s+', ' ', t).strip()
 
 
-def synth(lines, outdir, voice='am_michael', speed=1.04):
+def synth(lines, outdir, voice='af_heart', speed=1.0):
     import numpy as np
     import soundfile as sf
     import espeakng_loader
@@ -82,49 +59,27 @@ def synth(lines, outdir, voice='am_michael', speed=1.04):
     k = Kokoro(os.path.join(models, 'kokoro-v1.0.onnx'), os.path.join(models, 'voices-v1.0.bin'),
                espeak_config=EspeakConfig(lib_path=espeakng_loader.get_library_path(), data_path=data))
     os.makedirs(outdir, exist_ok=True)
-
-    def trim(x):
-        idx = np.where(np.abs(x) > 0.01)[0]
-        return x[max(0, idx[0] - int(.02 * sr)): idx[-1] + int(.05 * sr)] if len(idx) else x
-
     sr = 24000
-    out, meta, t = [], [], LEAD
-    out.append(np.zeros(int(LEAD * sr), dtype=np.float32))
+    out, meta, t = [np.zeros(int(LEAD * sr), dtype=np.float32)], [], LEAD
     n = len(lines)
     for li, item in enumerate(lines):
         o = item if isinstance(item, dict) else {'text': item}
-        text = o['text']
-        end = text.rstrip('*" )').rstrip()[-1:] or '.'
-        sp = float(o.get('speed', 0)) or speed
-        if 'speed' not in o:                                    # let the pace follow the sentence
-            if end == '?':
-                sp *= .95
-            elif li == 0:
-                sp *= 1.03
-            elif li == n - 1:
-                sp *= .93
-        v = o.get('voice', voice)
-        start = t
-        segs = parse(text)
-        for si, (seg, stressed, pause) in enumerate(segs):
-            if stressed:                    # slower, louder and a few semitones up: resampled playback raises the pitch
-                from math import gcd
-                from scipy.signal import resample_poly
-                r = 2 ** (LIFT_ST / 12)
-                x, sr = k.create(seg, voice=v, speed=sp * .9 / r, lang='en-us')
-                num = int(round(r * 100)); g = gcd(num, 100)
-                x = resample_poly(trim(x), 100 // g, num // g).astype(np.float32)
-                x = np.clip(x * 1.2, -1, 1)
-            else:
-                x, sr = k.create(seg, voice=v, speed=sp, lang='en-us')
-                x = trim(x)
-            last = si == len(segs) - 1
-            gap = 0.0 if last else pause
-            out += [x, np.zeros(int(gap * sr), dtype=x.dtype)]
-            t += len(x) / sr + gap
-        meta.append({'text': plain(text), 'start': round(start, 3), 'dur': round(t - start, 3)})
+        text = plain(o['text'])
+        end = text.rstrip('"\') ').rstrip()[-1:] or '.'
+        sp = float(o['speed']) if o.get('speed') else speed
+        if 'speed' not in o:                                    # a little life: the pace follows the sentence
+            sp *= .97 if end == '?' else (1.02 if li == 0 else (.96 if li == n - 1 else 1.0))
+        x, sr = k.create(text, voice=o.get('voice', voice), speed=sp, lang='en-us')
+        idx = np.where(np.abs(x) > 0.008)[0]
+        x = x[max(0, idx[0] - int(.015 * sr)): idx[-1] + int(.06 * sr)].astype(np.float32) if len(idx) else x.astype(np.float32)
+        f = int(FADE * sr)
+        x[:f] *= np.linspace(0, 1, f)
+        x[-f:] *= np.linspace(1, 0, f)
+        meta.append({'text': text, 'start': round(t, 3), 'dur': round(len(x) / sr, 3)})
+        out.append(x)
+        t += len(x) / sr
         if li < n - 1:                                          # the breath between sentences
-            gap = float(o['pause']) if 'pause' in o else SENT_GAP.get(end, .28) + (.12 if li == 0 else 0)
+            gap = float(o['pause']) if 'pause' in o else SENT_GAP.get(end, .30) + (.12 if li == 0 else 0)
             out.append(np.zeros(int(gap * sr), dtype=np.float32))
             t += gap
     vo = np.concatenate(out)
@@ -212,31 +167,47 @@ def find_fonts_dir():
     return None
 
 
-def mux(video, voice_json, wav, out):
-    voice = json.load(open(voice_json))
-    work = tempfile.mkdtemp(prefix='narrate-')
-    ass = os.path.join(work, 'cap.ass')
-    write_ass(voice, ass)
-    style = ''
-    fd = find_fonts_dir()
-    if fd:
-        style += f":fontsdir='{fd}'"
-    esc = ass.replace('\\', '/').replace(':', '\\:')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav,
-                    '-vf', f"subtitles='{esc}'{style}", '-map', '0:v', '-map', '1:a',
-                    '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2,loudnorm=I=-16:TP=-1.5:LRA=11,apad', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out],
-                   check=True)
-    shutil.rmtree(work, ignore_errors=True)
+def mux(video, voice_json, wav, out, sfx=None):
+    """captions + voiceover (+ sound effects) onto a silent video. voice_json / wav may be '-' for a reel with effects only"""
+    have_voice = voice_json not in (None, '-')
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', video]
+    work = None
+    if have_voice:
+        voice = json.load(open(voice_json))
+        work = tempfile.mkdtemp(prefix='narrate-')
+        ass = os.path.join(work, 'cap.ass')
+        write_ass(voice, ass)
+        fd = find_fonts_dir()
+        esc = ass.replace('\\', '/').replace(':', '\\:')
+        vf = f"subtitles='{esc}'" + (f":fontsdir='{fd}'" if fd else '')
+        cmd += ['-i', wav]
+    if sfx:
+        cmd += ['-i', sfx]
+    vchain = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2'
+    fin = 'loudnorm=I=-16:TP=-1.5:LRA=11,apad'
+    if have_voice and sfx:           # effects sit well under the voice
+        fc = f'[1:a]{vchain}[v];[2:a]volume=-8dB[s];[v][s]amix=inputs=2:duration=longest:normalize=0,{fin}[a]'
+    elif have_voice:
+        fc = f'[1:a]{vchain},{fin}[a]'
+    elif sfx:
+        fc = f'[1:a]{fin}[a]'
+    else:
+        sys.exit('mux: nothing to add (no voice and no effects)')
+    cmd += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]']
+    cmd += ['-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p'] if have_voice else ['-c:v', 'copy']
+    cmd += ['-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]
+    subprocess.run(cmd, check=True)
+    if work:
+        shutil.rmtree(work, ignore_errors=True)
     print(f'wrote {out}')
 
 
 def main():
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == 'synth':
-        synth(json.load(open(a[1])), a[2], a[3] if len(a) > 3 else 'am_michael', float(a[4]) if len(a) > 4 else 1.04)
-    elif len(a) == 5 and a[0] == 'mux':
-        mux(a[1], a[2], a[3], a[4])
+        synth(json.load(open(a[1])), a[2], a[3] if len(a) > 3 else 'af_heart', float(a[4]) if len(a) > 4 else 1.0)
+    elif len(a) in (5, 6) and a[0] == 'mux':
+        mux(a[1], a[2], a[3], a[4], a[5] if len(a) == 6 else None)
     else:
         sys.exit(__doc__)
 

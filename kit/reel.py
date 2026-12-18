@@ -13,8 +13,10 @@ reel.json:
     {"skill": "graph", "lines": [2, 3], "spec": {...}, "transition": "wipeleft", "template": "my-graph.html"},
     ...
   ],
+  "sfx": true,                                                           # a whoosh on every cut (default); false = none
   "out": "my-reel.mp4"
 }
+A shot may carry "sfx": [{"t": 1.5, "name": "impact"}] (t counts from the start of that shot; names: kit/sfx.py).
 - "lines": the sentences each shot is on screen for: the first number is where the shot starts. Shots go in script order.
 - "spec": exactly what you would put in that skill's spec file ("template": a customised copy, relative to reel.json).
 - "transition": how this shot is entered, an ffmpeg xfade name (fade, wipeleft, wiperight, slideup, slidedown, circleopen,
@@ -120,7 +122,15 @@ def main():
     silent = work / 'silent.mp4'
     print('cutting the shots together ...', flush=True)
     stitch(mp4s, steps, T, reel['shots'], silent)
-    anim.run([anim.voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out])
+    events = []
+    if reel.get('sfx', True):
+        for k, st in enumerate(steps[:-1]):                       # a swoosh as each cut goes through
+            events.append({'t': st['off'] + T * .15, 'name': 'swipe' if (reel['shots'][k + 1].get('transition') or ROTATE[k % len(ROTATE)]).startswith(('slide', 'wipe')) else 'whoosh', 'gain': -2})
+    for k, sh in enumerate(reel['shots']):
+        for ev in sh.get('sfx', []):
+            events.append({**ev, 't': steps[k]['start'] + float(ev['t'])})
+    sfx = anim.make_sfx(events, voice['total'] + .9, work / 'sfx' / 'sfx.wav') if events else None
+    anim.run([anim.voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out] + ([sfx] if sfx else []))
     anim.sheet(out, out.with_suffix('.sheet.jpg'), 8)
     print(f'done: {out}  ({voice["total"] + .9:.1f} s, {len(mp4s)} shots)')
 

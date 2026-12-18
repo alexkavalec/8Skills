@@ -8,6 +8,9 @@ Add  "voice": ["Sentence one.", "Sentence two."]  to any spec for a narrated ree
 are burned in (black box, lower third) and the video runs as long as the voice. A template that wants its scenes
 paced to the voice reads SPEC._voice.lines[i].start / .dur (seconds); the others simply hold their last frame.
 
+Sound effects: "sfx": [{"t": 1.2, "name": "whoosh"}, {"t": 3.0, "name": "impact", "gain": -2}, ...] adds effects made in code by
+kit/sfx.py (names there); "sfx": false turns off the ones a skill adds by itself. They work with or without a voice.
+
 From the command line:
     python3 kit/anim.py sheet <video.mp4> <out.jpg> [n]     # contact sheet; the red frame is Instagram's safe area
     python3 kit/anim.py still <video.mp4> <t> <out.jpg>     # one frame
@@ -61,7 +64,7 @@ def load_spec(path, defaults):
     spec = json.loads(Path(path).read_text(encoding='utf-8'))
     for k, v in defaults.items():
         spec.setdefault(k, v)
-    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template', 'duration', 'voice', 'voice_name', 'voice_speed'})
+    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template', 'duration', 'voice', 'voice_name', 'voice_speed', 'sfx'})
     if unknown:
         print(f'note: ignoring unknown spec fields: {", ".join(unknown)}')
     return spec
@@ -142,8 +145,8 @@ def make_voice(spec, work_root):
     if not isinstance(lines, list) or not lines or not all(
             (isinstance(x, str) and x.strip()) or (isinstance(x, dict) and str(x.get('text', '')).strip()) for x in lines):
         sys.exit('spec: "voice" must be a list of sentences (or {"text", "speed", "pause"} objects), '
-                 'e.g. ["Your touch changes a *field*.", "The chip finds it."]')
-    name, speed = spec.get('voice_name', 'am_michael'), float(spec.get('voice_speed', 1.04))
+                 'e.g. ["Your touch changes a field.", "The chip finds it."]')
+    name, speed = spec.get('voice_name', 'af_heart'), float(spec.get('voice_speed', 1.0))
     d = work_root / 'voice'
     key = hashlib.sha1(json.dumps([lines, name, speed, (KIT / 'narrate.py').read_text()]).encode()).hexdigest()
     if not ((d / 'voice.json').exists() and (d / 'key').exists() and (d / 'key').read_text() == key):
@@ -155,7 +158,14 @@ def make_voice(spec, work_root):
     return d, json.loads((d / 'voice.json').read_text(encoding='utf-8'))
 
 
-def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None):
+def make_sfx(events, total, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    (path.parent / 'sfx.json').write_text(json.dumps(events), encoding='utf-8')
+    run([voice_python(), KIT / 'sfx.py', 'render', path.parent / 'sfx.json', f'{total:.3f}', path], stdout=subprocess.DEVNULL)
+    return path
+
+
+def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None, auto_sfx=None):
     """the whole builder CLI:  build.py <spec.json> [--snap 1.5,3.2]  ->  <spec>.mp4 + <spec>.sheet.jpg"""
     args = sys.argv[1:]
     if not args or args[0] in ('-h', '--help'):
@@ -184,11 +194,16 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     if snap:
         snapshots(work, snap, out.with_suffix('.snaps'))
         return
-    if voice:
+    events = list(spec['sfx']) if isinstance(spec.get('sfx'), list) else []
+    if auto_sfx and spec.get('sfx') is not False:
+        events = auto_sfx(spec, voice) + events
+    if voice or events:
         silent = work.parent / (out.stem + '.silent.mp4')      # kept: `--remux` redoes captions and sound without a render
         if '--remux' not in args or not silent.exists():
             render(work, silent)
-        run([voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out])
+        sfx = make_sfx(events, dur, work.parent / (out.stem + '-sfx') / 'sfx.wav') if events else None
+        run([voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json' if voice else '-',
+             vdir / 'vo.wav' if voice else '-', out] + ([sfx] if sfx else []))
     else:
         render(work, out)
     sh = out.with_suffix('.sheet.jpg')

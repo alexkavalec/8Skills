@@ -1,9 +1,9 @@
 {
-  "voice": ["Small steps feel like *nothing*.",
+  "voice": ["Small steps feel like nothing.",
             "A penny, doubled every day, looks harmless... until it isn't.",
             "By day thirty, that penny is over five million dollars.",
             "The same maths works on planets.",
-            "All seven of them fit between Earth and the *Moon*.",
+            "All seven of them fit between Earth and the Moon.",
             "Look closer, and the big picture changes."],
   "shots": [
     {"skill": "dan-koe", "lines": [0], "spec": {}},
