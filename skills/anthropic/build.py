@@ -27,5 +27,14 @@ def check(spec):
         print('note: "ice" has a pale sky, so a white title is hard to read on it; end on another world')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(2.73, 'boom', -12), E(2.9, 'chime', -9)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, check=check, beats=beats)

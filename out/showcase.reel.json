@@ -1,0 +1,138 @@
+{
+ "voice": [
+  "Type one sentence, and get a finished video.",
+  "A cottage, built block by block.",
+  "A grandma outruns the cops, in a game that never existed.",
+  "The floor is lava, at school.",
+  "Your morning, as a life sim.",
+  "A dog who waited at the station, in the snow.",
+  "Why planes avoid Tibet, in paper and red string.",
+  "Do all seven planets fit between Earth and the Moon?",
+  "They do, with room to spare.",
+  "A penny, doubled every day.",
+  "One small choice, then the next.",
+  "Every step feels small, until you look back.",
+  "Home to the gym, one route at a time.",
+  "Or take something apart, every part labelled.",
+  "Twelve looks. One sentence each."
+ ],
+ "shots": [
+  {
+   "skill": "minecraft",
+   "lines": [
+    0,
+    1
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "ps2",
+   "lines": [
+    2
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "roblox",
+   "lines": [
+    3
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "sims",
+   "lines": [
+    4
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    5
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "vox",
+   "lines": [
+    6
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "kurzgesagt",
+   "lines": [
+    7,
+    8
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "graph",
+   "lines": [
+    9
+   ],
+   "spec": {
+    "label": "A penny, doubled daily",
+    "values": [
+     0.01,
+     0.1,
+     1,
+     10,
+     100,
+     1000,
+     10000,
+     100000,
+     5368709
+    ],
+    "labels": [
+     "1",
+     "5",
+     "10",
+     "15",
+     "20",
+     "25",
+     "27",
+     "29",
+     "30"
+    ],
+    "prefix": "$"
+   }
+  },
+  {
+   "skill": "dan-koe",
+   "lines": [
+    10
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "minimalistic-graphics",
+   "lines": [
+    11
+   ],
+   "spec": {}
+  },
+  {
+   "skill": "map-route",
+   "lines": [
+    12
+   ],
+   "spec": {
+    "destination": "The Gym",
+    "minutes": 12,
+    "distance": 2.8
+   }
+  },
+  {
+   "skill": "breakdown",
+   "lines": [
+    13,
+    14
+   ],
+   "spec": {}
+  }
+ ],
+ "out": "showcase.mp4"
+}

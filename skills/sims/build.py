@@ -33,5 +33,14 @@ def check(spec):
         sys.exit(f'spec: "wallpaper" is one of {", ".join(PAPERS)}')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.4, 'click', -8), E(2.3, 'riser', -8), E(2.3, 'impact', -4), E(2.82, 'blip', -4)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check, beats=beats)

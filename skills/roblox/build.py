@@ -31,5 +31,14 @@ def check(spec):
         sys.exit('spec: "board" takes up to 2 lines of up to 9 characters (letters, digits and ! ? + - = only)')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.3, 'blip', -7), E(2.28, 'whoosh', -6), E(2.76, 'thud', -4), E(2.82, 'pop', -3), E(2.9, 'sparkle', -6)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check, beats=beats)

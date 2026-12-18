@@ -23,5 +23,14 @@ def check(spec):
         print('note: a tag over ~18 characters makes a wide pill; shorten it if the sheet looks cramped')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return ([E(.45 + i * .29 + .1, 'pop', -6) for i in range(7)] + [E(2.53, 'riser', -8), E(2.53, 'impact', -5), E(2.6, 'sparkle', -4)])
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, check=check, beats=beats)

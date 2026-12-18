@@ -35,5 +35,14 @@ def check(spec):
             sys.exit(f'spec: "{k}" is a hex colour like #ffd800')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.3, 'swipe', -8), E(2.334, 'riser', -9), E(2.334, 'pop', -3), E(2.501, 'swipe', -6), E(2.834, 'tick', -5), E(2.918, 'tick', -5)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check, beats=beats)

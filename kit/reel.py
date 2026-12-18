@@ -8,6 +8,7 @@ reel.json:
   "voice": ["Hook.", "A sentence with a *stressed* word.", ...],        # the whole script (see kit/narrate.py for markup)
   "voice_name": "am_michael", "voice_speed": 1.04,                       # optional
   "transition": 0.5,                                                     # seconds each cut takes, optional
+  "min_shot": 3.9,                                                       # a scene needs this long to play through (optional)
   "shots": [
     {"skill": "minecraft", "lines": [0, 1], "spec": {...that skill's spec...}},
     {"skill": "graph", "lines": [2, 3], "spec": {...}, "transition": "wipeleft", "template": "my-graph.html"},
@@ -17,6 +18,10 @@ reel.json:
   "out": "my-reel.mp4"
 }
 A shot may carry "sfx": [{"t": 1.5, "name": "impact"}] (t counts from the start of that shot; names: kit/sfx.py).
+Every shot also gets the sound effects its skill puts on its own moments, a camera move ("move": "push", "pull", "left",
+"right", "up" or "none"; they alternate by default, and none for /breakdown which moves its own camera), and its
+animation is slowed (up to 1.8x) to fill the sentences it sits under. "stretch": false in a shot's spec turns that off;
+"warp": [[real s, scene s], ...] in its spec places the scene's moments exactly (see kit/anim.py).
 - "lines": the sentences each shot is on screen for: the first number is where the shot starts. Shots go in script order.
 - "spec": exactly what you would put in that skill's spec file ("template": a customised copy, relative to reel.json).
 - "transition": how this shot is entered, an ffmpeg xfade name (fade, wipeleft, wiperight, slideup, slidedown, circleopen,
@@ -63,6 +68,7 @@ def render_shot(reel_dir, work, k, shot, dur):
     if not builder.exists():
         sys.exit(f'reel: shot {k} uses "{skill}", which has no build.py (the quick skills do; /stick-figure and /zach-d-films are separate reels)')
     spec = dict(shot.get('spec', {}))
+    spec.setdefault('stretch', True)
     spec['duration'] = round(dur, 3)
     spec['out'] = f'shot_{k:02d}.mp4'
     tpl = shot.get('template') or spec.get('template')
@@ -87,11 +93,34 @@ def render_shot(reel_dir, work, k, shot, dur):
     return mp4
 
 
+MOVES = ['push', 'left', 'pull', 'right']
+
+
+def move_filter(move, d):
+    """a slow camera move on the finished shot (at most 6% in, so nothing near the edges is lost)"""
+    d = max(d, .5)
+    if move == 'push':
+        return f"scale=w='2*trunc(1080*(1+.06*t/{d:.3f})/2)':h='2*trunc(1920*(1+.06*t/{d:.3f})/2)':eval=frame,crop=1080:1920"
+    if move == 'pull':
+        return f"scale=w='2*trunc(1080*(1.06-.06*t/{d:.3f})/2)':h='2*trunc(1920*(1.06-.06*t/{d:.3f})/2)':eval=frame,crop=1080:1920"
+    if move in ('left', 'right', 'up'):
+        base = 'scale=1146:2038,'                                                           # 6% bigger, then slide the window
+        if move == 'left':
+            return base + f"crop=1080:1920:x='(iw-1080)*(1-t/{d:.3f})':y='(ih-1920)/2'"
+        if move == 'right':
+            return base + f"crop=1080:1920:x='(iw-1080)*t/{d:.3f}':y='(ih-1920)/2'"
+        return base + f"crop=1080:1920:x='(iw-1080)/2':y='(ih-1920)*(1-t/{d:.3f})'"
+    return f'scale={anim.W}:{anim.H}'
+
+
 def stitch(mp4s, steps, T, shots, out):
     cmd = ['ffmpeg', '-v', 'error', '-y']
     for m in mp4s:
         cmd += ['-i', m]
-    f = [f'[{i}:v]fps={anim.FPS},scale={anim.W}:{anim.H},setsar=1,format=yuv420p[v{i}]' for i in range(len(mp4s))]
+    f = []
+    for i, sh in enumerate(shots):
+        mv = sh.get('move') or ('none' if sh['skill'] == 'breakdown' else MOVES[i % len(MOVES)])
+        f.append(f'[{i}:v]fps={anim.FPS},{move_filter(mv, steps[i]["dur"])},setsar=1,format=yuv420p[v{i}]')
     last = 'v0'
     for k in range(len(mp4s) - 1):
         name = shots[k + 1].get('transition') or ROTATE[k % len(ROTATE)]
@@ -118,7 +147,27 @@ def main():
     anim.check_setup(True)
     vdir, voice = anim.make_voice(reel, path.parent / '.work' / (path.stem + '-voice'))
     steps, T = plan(reel, voice)
-    mp4s = [render_shot(path.parent, work, k, s, steps[k]['dur']) for k, s in enumerate(reel['shots'])]
+    # a scene needs about 4 s to play through; where its sentences are shorter, hold the voice a little after the last one
+    need = float(reel.get('min_shot', 3.9))
+    gaps = {}
+    for k, (st, sh) in enumerate(zip(steps, reel['shots'])):
+        if k < len(steps) - 1 and st['dur'] < need:
+            gaps[(sh['lines'][-1] if len(sh['lines']) > 1 else sh['lines'][0])] = need - st['dur']
+    if gaps:
+        import narrate
+        lines = []
+        for i, item in enumerate(reel['voice']):
+            o = dict(item) if isinstance(item, dict) else {'text': item}
+            if i in gaps and 'pause' not in o:
+                end = o['text'].rstrip('"\') ').rstrip()[-1:] or '.'
+                o['pause'] = round(narrate.SENT_GAP.get(end, .30) + (.12 if i == 0 else 0) + gaps[i], 2)
+            lines.append(o)
+        reel = {**reel, 'voice': lines}
+        vdir, voice = anim.make_voice(reel, path.parent / '.work' / (path.stem + '-voice'))
+        steps, T = plan(reel, voice)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=int(reel.get('parallel', 2))) as ex:        # two scenes at a time: each render leaves cores idle
+        mp4s = list(ex.map(lambda ks: render_shot(path.parent, work, ks[0], ks[1], steps[ks[0]]['dur']), enumerate(reel['shots'])))
     silent = work / 'silent.mp4'
     print('cutting the shots together ...', flush=True)
     stitch(mp4s, steps, T, reel['shots'], silent)
@@ -127,6 +176,11 @@ def main():
         for k, st in enumerate(steps[:-1]):                       # a swoosh as each cut goes through
             events.append({'t': st['off'] + T * .15, 'name': 'swipe' if (reel['shots'][k + 1].get('transition') or ROTATE[k % len(ROTATE)]).startswith(('slide', 'wipe')) else 'whoosh', 'gain': -2})
     for k, sh in enumerate(reel['shots']):
+        own = work / '.work' / f'shot_{k:02d}-sfx' / 'sfx.json'             # the effects the skill put on its own moments
+        if own.exists() and reel.get('sfx', True) and sh.get('spec', {}).get('sfx') is not False:
+            for ev in json.loads(own.read_text(encoding='utf-8')):
+                if ev['t'] < steps[k]['dur'] - .2:
+                    events.append({**ev, 't': steps[k]['start'] + float(ev['t'])})
         for ev in sh.get('sfx', []):
             events.append({**ev, 't': steps[k]['start'] + float(ev['t'])})
     sfx = anim.make_sfx(events, voice['total'] + .9, work / 'sfx' / 'sfx.wav') if events else None

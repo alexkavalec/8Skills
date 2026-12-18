@@ -22,5 +22,14 @@ def check(spec):
         print('note: line two is big (150 px); over ~9 characters it runs off the frame')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.62, 'click', -9), E(.94, 'click', -9), E(1.26, 'click', -9), E(2.7, 'riser', -8), E(2.7, 'impact', -3), E(2.8, 'chime', -5), E(3.05, 'sparkle', -6)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, three=True, check=check, beats=beats)

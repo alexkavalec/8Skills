@@ -31,5 +31,14 @@ def check(spec):
         sys.exit('spec: "stars" is 1 to 5')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.3, 'whoosh', -8), E(2.22, 'swipe', -5), E(2.76, 'impact', -3), E(2.92, 'impact', -4), E(2.97, 'blip', -4), E(3.3, 'chime', -6)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.4, three=True, check=check, beats=beats)

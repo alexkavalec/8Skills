@@ -29,5 +29,14 @@ def check(spec):
             sys.exit(f'spec: "{k}" fits up to {n} characters on the sign')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(1.0, 'whoosh', -7), E(1.5, 'thud', -9), E(1.65, 'whoosh', -8), E(2.85, 'chime', -8)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.8, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.8, three=True, check=check, beats=beats)
