@@ -61,7 +61,7 @@ def load_spec(path, defaults):
     spec = json.loads(Path(path).read_text(encoding='utf-8'))
     for k, v in defaults.items():
         spec.setdefault(k, v)
-    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template', 'voice', 'voice_name', 'voice_speed'})
+    unknown = sorted(set(spec) - set(defaults) - {'out', 'hold', 'template', 'duration', 'voice', 'voice_name', 'voice_speed'})
     if unknown:
         print(f'note: ignoring unknown spec fields: {", ".join(unknown)}')
     return spec
@@ -139,11 +139,13 @@ def voice_python():
 def make_voice(spec, work_root):
     """spec["voice"] -> voice/vo.wav + voice/voice.json (cached while the lines stay the same); returns (dir, voice dict)"""
     lines = spec['voice']
-    if not isinstance(lines, list) or not lines or not all(isinstance(x, str) and x.strip() for x in lines):
-        sys.exit('spec: "voice" must be a list of sentences, e.g. ["Your touch changes a field.", "The chip finds it."]')
-    name, speed = spec.get('voice_name', 'am_michael'), float(spec.get('voice_speed', 1.08))
+    if not isinstance(lines, list) or not lines or not all(
+            (isinstance(x, str) and x.strip()) or (isinstance(x, dict) and str(x.get('text', '')).strip()) for x in lines):
+        sys.exit('spec: "voice" must be a list of sentences (or {"text", "speed", "pause"} objects), '
+                 'e.g. ["Your touch changes a *field*.", "The chip finds it."]')
+    name, speed = spec.get('voice_name', 'am_michael'), float(spec.get('voice_speed', 1.04))
     d = work_root / 'voice'
-    key = hashlib.sha1(json.dumps([lines, name, speed]).encode()).hexdigest()
+    key = hashlib.sha1(json.dumps([lines, name, speed, (KIT / 'narrate.py').read_text()]).encode()).hexdigest()
     if not ((d / 'voice.json').exists() and (d / 'key').exists() and (d / 'key').read_text() == key):
         d.mkdir(parents=True, exist_ok=True)
         (d / 'lines.json').write_text(json.dumps(lines), encoding='utf-8')
@@ -166,7 +168,7 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     spec = load_spec(spec_path, defaults)
     if check:
         check(spec)
-    dur = duration(spec) + float(spec.get('hold', 0))
+    dur = float(spec['duration']) if spec.get('duration') else duration(spec) + float(spec.get('hold', 0))
     out = Path(spec['out']) if spec.get('out') else spec_path.with_suffix('.mp4')
     if not out.is_absolute():
         out = spec_path.parent / out

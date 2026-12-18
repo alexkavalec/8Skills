@@ -17,15 +17,21 @@ svg{position:absolute;left:0;top:0}
 .lb .n{font:500 24px 'JB';color:var(--accent);letter-spacing:.06em}
 .lb .t{margin-top:6px;font:600 31px/1.05 'Inter';color:#f3f1ed;letter-spacing:-.01em}
 .lb .s{margin-top:8px;font:500 20px 'JB';color:#8b9098}
+#vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 45% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+#scan{position:absolute;left:0;width:1080px;height:3px;top:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent) 25%,#fff 50%,var(--accent) 75%,transparent);box-shadow:0 0 28px 6px var(--accent)}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 40% 45%,#fff,rgba(255,220,200,.0) 70%)}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="vg"></div>
 <div id="hd"><b id="hdt"></b> / <span id="hds"></span></div>
 <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="leads"></svg>
 <div id="labels"></div>
+<div id="scan"></div>
+<div id="flash"></div>
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -235,7 +241,7 @@ L.forEach(([n, t, s], i) => {
   const ln = document.createElementNS(NS, 'polyline'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', '#c9ccd1'); ln.setAttribute('stroke-width', '2'); ln.setAttribute('opacity', 0);
   const dt = document.createElementNS(NS, 'circle'); dt.setAttribute('r', 6); dt.setAttribute('fill', SPEC.accent); dt.setAttribute('opacity', 0);
   leads.appendChild(ln); leads.appendChild(dt); lineEls.push(ln); dotEls.push(dt);
-  const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<div class="n">${n}</div><div class="t">${t}</div><div class="s">${s}</div>`;
+  const d = document.createElement('div'); d.className = 'lb'; d.style.transformOrigin = '0 50%'; d.innerHTML = `<div class="n">${n}</div><div class="t">${t}</div><div class="s">${s}</div>`;
   d.style.transform = `translate(${LX + 22}px,${LY[i] - 34}px)`; lab.appendChild(d); labEls.push(d);
 });
 const v = new THREE.Vector3();
@@ -253,26 +259,48 @@ const outT = V && CUE.length > L.length ? cueT(L.length) : Infinity;          //
 const labT = (i) => V ? Math.max(T_EX + .25, cueT(i)) : T_LB + i * .13;
 const labEnd = (i) => (i + 1 < L.length ? cueT(i + 1) : Math.min(outT, DUR - .3));
 const activeAt = (t) => { if (!V || t >= outT) return -1; let a = -1; L.forEach((_, i) => { if (t >= cueT(i)) a = i; }); return a; };
-// camera: with a voice it pushes in on the layer being explained, then pulls back out
+// camera: with a voice it pushes in on the layer being explained, swings round to a new angle for each, then pulls back out
+const YAW = [-50, -18, -46, -22, -42, -26, -38];
 const FK = [];
 if (V) {
-  FK.push({ t: T_EX + T_EXD, w: 0, y: 0 });
-  L.forEach(([n, tt, ss, pi], i) => { const y = parts[pi].userData.y1 + .3; FK.push({ t: labT(i) + .7, w: 1, y }, { t: labEnd(i) - .25, w: 1, y }); });
-  FK.push({ t: (isFinite(outT) ? outT : DUR - 1) + .5, w: 0, y: 0 });
+  FK.push({ t: T_EX + T_EXD, w: 0, y: 0, yaw: -33 });
+  L.forEach(([n, tt, ss, pi], i) => { const y = parts[pi].userData.y1 + .3, yaw = YAW[i % YAW.length]; FK.push({ t: labT(i) + .7, w: 1, y, yaw }, { t: labEnd(i) - .25, w: 1, y, yaw: yaw + 5 }); });
+  FK.push({ t: (isFinite(outT) ? outT : DUR - 1) + .5, w: 0, y: 0, yaw: -24 });
 }
 function focusAt(t) {
-  if (!FK.length || t <= FK[0].t) return [0, 0];
-  for (let j = 0; j < FK.length - 1; j++) if (t < FK[j + 1].t) { const k = smooth(FK[j].t, FK[j + 1].t, t); return [FK[j].w + (FK[j + 1].w - FK[j].w) * k, FK[j].y + (FK[j + 1].y - FK[j].y) * k]; }
-  return [0, 0];
+  if (!FK.length || t <= FK[0].t) return [0, 0, -33];
+  for (let j = 0; j < FK.length - 1; j++) if (t < FK[j + 1].t) {
+    const k = smooth(FK[j].t, FK[j + 1].t, t), A = FK[j], B = FK[j + 1];
+    return [A.w + (B.w - A.w) * k, A.y + (B.y - A.y) * k, A.yaw + (B.yaw - A.yaw) * k];
+  }
+  return [0, 0, FK[FK.length - 1].yaw];
 }
+// the layer being explained lifts and turns, the others fade back
+const MATS = parts.map(p => { const list = []; p.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+  ms.forEach(m => { if (!touch.some(tm => tm.material === m) && !list.some(x => x.m === m)) list.push({ m, o: m.opacity, t: m.transparent, d: m.depthWrite }); }); }); return list; });
+const aw = (j, t) => V ? smooth(labT(j) + .1, labT(j) + .6, t) * (1 - smooth(labEnd(j) - .35, labEnd(j) + .1, t)) : 0;
+const scanEl = document.getElementById('scan'), flashEl = document.getElementById('flash');
 function renderAt(t) {
   parts.forEach((p, i) => {
     const k = ORDER.indexOf(i);
     const e = inOut3(clamp((t - T_EX - k * .07) / T_EXD, 0, 1)) * (1 - inOut3(clamp((t - outT - .3 - k * .05) / 1.4, 0, 1)));
     p.position.y = Y0[i] + (p.userData.y1 - Y0[i]) * e;
   });
+  const awL = L.map((_, j) => aw(j, t));
+  const partW = parts.map((_, pi) => Math.max(0, ...L.map(([n, tt, ss, p2], j) => p2 === pi ? awL[j] : 0)));
+  const fwAll = Math.max(0, ...awL);
+  parts.forEach((p, i) => {
+    p.position.y += .55 * partW[i]; p.rotation.y = THREE.MathUtils.degToRad(9 * partW[i]);
+    const dim = 1 - .72 * fwAll * (1 - partW[i]);
+    MATS[i].forEach(({ m, o, t: tr, d }) => { m.opacity = o * dim; m.transparent = tr || dim < .999; m.depthWrite = dim < .999 ? false : d; });
+  });
+  // transitions: a flash as the phone comes apart, an accent sweep across the frame at every new section
+  flashEl.style.opacity = V ? Math.max(0, .5 * Math.sin(Math.PI * clamp((t - T_EX + .05) / .5, 0, 1))) : 0;
+  let sw = -1; CUE.forEach((_, k) => { const dt = t - cueT(k); if (dt >= 0 && dt < .7) sw = dt / .7; });
+  scanEl.style.opacity = sw >= 0 ? .9 * Math.sin(Math.PI * sw) : 0; scanEl.style.top = (sw >= 0 ? 1920 * (1 - Math.pow(1 - sw, 3)) : 0) + 'px';
   // slow turntable + float
-  phone.rotation.y = THREE.MathUtils.degToRad(-33 + (V ? 34 : 10) * smooth(0, DUR, t));
+  const [fw, fy, fyaw] = focusAt(t);
+  phone.rotation.y = THREE.MathUtils.degToRad(V ? fyaw + 6 * smooth(0, DUR, t) : -33 + 10 * smooth(0, 4.2, t));
   phone.rotation.x = THREE.MathUtils.degToRad(2 * Math.sin(t * 1.3));
   phone.position.y = .05 * Math.sin(t * 1.7);
   const c = smooth(outT + .3, outT + 1.7, t);                            // 1 once the phone has closed up again
@@ -286,7 +314,6 @@ function renderAt(t) {
     if (k < 3) { m.scale.setScalar(1 + ph * .9); m.material.opacity = on ? .9 * (1 - ph) * vis * live : 0; }
     else m.material.opacity = t > T_EX + 1.0 ? (.65 + .25 * Math.sin(t * 7)) * vis * live : 0;
   });
-  const [fw, fy] = focusAt(t);
   const look = new THREE.Vector3(0, (.4 + 2.5 * ex) * (1 - fw) + fy * fw, 0);
   const dist = (46 + 9 * ex) * (1 - .16 * fw), el = THREE.MathUtils.degToRad(34 - 8 * ex);
   camera.position.set(look.x + dist * Math.cos(el) * .22, look.y + dist * Math.sin(el), look.z + dist * Math.cos(el));
@@ -312,7 +339,7 @@ function renderAt(t) {
     labEls[i].style.opacity = la * (V && act >= 0 && act !== i ? .45 : 1);
     lineEls[i].setAttribute('opacity', a > 0 ? (V && act >= 0 && act !== i ? .35 : .85) * (1 - c) : 0);
     dotEls[i].setAttribute('opacity', a > 0 ? 1 - c : 0);
-    labEls[i].style.transform = `translate(${LX + 22 + 18 * (1 - la)}px,${LY[i] - 34}px)`;
+    labEls[i].style.transform = `translate(${LX + 22 + 18 * (1 - la)}px,${LY[i] - 34}px) scale(${1 + .08 * awL[i]})`;
   });
 }
 renderAt(3.4);

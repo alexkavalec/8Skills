@@ -21,6 +21,7 @@ Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical 
 | `/stick-figure` | A stick-figure explainer with music and sound effects | `why did pirates wear eye patches?` |
 | `/map-route` | A 3D city map with a route that draws itself | `home to the gym, 2.8 km` |
 | `/breakdown` | A phone that comes apart, every part labelled | `my phone, every part labelled` |
+| `/reel` **new** | A one-minute reel: shots from the other skills cut together with transitions, a voiceover and captions | `how a touchscreen knows where you tapped` |
 | `/graph` | One line and one big number that counts up | `0 to 100K followers in 9 months` |
 | `/minimalistic-graphics` | Hairline steps and one white dot | `every step feels small until you look back` |
 
