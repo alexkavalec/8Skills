@@ -1,0 +1,232 @@
+{
+ "voice": [
+  "What if you woke up in ancient Rome?",
+  "Not as an emperor. As you.",
+  "You'd land in the Forum, in a hoodie, with no idea where to go.",
+  "Rome had a million people. It was the biggest city on Earth.",
+  "A legion would march straight at you.",
+  "Don't worry, they'd walk around. Probably.",
+  "Their armor was iron and leather, and it weighed about thirty pounds.",
+  "Your phone would be useless: no signal, no charger.",
+  "You'd try to pay a merchant with it.",
+  "He'd want denarii, coins of silver, and he would not be impressed.",
+  "And you wouldn't understand a word. Everyone speaks Latin.",
+  "Next, the Colosseum: fifty thousand people, and every one of them is shouting.",
+  "A gladiator would look at you. You'd look at your hoodie.",
+  "Then you'd meet Caesar, the man who runs it all.",
+  "You'd bow, because everyone bows.",
+  "But watch the senators behind him.",
+  "The Ides of March is coming.",
+  "So what would you do? Tell me in the comments."
+ ],
+ "voice_speed": 1.0,
+ "shots": [
+  {
+   "skill": "low-poly",
+   "lines": [
+    0,
+    1
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "forum",
+    "lines": [
+     ""
+    ],
+    "sfx": false
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "chime"
+    },
+    {
+     "t": 2.8,
+     "name": "swipe"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    2,
+    3
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "forum",
+    "lines": [
+     ""
+    ],
+    "sfx": false,
+    "flip": true,
+    "t0": 0.6
+   },
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    4,
+    6
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "legion",
+    "lines": [
+     ""
+    ],
+    "sfx": false
+   },
+   "sfx": [
+    {
+     "t": 1.5,
+     "name": "thud"
+    },
+    {
+     "t": 2.6,
+     "name": "thud"
+    },
+    {
+     "t": 3.7,
+     "name": "thud"
+    },
+    {
+     "t": 5.0,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    7,
+    8
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "market",
+    "lines": [
+     ""
+    ],
+    "sfx": false
+   },
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "blip"
+    },
+    {
+     "t": 3.0,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    9,
+    10
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "market",
+    "lines": [
+     ""
+    ],
+    "sfx": false,
+    "flip": true,
+    "t0": 1.0
+   },
+   "sfx": [
+    {
+     "t": 1.5,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    11,
+    12
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "arena",
+    "lines": [
+     ""
+    ],
+    "sfx": false
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "swipe"
+    },
+    {
+     "t": 3.2,
+     "name": "impact"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    13,
+    14
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "caesar",
+    "lines": [
+     ""
+    ],
+    "sfx": false
+   },
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "whoosh"
+    },
+    {
+     "t": 3.0,
+     "name": "chime"
+    }
+   ]
+  },
+  {
+   "skill": "low-poly",
+   "lines": [
+    15,
+    17
+   ],
+   "spec": {
+    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "shot": "caesar",
+    "lines": [
+     ""
+    ],
+    "sfx": false,
+    "flip": true,
+    "t0": 1.6
+   },
+   "sfx": [
+    {
+     "t": 5.2,
+     "name": "riser"
+    },
+    {
+     "t": 7.2,
+     "name": "boom"
+    }
+   ]
+  }
+ ],
+ "out": "rome.mp4"
+}
