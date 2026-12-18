@@ -62,4 +62,4 @@ Copy `template.html` next to the spec, set `"template": "my-scene.html"`, and ch
 - 3D scenes render at about one second per frame, so a minute-long narrated reel can take 8 to 10 minutes. Say so before you start.
 
 ## Worked example: ancient Rome
-`rome.html` is a second template in this style (a Roman forum, legion, market, arena and Caesar's podium, with you in a blue hoodie dropped in). Pick the stage with `"shot": "forum|legion|market|arena|caesar"`; `"flip": true` mirrors the camera and `"t0"` starts the animation later, so one stage can serve two shots. `out/rome.reel.json` cuts eight of these under a minute-long voiceover with `/reel`.
+`rome.html` is a second template in this style (a Roman forum, legion, market, arena and Caesar's podium, with you in a blue hoodie dropped in). Renders at 540x960 (2x) with sun shadows, a gradient sky, faces and set dressing. Pick the stage with `"shot": "forum|legion|market|arena|caesar"`; `"flip": true` mirrors the camera and `"t0"` starts the animation later, so one stage can serve two shots. `out/rome.reel.json` cuts eight of these under a minute-long voiceover with `/reel`.

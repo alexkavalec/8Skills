@@ -212,7 +212,7 @@ def make_sfx(events, total, path):
 
 
 def add_outro(video, spec=None):
-    """lay the channel tag (kit/brand/channel.png) over the last 2.8 s of a finished video; audio is copied untouched.
+    """lay the channel name, as plain words (kit/brand/channel.png), over the last 2.8 s of a finished video; audio is copied untouched.
     Off with "outro": false in the spec, or NO_OUTRO=1 (the reel builder sets it for its shots and adds the tag once at the end)."""
     if os.environ.get('NO_OUTRO') or (spec or {}).get('outro') is False:
         return
@@ -224,7 +224,7 @@ def add_outro(video, spec=None):
     t0 = max(0.0, d - 2.8)
     tmp = video.with_name(video.stem + '.outro.mp4')
     fc = (f'[1:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.5:alpha=1[tag];'
-          f'[0:v][tag]overlay=x=(W-w)/2:y=380:enable=gte(t\\,{t0:.2f}),format=yuv420p[v]')
+          f'[0:v][tag]overlay=x=(W-w)/2:y=1340:enable=gte(t\\,{t0:.2f}),format=yuv420p[v]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-loop', '1', '-i', str(png), '-filter_complex', fc,
                     '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-c:a', 'copy',
                     '-shortest', '-movflags', '+faststart', str(tmp)], check=True)
