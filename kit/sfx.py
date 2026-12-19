@@ -12,6 +12,8 @@ Names (t is when the effect starts, except riser, impact and boom, which END ON 
   boom     a big low hit with a tail                       riser    a rising sweep that builds to t
   sparkle  a few high glints (something clever, a reveal)  chime    three rising soft notes (done, success)
   thud     a soft low knock                                 blip     two quick rising beeps (a game or UI sound)
+Story sounds: pad (a slow chord bed; "dur": seconds, "mood": warm|cold|tense|hopeful), hum (room tone, "dur"), wind ("dur"),
+  heartbeat, steps ("dur"), buzz (a phone vibrating), notify (a message ping), glitch, camera (a shutter click).
 "gain" is dB relative to the effect's own level (default 0). The mix keeps every effect well under the voice.
 """
 import json
@@ -152,8 +154,111 @@ def blip():
     return norm(out, .35)
 
 
+
+# ---- ambience and story sounds (these take an optional "dur" in the event, seconds) ----
+MOODS = {'warm': [130.81, 164.81, 196.0, 246.94, 329.63], 'cold': [110.0, 164.81, 220.0, 261.63, 246.94],
+         'tense': [73.42, 87.31, 110.0, 116.54, 174.61], 'hopeful': [87.31, 130.81, 174.61, 220.0, 261.63]}
+
+
+def pad(d=8.0, mood='cold'):
+    """a soft slow chord that swells in and out: the bed under a whole scene"""
+    n = int(d * SR)
+    x = t_axis(d)
+    out = np.zeros(n)
+    for i, f in enumerate(MOODS.get(mood, MOODS['cold'])):
+        for det in (-.15, .15):
+            ph = RNG.uniform(0, 6.28)
+            out += np.sin(2 * np.pi * (f + det) * x + ph) * (0.18 / (1 + i * .35)) * (1 + .25 * np.sin(2 * np.pi * (.08 + .03 * i) * x + ph))
+    e = np.minimum(1, np.minimum(x / (d * .35), (d - x) / (d * .35)))
+    return norm(out * e ** 1.5, .4)
+
+
+def hum(d=8.0):
+    """room tone: a low electrical hum and a little air"""
+    n = int(d * SR)
+    x = t_axis(d)
+    y = .5 * np.sin(2 * np.pi * 55 * x) + .25 * np.sin(2 * np.pi * 110 * x) + .12 * np.sin(2 * np.pi * 165 * x)
+    y += .5 * lowpass_sweep(RNG.standard_normal(n), 700, 700)
+    e = np.minimum(1, np.minimum(x / 1.0, (d - x) / 1.0))
+    return norm(y * e, .3)
+
+
+def wind(d=6.0):
+    n = int(d * SR)
+    x = t_axis(d)
+    y = lowpass_sweep(RNG.standard_normal(n), 400, 400) * (.6 + .4 * np.sin(2 * np.pi * .25 * x + 1))
+    e = np.minimum(1, np.minimum(x / 1.5, (d - x) / 1.5))
+    return norm(y * e, .35)
+
+
+def heartbeat():
+    out = np.zeros(int(1.2 * SR))
+    for st, g in ((0.0, 1.0), (0.28, .7)):
+        x = t_axis(.25)
+        p = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-x * 10) + 38) / SR) * env(len(x), .004, .12, 5) * g
+        a = int(st * SR)
+        out[a:a + len(p)] += p
+    return norm(out, .55)
+
+
+def steps(d=2.4):
+    out = np.zeros(int(d * SR))
+    for i in range(int(d / .5)):
+        n = int(.12 * SR)
+        x = lowpass_sweep(RNG.standard_normal(n), 900, 250) * env(n, .002, .09, 6)
+        x += .7 * np.sin(2 * np.pi * (90 - 20 * (i % 2)) * t_axis(.12)) * env(n, .002, .06, 6)
+        a = max(0, int((i * .5 + .05 + RNG.uniform(-.015, .015)) * SR))
+        m = min(n, len(out) - a)
+        out[a:a + m] += x[:m] * (.85 + .15 * (i % 2))
+    return norm(out, .4)
+
+
+def buzz():
+    """a phone vibrating twice"""
+    out = np.zeros(int(.9 * SR))
+    for st in (0.0, .38):
+        x = t_axis(.28)
+        p = np.sin(2 * np.pi * 150 * x) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 28 * x))) * env(len(x), .005, .26, 1.5)
+        a = int(st * SR)
+        out[a:a + len(p)] += p
+    return norm(out, .4)
+
+
+def notify():
+    out = np.zeros(int(.9 * SR))
+    for i, f in enumerate([987.77, 1318.51]):
+        p = pluck(f, .6)
+        a = int(i * .14 * SR)
+        out[a:a + len(p)] += p
+    return norm(out, .35)
+
+
+def glitch():
+    n = int(.5 * SR)
+    out = np.zeros(n)
+    for i in range(6):
+        a = int((i * .07 + RNG.uniform(0, .02)) * SR)
+        m = int(RNG.uniform(.02, .05) * SR)
+        w = np.sign(np.sin(2 * np.pi * RNG.uniform(300, 2400) * np.arange(m) / SR)) * .3 * env(m, .001, m / SR, 3)
+        out[a:a + m] += w[: len(out[a:a + m])]
+    return norm(out, .3)
+
+
+def camera():
+    """a soft shutter click"""
+    out = np.zeros(int(.25 * SR))
+    for a_ in (0, .06):
+        x = t_axis(.05)
+        p = RNG.standard_normal(len(x)) * env(len(x), .0005, .03, 6) * .5
+        a = int(a_ * SR)
+        out[a:a + len(p)] += p
+    return norm(out, .35)
+
+
 EFFECTS = {'whoosh': whoosh, 'swipe': swipe, 'pop': pop, 'tick': tick, 'click': click, 'impact': impact, 'boom': boom,
-           'riser': riser, 'sparkle': sparkle, 'chime': chime, 'thud': thud, 'blip': blip}
+           'riser': riser, 'sparkle': sparkle, 'chime': chime, 'thud': thud, 'blip': blip, 'pad': pad, 'hum': hum, 'wind': wind,
+           'heartbeat': heartbeat, 'steps': steps, 'buzz': buzz, 'notify': notify, 'glitch': glitch, 'camera': camera}
+TAKES_DUR = {'pad', 'hum', 'wind', 'steps'}
 ENDS_ON_T = {'riser', 'impact', 'boom'}          # these land on the beat: they are placed so they END (or hit) at t
 
 
@@ -166,9 +271,15 @@ def render(events, total, out):
         name = ev['name']
         if name not in EFFECTS:
             sys.exit(f'sfx: unknown effect "{name}" (try: {", ".join(EFFECTS)})')
-        if name not in cache:
-            cache[name] = EFFECTS[name]()
-        x = cache[name] * 10 ** (float(ev.get('gain', 0)) / 20)
+        key = (name, ev.get('dur'), ev.get('mood'))
+        if key not in cache:
+            kw = {}
+            if name in TAKES_DUR and ev.get('dur'):
+                kw['d'] = float(ev['dur'])
+            if name == 'pad' and ev.get('mood'):
+                kw['mood'] = ev['mood']
+            cache[key] = EFFECTS[name](**kw)
+        x = cache[key] * 10 ** (float(ev.get('gain', 0)) / 20)
         t = float(ev['t'])
         if name == 'riser':
             st = int((t - len(x) / SR) * SR)          # builds up TO the beat
