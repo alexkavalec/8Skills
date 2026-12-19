@@ -28,7 +28,7 @@
     1
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "forum",
     "lines": [
      ""
@@ -53,7 +53,7 @@
     3
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "forum",
     "lines": [
      ""
@@ -76,7 +76,7 @@
     6
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "legion",
     "lines": [
      ""
@@ -109,7 +109,7 @@
     8
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "market",
     "lines": [
      ""
@@ -134,7 +134,7 @@
     10
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "market",
     "lines": [
      ""
@@ -157,7 +157,7 @@
     12
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "arena",
     "lines": [
      ""
@@ -182,7 +182,7 @@
     14
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "caesar",
     "lines": [
      ""
@@ -207,7 +207,7 @@
     17
    ],
    "spec": {
-    "template": "/home/user/8Skills/skills/low-poly/rome.html",
+    "template": "../skills/low-poly/rome.html",
     "shot": "caesar",
     "lines": [
      ""
