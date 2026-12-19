@@ -135,7 +135,9 @@ def render(work, out):
     if out.exists():
         out.unlink()
     print(f'rendering {out.name} ...', flush=True)
-    r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high')
+    gpu = os.environ.get('HF_BROWSER_GPU')                 # 1 = use the graphics card, 0 = software; default: on for Windows and Mac
+    use_gpu = (gpu != '0') if gpu is not None else sys.platform in ('win32', 'darwin')
+    r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high', *(['--browser-gpu'] if use_gpu else []))
     if not out.exists():
         sys.exit(f'render failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
     print('\n'.join(l.strip() for l in r.stdout.splitlines() if 'rendered in' in l))
