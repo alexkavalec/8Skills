@@ -167,7 +167,7 @@ def main():
         vdir, voice = anim.make_voice(reel, path.parent / '.work' / (path.stem + '-voice'))
         steps, T = plan(reel, voice)
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=int(reel.get('parallel', 2))) as ex:        # two scenes at a time: each render leaves cores idle
+    with ThreadPoolExecutor(max_workers=int(reel.get('parallel', 4))) as ex:        # four scenes at a time: each render leaves cores idle
         mp4s = list(ex.map(lambda ks: render_shot(path.parent, work, ks[0], ks[1], steps[ks[0]]['dur']), enumerate(reel['shots'])))
     silent = work / 'silent.mp4'
     print('cutting the shots together ...', flush=True)
@@ -187,6 +187,7 @@ def main():
     sfx = anim.make_sfx(events, voice['total'] + .9, work / 'sfx' / 'sfx.wav') if events else None
     anim.run([anim.voice_python(), KIT / 'narrate.py', 'mux', silent, vdir / 'voice.json', vdir / 'vo.wav', out] + ([sfx] if sfx else []))
     anim.add_outro(out, reel)
+    anim.deliver(out)
     anim.sheet(out, out.with_suffix('.sheet.jpg'), 8)
     print(f'done: {out}  ({voice["total"] + .9:.1f} s, {len(mp4s)} shots)')
 

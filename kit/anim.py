@@ -215,6 +215,26 @@ def make_sfx(events, total, path):
     return path
 
 
+def deliver(video):
+    """copy the finished video into the user's delivery folder (env VIDEO_DEST, or the path in kit/.deliver), one file per video:
+    anything already there with the same name is removed first, so a second attempt replaces the first."""
+    if os.environ.get('NO_OUTRO'):                        # a reel's inner shot, not a finished video
+        return
+    dest = os.environ.get('VIDEO_DEST')
+    f = KIT / '.deliver'
+    if not dest and f.exists():
+        dest = f.read_text(encoding='utf-8').strip()
+    if not dest:
+        return
+    video, dest = Path(video), Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    for old in dest.iterdir():
+        if old.is_file() and old.stem.lower() == video.stem.lower() and old.suffix.lower() in ('.mp4', '.mov', '.webm'):
+            old.unlink()
+    shutil.copy2(video, dest / video.name)
+    print(f'delivered: {dest / video.name}')
+
+
 def add_outro(video, spec=None):
     """lay the channel name, as plain words (kit/brand/channel.png), over the last 2.8 s of a finished video; audio is copied untouched.
     Off with "outro": false in the spec, or NO_OUTRO=1 (the reel builder sets it for its shots and adds the tag once at the end)."""
@@ -285,6 +305,7 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     else:
         render(work, out)
     add_outro(out, spec)
+    deliver(out)
     sh = out.with_suffix('.sheet.jpg')
     sheet(out, sh)
     print(f'done: {out}\nsheet: {sh}')
