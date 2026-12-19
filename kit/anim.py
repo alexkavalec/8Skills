@@ -112,6 +112,8 @@ def prepare(template, spec, dur, work, three=False):
     html = Path(template).read_text(encoding='utf-8')
     if spec.get('_warp'):
         html = apply_warp(html, spec['_warp'])
+    if '__timelines' not in html and 'data-no-timeline' not in html:      # seek-driven scene: tell HyperFrames not to wait 45 s for a timeline
+        html = html.replace('data-composition-id="main"', 'data-composition-id="main" data-no-timeline', 1)
     data = json.dumps(spec, ensure_ascii=False).replace('</', '<\\/')
     (work / 'index.html').write_text(html.replace('__SPEC__', data).replace('__DURATION__', f'{dur:.3f}'), encoding='utf-8')
     for f in (KIT / 'fonts').glob('*.woff2'):
