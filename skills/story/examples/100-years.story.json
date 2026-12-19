@@ -1,0 +1,1003 @@
+{
+ "title": "What if you woke up 100 years in the future overnight",
+ "mood": "cold",
+ "cast": {
+  "you": {
+   "skin": 13208934,
+   "hair": 2759700,
+   "top": 3104688,
+   "bottom": 3884384,
+   "style": "hoodie"
+  },
+  "mom": {
+   "skin": 15251855,
+   "hair": 6961698,
+   "hairStyle": "long",
+   "top": 8015800,
+   "style": "dress"
+  },
+  "friend": {
+   "skin": 11039308,
+   "hair": 1839630,
+   "hairStyle": "short",
+   "top": 15909424,
+   "bottom": 2964050
+  },
+  "s1": {
+   "skin": 15778970,
+   "hair": 14076072,
+   "hairStyle": "short",
+   "top": 15265010,
+   "bottom": 2764350,
+   "shoes": 2106414
+  },
+  "s2": {
+   "skin": 13208934,
+   "hair": 1839630,
+   "hairStyle": "bun",
+   "top": 13161190,
+   "bottom": 3816018,
+   "style": "dress"
+  },
+  "s3": {
+   "skin": 9067068,
+   "hair": 1839630,
+   "hairStyle": "curly",
+   "top": 3820136,
+   "bottom": 15265010
+  },
+  "woman": {
+   "skin": 15251855,
+   "hair": 14737638,
+   "hairStyle": "bun",
+   "top": 6982266,
+   "bottom": 3817298,
+   "style": "dress",
+   "scale": 0.88
+  }
+ },
+ "shots": [
+  {
+   "set": "street",
+   "era": "past",
+   "time": "6:40 PM",
+   "label": "TONIGHT",
+   "place": "YOUR STREET",
+   "dur": 4.0,
+   "title": {
+    "text": "What if you woke up 100 years in the future overnight?",
+    "hl": "100 years"
+   },
+   "text": "Your street. A normal evening.",
+   "cam": {
+    "from": [
+     -0.5,
+     1.6,
+     8.5
+    ],
+    "to": [
+     -1.8,
+     1.5,
+     7.0
+    ],
+    "look": [
+     -4.2,
+     1.3,
+     0
+    ],
+    "lookTo": [
+     -4.2,
+     1.3,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "mom",
+     "at": [
+      -3.6,
+      0.5
+     ],
+     "rot": 15,
+     "pose": "wave",
+     "face": "happy",
+     "side": "right"
+    },
+    {
+     "who": "friend",
+     "at": [
+      -5.1,
+      0.2
+     ],
+     "rot": -10,
+     "pose": "wave",
+     "face": "smile",
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "6:42 PM",
+   "label": "TONIGHT",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Mom and your best friend say goodnight.",
+   "cam": {
+    "from": [
+     -1.5,
+     1.5,
+     6.0
+    ],
+    "to": [
+     -2.4,
+     1.45,
+     5.0
+    ],
+    "look": [
+     -4.3,
+     1.4,
+     0
+    ],
+    "lookTo": [
+     -4.3,
+     1.4,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "mom",
+     "at": [
+      -3.6,
+      0.5
+     ],
+     "rot": 15,
+     "pose": "wave",
+     "face": "smile",
+     "side": "right",
+     "phase": 1
+    },
+    {
+     "who": "friend",
+     "at": [
+      -5.1,
+      0.2
+     ],
+     "rot": -10,
+     "pose": "wave",
+     "face": "happy",
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:30 PM",
+   "label": "TONIGHT",
+   "place": "YOUR FLAT",
+   "dur": 3.6,
+   "text": "You go to sleep like any other night.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 8,
+     "pitch": -8,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "lock",
+    "data": {
+     "time": "11:30",
+     "date": "Tuesday",
+     "line": "7:00 AM",
+     "charging": true
+    }
+   }
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:31 PM",
+   "label": "TONIGHT",
+   "place": "YOUR FLAT",
+   "dur": 3.2,
+   "text": "Phone charging. Alarm set for 7.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 25,
+     "pitch": -16,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "lock",
+    "data": {
+     "time": "11:30",
+     "date": "Tuesday",
+     "line": "7:00 AM",
+     "charging": true
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "notify",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "future",
+   "variant": "empty",
+   "time": "7:12 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR FLAT",
+   "dur": 3.6,
+   "text": "No bed. No things. Not your walls.",
+   "flash": true,
+   "cam": {
+    "from": [
+     1.6,
+     1.6,
+     2.8
+    ],
+    "to": [
+     0.6,
+     1.5,
+     1.5
+    ],
+    "look": [
+     -0.4,
+     1.4,
+     -3.6
+    ],
+    "lookTo": [
+     -0.4,
+     1.4,
+     -3.6
+    ]
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "7:20 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.6,
+   "text": "You step out onto your street.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.6,
+      13
+     ],
+     "yaw": 0,
+     "walk": 6
+    }
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "7:22 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Nothing is the same.",
+   "cam": {
+    "pov": {
+     "at": [
+      0,
+      6
+     ],
+     "yaw": -8,
+     "pitch": 14,
+     "walk": 2,
+     "pitchTo": 24
+    }
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "7:31 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Your phone has no signal.",
+   "cam": {
+    "pov": {
+     "at": [
+      0,
+      3
+     ],
+     "yaw": 0,
+     "pitch": -8,
+     "walk": 1.2
+    }
+   },
+   "fp": {
+    "phone": "noservice"
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "buzz",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "8:05 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "People stare at your clothes.",
+   "cam": {
+    "pov": {
+     "at": [
+      0,
+      3
+     ],
+     "yaw": 0,
+     "pitch": 0
+    }
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "at": [
+      2.4,
+      -13
+     ],
+     "to": [
+      2.4,
+      -2.5
+     ],
+     "rot": 0,
+     "pose": "walk",
+     "face": "neutral",
+     "phase": 0
+    },
+    {
+     "who": "s2",
+     "at": [
+      -2.2,
+      -16
+     ],
+     "to": [
+      -2.2,
+      -4
+     ],
+     "rot": 0,
+     "pose": "walk",
+     "face": "worry",
+     "phase": 2
+    },
+    {
+     "who": "s3",
+     "at": [
+      0.4,
+      -20
+     ],
+     "to": [
+      0.4,
+      -6
+     ],
+     "rot": 0,
+     "pose": "walk",
+     "phase": 1
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "8:05 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.0,
+   "text": "One stops.",
+   "cam": {
+    "from": [
+     0.2,
+     1.55,
+     2.6
+    ],
+    "to": [
+     0.1,
+     1.55,
+     2.0
+    ],
+    "look": [
+     0,
+     1.5,
+     -1
+    ],
+    "lookTo": [
+     0,
+     1.5,
+     -1
+    ]
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "at": [
+      0,
+      -0.8
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "surprise",
+     "head": [
+      0,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "9:40 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "The caf\u00e9 from last night?",
+   "cam": {
+    "pov": {
+     "at": [
+      -3.5,
+      8
+     ],
+     "yaw": -12,
+     "pitch": 4,
+     "walk": 5
+    }
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "9:40 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Gone. Like it was never here.",
+   "cam": {
+    "from": [
+     2.0,
+     1.8,
+     3.2
+    ],
+    "to": [
+     3.4,
+     2.0,
+     0.8
+    ],
+    "look": [
+     8.5,
+     2.6,
+     -6
+    ],
+    "lookTo": [
+     8.5,
+     2.6,
+     -6
+    ]
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "12:15 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.6,
+   "text": "Your mom. Your best friend. All of them.",
+   "cam": {
+    "pov": {
+     "at": [
+      -1,
+      2
+     ],
+     "yaw": 10,
+     "pitch": 0
+    }
+   },
+   "chars": [
+    {
+     "who": "s3",
+     "at": [
+      -5.2,
+      -3
+     ],
+     "to": [
+      -5.2,
+      -14
+     ],
+     "rot": 180,
+     "pose": "walk"
+    },
+    {
+     "who": "s2",
+     "at": [
+      5.2,
+      -4
+     ],
+     "to": [
+      5.2,
+      -16
+     ],
+     "rot": 180,
+     "pose": "walk",
+     "phase": 2
+    },
+    {
+     "who": "s1",
+     "at": [
+      2,
+      -12
+     ],
+     "to": [
+      2.2,
+      -22
+     ],
+     "rot": 180,
+     "pose": "walk",
+     "phase": 4
+    }
+   ]
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "9:50 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Then you see your own name.",
+   "cam": {
+    "from": [
+     -1.6,
+     2.0,
+     5.2
+    ],
+    "to": [
+     -0.7,
+     2.3,
+     3.8
+    ],
+    "look": [
+     0,
+     2.6,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     2.6,
+     -3.9
+    ]
+   },
+   "hudTop": true
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "9:50 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "On a wall on your street.",
+   "cam": {
+    "from": [
+     4,
+     2.0,
+     10
+    ],
+    "to": [
+     2.6,
+     1.8,
+     7.5
+    ],
+    "look": [
+     0,
+     2.4,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     2.4,
+     -3.9
+    ]
+   }
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "9:52 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Missing for 100 years.",
+   "cam": {
+    "from": [
+     0.2,
+     1.0,
+     0.4
+    ],
+    "to": [
+     0.1,
+     0.7,
+     -1.0
+    ],
+    "look": [
+     0,
+     0.3,
+     -3.3
+    ],
+    "lookTo": [
+     0,
+     0.4,
+     -3.3
+    ]
+   }
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "10:30 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 4.4,
+   "hud": true,
+   "cam": {
+    "from": [
+     0,
+     2.7,
+     3.3
+    ],
+    "to": [
+     0,
+     2.7,
+     1.5
+    ],
+    "look": [
+     0,
+     2.7,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     2.7,
+     -3.9
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "10:30 PM",
+   "label": "A PHOTO OF YOU",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "It shows a photo of you.",
+   "flash": true,
+   "cam": {
+    "from": [
+     -2.2,
+     1.5,
+     6.4
+    ],
+    "to": [
+     -2.8,
+     1.45,
+     5.4
+    ],
+    "look": [
+     -4.3,
+     1.4,
+     0
+    ],
+    "lookTo": [
+     -4.3,
+     1.4,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "mom",
+     "at": [
+      -3.7,
+      0.5
+     ],
+     "rot": 10,
+     "pose": "stand",
+     "face": "happy"
+    },
+    {
+     "who": "friend",
+     "at": [
+      -4.9,
+      0.4
+     ],
+     "rot": -10,
+     "pose": "stand",
+     "face": "happy",
+     "phase": 1
+    }
+   ]
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "2:30 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Someone still comes here.",
+   "cam": {
+    "from": [
+     3.5,
+     1.6,
+     8.0
+    ],
+    "to": [
+     2.4,
+     1.5,
+     6.2
+    ],
+    "look": [
+     0,
+     1.6,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     1.6,
+     -3.9
+    ]
+   }
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "2:30 AM",
+   "timeTo": "6 AM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "You wait all night to see who.",
+   "cam": {
+    "from": [
+     -3.5,
+     1.4,
+     7.5
+    ],
+    "to": [
+     -2.6,
+     1.4,
+     6.2
+    ],
+    "look": [
+     0,
+     1.6,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     1.6,
+     -3.9
+    ]
+   }
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "time": "12:30 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.2,
+   "text": "Nobody comes.",
+   "cam": {
+    "from": [
+     0.3,
+     1.1,
+     4.0
+    ],
+    "to": [
+     0.3,
+     1.1,
+     3.4
+    ],
+    "look": [
+     0,
+     1.4,
+     -8
+    ],
+    "lookTo": [
+     0,
+     1.4,
+     -8
+    ]
+   }
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "6:38 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Golden hour. Footsteps.",
+   "cam": {
+    "from": [
+     -1,
+     1.5,
+     11
+    ],
+    "to": [
+     -1,
+     1.5,
+     9.5
+    ],
+    "look": [
+     0,
+     1.8,
+     -3.9
+    ],
+    "lookTo": [
+     0,
+     1.8,
+     -3.9
+    ]
+   },
+   "chars": [
+    {
+     "who": "woman",
+     "at": [
+      3.0,
+      24
+     ],
+     "to": [
+      0.8,
+      2
+     ],
+     "rot": 180,
+     "pose": "walk",
+     "hold": "flowers",
+     "face": "sad"
+    }
+   ]
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "6:38 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "A woman with flowers.",
+   "cam": {
+    "from": [
+     -3.4,
+     1.3,
+     3.5
+    ],
+    "to": [
+     -2.4,
+     1.3,
+     1.8
+    ],
+    "look": [
+     0.8,
+     1.1,
+     -2.0
+    ],
+    "lookTo": [
+     0.8,
+     1.1,
+     -2.2
+    ]
+   },
+   "chars": [
+    {
+     "who": "woman",
+     "at": [
+      1.6,
+      1.5
+     ],
+     "to": [
+      0.8,
+      -2.2
+     ],
+     "rot": 180,
+     "pose": "walk",
+     "hold": "flowers",
+     "face": "sad",
+     "cadence": 4.2
+    }
+   ]
+  },
+  {
+   "set": "wall",
+   "era": "future",
+   "time": "6:40 PM",
+   "label": "100 YEARS LATER",
+   "place": "YOUR STREET",
+   "dur": 4.6,
+   "text": "She kneels at your name.",
+   "cam": {
+    "from": [
+     -2.6,
+     1.3,
+     0.6
+    ],
+    "to": [
+     -1.7,
+     1.0,
+     -0.2
+    ],
+    "look": [
+     0.8,
+     0.7,
+     -3.0
+    ],
+    "lookTo": [
+     0.8,
+     0.7,
+     -3.0
+    ]
+   },
+   "chars": [
+    {
+     "who": "woman",
+     "at": [
+      0.8,
+      -2.3
+     ],
+     "rot": 180,
+     "pose": "kneel",
+     "hold": "flowers",
+     "face": "sad"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 2.4,
+     "name": "chime",
+     "gain": -8
+    }
+   ]
+  }
+ ],
+ "res": 1,
+ "out": "../../../out/future100.mp4"
+}
