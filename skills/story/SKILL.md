@@ -1,0 +1,48 @@
+---
+name: story
+description: Makes a silent, cinematic 3D story short (1080x1920, about 60 to 85 s) with soft rounded blocky people, real soft lighting, neon glow, a time-of-day clock, a first-person phone with hands, on-screen text and sound effects. No voiceover. Built-in story "What if you woke up 100 years in the future overnight?", and the kit works for any story. Use when the user runs /story or asks for an interactive-3D-style story video, a "what if you woke up..." video, or a text-and-sound-effects-only story.
+---
+
+# /story
+
+A story told with 3D scenes, short captions and sound effects only. **No voice.** Rendered with three.js (PBR materials, sun and moon shadows, bloom), then HyperFrames.
+
+## Run
+
+```bash
+python3 skills/story/build.py skills/story/examples/100-years.story.json
+```
+
+Render on the user's PC when it is attached (see `CLAUDE.md`). Use a plain `"out": "name.mp4"`. The video is delivered to the Youtube folder and ends with the words "TheNewView". Quick look at frames: `--snap 2.0,9.5`. `"res": 0.5` makes a fast draft.
+
+## Rules for a good story
+
+- 60 to 85 s, 18 to 26 shots of 2.5 to 5 s. One idea per caption, 3 to 9 words, correct grammar, no words that are easy to misread.
+- A hook in the first shot (`title` with a highlighted phrase) and a twist or reveal near the end.
+- Vary the time of day. Dusk, night and dawn light the neon best.
+- End on a still, emotional beat. Do not add a call to action.
+
+## Spec
+
+Top level: `title`, `mood` (pad chords: `warm` `cold` `tense` `hopeful`), `cast`, `shots`, `res`, `bloom`, `out`, `outro`.
+
+**cast**: `{name: {skin, hair, hairStyle: short|long|bun|curly|cap|white, top, bottom, shoes, style: hoodie|dress, glasses, scarf, scale}}` with colours as integers (0xRRGGBB).
+
+**shot**:
+- `set`: `street` (with `era`: `past` warm brick, `future` neon glass towers, hover pods, drones), `room` (`variant: "empty"` for a bare room), `wall` (street with a facade wall and a MISSING poster), `park`, `void`.
+- `dur` seconds. `time` / `timeTo` (a clock like `"7:20 AM"`, drives sun, moon, sky, stars, window and neon glow), or `tod`.
+- `cam`: `{from, to, look, lookTo, fov, linear, sway}` or first person `{pov: {at:[x,z], yaw, pitch, pitchTo, eye, walk}}`.
+- `chars`: `[{who, at:[x,z], to, rot, pose, face, head:[yaw,pitch], hold, phase, cadence, side}]`.
+  - poses: `stand walk wave sit kneel handsup hold phone slump point lie`
+  - faces: `neutral smile happy sad worry surprise sleepy serious`
+  - hold: `flowers phone bag`
+- `props`: `[{type, at:[x,z(,y)], rot}]`: tree, lamp, car, pod, drone, table, chair, sign, poster, flowers, candles, bench, bed, nightstand, plant.
+- `fp`: first-person hands and phone: `{phone: lock|noservice|text, data}`; lock data `{time, date, line, charging}`.
+- On screen: `text` (caption), `title {text, hl}`, `label` and `place` (HUD), `clock`, `hud: false`, `hudTop`, `textAt`.
+- Cuts and sound: `cut` (hard cut), `flash` (photo flash), `sfx: [{t, name}]` with `t` relative to the shot.
+
+Sound is automatic: a mood pad, soft whooshes on cuts, a hum indoors, wind outdoors, footsteps for walkers, a tick as each caption lands. Add more with `sfx` (names in `kit/sfx.py`: notify, glitch, camera, heartbeat, buzz, impact, sparkle and more).
+
+## Other stories
+
+Copy the example and change the cast, sets, text and times. Ideas: waking up in the past, the last person awake in the city, a message from yourself, the day everyone's phones went silent. New props or sets go in `PROPS` and `BUILDERS` in `template.html`.

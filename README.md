@@ -14,6 +14,7 @@ Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical 
 | `/anthropic` **new** | A quiet launch film: one locked horizon, whole worlds cutting around it | `every horizon humans have crossed` |
 | `/vox` **new** | A paper-collage explainer: pop-up map, red yarn, highlighter | `why planes avoid Tibet` |
 | `/low-poly` | PS1-era 3D with chunky pixels and wobbly edges | `the dog who waited at the station for 10 years` |
+| `/story` **new** | A silent rounded-blocky 3D story with neon, time of day, a first-person phone, text and sound effects | `what if you woke up 100 years in the future overnight` |
 | `/minecraft` | A voxel build that puts itself together block by block | `build a tiny cottage block by block` |
 | `/zach-3d-films` | A 3D cartoon "what if" explainer, timed to your voiceover (also `/zach-d-films`) | `could ancient armour stop an arrow?` |
 | `/kurzgesagt` | Flat-vector space with glowing planets and label tags | `do all the planets fit between Earth and the Moon?` |
