@@ -546,7 +546,7 @@ function renderAt(t) {
   const hud = $('hud'); hud.style.top = sh.hudTop ? '300px' : '1000px'; const showHud = sh.hud !== false && (sh.label || sh.place || sh.time);
   hud.style.opacity = showHud ? String(smooth(0.15, 0.55, lt) * (1 - smooth(sh.dur - 0.3, sh.dur, lt))) : '0';
   if (showHud) { $('hl').textContent = sh.label || ''; $('ht').textContent = sh.clock === false ? '' : clockText(hh); $('hp').textContent = sh.place || SPEC.place || ''; }
-  const cap = $('cap'); cap.textContent = sh.text || ''; const cin = sh.textAt ?? 0.5; cap.style.opacity = sh.text ? String(smooth(cin, cin + 0.4, lt) * (1 - smooth(sh.dur - 0.35, sh.dur - 0.05, lt))) : '0';
+  const cap = $('cap'); cap.style.top = (sh.capY ?? 1480) + 'px'; cap.textContent = sh.text || ''; const cin = sh.textAt ?? 0.5; cap.style.opacity = sh.text ? String(smooth(cin, cin + 0.4, lt) * (1 - smooth(sh.dur - 0.35, sh.dur - 0.05, lt))) : '0';
   const ttl = $('ttl'); if (sh.title) { const m = sh.title.hl ? sh.title.text.replace(sh.title.hl, '<b>' + sh.title.hl + '</b>') : sh.title.text; ttl.innerHTML = m; ttl.style.opacity = String(smooth(0.2, 0.7, lt) * (1 - smooth(sh.dur - 0.4, sh.dur - 0.05, lt))); } else ttl.style.opacity = '0';
   const next = shots[i + 1], hardIn = sh.cut === 'hard' || i === 0 && sh.cut === 'hard', hardOut = !next || next.cut === 'hard';
   const fin = (i === 0 ? 1 - smooth(0, 0.5, lt) : (sh.cut === 'hard' ? 0 : 1 - smooth(0, 0.28, lt)));
