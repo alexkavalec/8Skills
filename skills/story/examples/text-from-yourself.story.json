@@ -264,7 +264,7 @@
     "data": {
      "lines": [
       "Me (2036)",
-      "Do not take the 8:15 bus tomorrow."
+      "Do not take the 8:15 bus."
      ]
     }
    },
@@ -1062,7 +1062,8 @@
      "name": "chime",
      "gain": -8
     }
-   ]
+   ],
+   "capY": 1680
   }
  ],
  "res": 1,
