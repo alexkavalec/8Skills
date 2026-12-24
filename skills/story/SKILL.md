@@ -53,3 +53,10 @@ Copy the example and change the cast, sets, text and times. Ideas: waking up in 
 ## Graphics stack (the quality bar for every 3D video)
 
 Procedural noise, normal maps and roughness maps on road, pavement, plaster, wood and grass; ground-truth ambient occlusion (GTAO); soft PCF directional shadows from the sun or moon; skin subsurface scattering and Fresnel rim light; planar reflections on wet roads, glossy floors and water; animated water caustics; volumetric height fog with sun scattering; emissive bloom; ACES tone mapping; interior mapping (every facade window is a lit or dark room with parallax); alpha-masked leaves and chain-link fences; characters with walk, run, talk, shrug, cry, clap and cheer cycles, blinking, idle sway and swinging hair. Spec switches: `ao` (0 turns it off), `fog` (multiplier), `wet` (0 to 1, road reflections), `reflections: false`.
+
+## Natural movement (per shot)
+
+- `path: [[x,z],...]` on a char walks it along the line at a steady pace and turns it to face where it goes (use it along the pavement, not across the road). `moveFrom`/`moveDur` limit the walk to part of the shot; `hideAt` hides the char at a time (boards a bus).
+- `seq: [{t, pose, hold, face}, ...]` changes pose over the shot with 0.35 s blends. Extra poses: `pickup` (crouch and reach down), `reach`, `recoil`. `sit` with `seat` (e.g. 0.74 on a bed) sits at that height with the feet near the floor. `hold: "bag"`.
+- `items: [{type: "bag"|"orange"|"bus", pos, rot, hidden, phases: [{t, dur, fall|move|roll: {from, to}}]}]` are free props. `from`/`to` may be `"hand:<who>:<0|1>"` so a bag falls out of a hand or is lifted into one.
+- `crowd: n` passers-by on the pavements (default 4 on street sets, 0 to turn off); `traffic: false` hides the moving cars. The first-person hands are plain mitts (no fingers).

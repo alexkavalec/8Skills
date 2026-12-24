@@ -500,9 +500,9 @@ function bench(p, x, z, ry) {
 }
 function bed(p, x, z, ry, o = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
-  put(g, rb(2.0, 0.4, 2.2, 0.12, mat(0x5a4636)), 0, 0.3, 0); put(g, rb(1.9, 0.3, 2.0, 0.14, mat(0xe9e3da)), 0, 0.62, 0.05);
-  put(g, rb(1.9, 0.14, 1.3, 0.07, mat(o.blanket || 0x5b6fb0)), 0, 0.8, 0.45); put(g, rb(1.9, 1.0, 0.16, 0.06, mat(0x5a4636)), 0, 0.8, -1.05);
-  put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), -0.45, 0.84, -0.7); put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), 0.45, 0.84, -0.7);
+  put(g, rb(2.0, 0.3, 2.2, 0.08, mat(0x5a4636)), 0, 0.15, 0); put(g, rb(1.9, 0.25, 2.0, 0.1, mat(0xe9e3da)), 0, 0.43, 0.05);
+  put(g, rb(1.9, 0.14, 1.3, 0.07, mat(o.blanket || 0x5b6fb0)), 0, 0.6, 0.45); put(g, rb(1.9, 0.9, 0.16, 0.06, mat(0x5a4636)), 0, 0.55, -1.05);
+  put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), -0.45, 0.62, -0.7); put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), 0.45, 0.62, -0.7);
 }
 function nightstand(p, x, z) {
   const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g);
@@ -550,7 +550,7 @@ function buildStreet(g, era, v) {
   if (F) { for (let i = 0; i < 5; i++) { const d = drone(g, rnd() * 8 - 4, 3 + rnd() * 5, 8 - i * 14); d.userData.ph = rnd() * 6; }
     g.userData.pods = [pod(g, 1.6, -20), pod(g, -1.7, -48, 0x40264a), pod(g, 1.7, 10, 0x1f3a4a)].map((p, i) => { p.rotation.y = i % 2 ? Math.PI : 0; return p; });
     sign(g, 8.2, 3.7, -6, -Math.PI / 2, ['DRONE HUB', { text: 'OPEN 24 / 7', color: '#ff9ee6' }], { w: 3.6, h: 1.2 }); }
-  else { car(g, 3.4, 6, 0, 0xc35a4a); car(g, -3.4, -14, Math.PI, 0x4a7ac3); car(g, 3.4, -40, 0, 0xe0c25a);
+  else { car(g, 2.6, -16, 0, 0xe0c25a); g.userData.cars = [[1.1, -1, 0xc35a4a, 5, 6.5], [1.1, -1, 0x4a7ac3, -45, 7.5], [-1.1, 1, 0x6a8a5a, -20, 7], [-1.1, 1, 0xd8d2c4, 30, 6]].map(([x, dir, col, z0, sp]) => ({ obj: car(g, x, z0, dir > 0 ? 0 : Math.PI, col), x, dir, z0, sp }));
     table(g, -6.2, 0, {}); table(g, -6.4, -4, {}); }
 }
 function buildRoom(g, era, v) {
@@ -674,51 +674,86 @@ function makeChar(d) {
   c.heldKind = '';
   return c;
 }
+function makeBag() {
+  const g = new THREE.Group(); const b = rb(0.32, 0.36, 0.16, 0.05, mat(0xa06a42, { roughness: 0.75 })); b.castShadow = true; b.position.y = -0.2; g.add(b);
+  const h = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 8, 20, Math.PI), mat(0x6a4326)); h.position.set(0, -0.02, 0); g.add(h);
+  const t = rb(0.3, 0.06, 0.15, 0.02, mat(0xe9d9b8)); t.position.y = -0.03; g.add(t); return g;
+}
 function holdItem(c, kind) {
   if (c.heldKind === kind) return; c.heldKind = kind; while (c.held.children.length) c.held.remove(c.held.children[0]);
   if (kind === 'flowers') { const cone = cyl(0.03, 0.17, 0.5, 10, mat(0xe0a060)); cone.position.y = 0.05; cone.rotation.z = 0.1; c.held.add(cone); [[0xd7263d, 0.02], [0xf4b942, -0.08], [0xf6d6e4, 0.1], [0xd7263d, 0.0]].forEach(([col, dx], i) => { const b = ball(0.095, mat(col, { roughness: 0.6 })); b.position.set(dx, 0.34 + (i % 2) * 0.05, (i % 2) * 0.05); c.held.add(b); }); c.held.rotation.set(0, 0, 0); }
   if (kind === 'phone') { const p = rb(0.12, 0.22, 0.02, 0.01, mat(0x15171d)); p.position.set(0, 0.02, 0.05); c.held.add(p); }
-  if (kind === 'bag') { const b = rb(0.3, 0.34, 0.14, 0.05, mat(0x8a5a3a)); b.position.set(0, -0.2, 0); c.held.add(b); }
+  if (kind === 'bag') c.held.add(makeBag());
 }
-function poseChar(c, o, t, k) {            // o: the shot's description of this character; k: 0..1 through the shot
-  const P = o.pose || 'stand', pr = o.phase || 0, run = P === 'run', cad = o.cadence || (run ? 8.6 : 5.2), ph = pr + t * cad, at = o.at || [0, 0];
-  let x = at[0], z = at[1];
-  if (o.to) { const e = o.ease === 'smooth' || o.linear === false ? smooth(0, 1, k) : k; x = lerp(at[0], o.to[0], e); z = lerp(at[1], o.to[1], e); }
-  c.root.position.set(x, 0, z); const r0 = o.rot || 0; c.root.rotation.y = lerp(r0, o.rotTo ?? r0, smooth(0, 1, k)) * Math.PI / 180;
-  const A = c.arms, L = c.legs; let hy = 0.8, lean = 0, twist = 0, roll = 0, hp = 0, hyaw = 0, hroll = 0, gaze = o.gaze || 0;
-  A.forEach((a) => { a.ar.rotation.set(0, 0, 0); a.fo.rotation.set(0, 0, 0); }); L.forEach((l) => { l.th.rotation.set(0, 0, 0); l.sh.rotation.set(0, 0, 0); });
-  c.torso.rotation.set(0, 0, 0);
-  const moving = P === 'walk' || run;
-  // idle layer: breathing, weight shift, loose arms, a slowly wandering head
+const R3 = () => ({ x: 0, y: 0, z: 0 });
+// one pose -> plain numbers (so two poses can be blended): kk is the progress through the current pose, 0..1 over ~4 s
+function solvePose(P, o, t, kk, pr) {
+  const S = { hy: 0.8, lean: 0, twist: 0, roll: 0, hp: 0, hyaw: 0, hroll: 0, A: [{ ar: R3(), fo: R3() }, { ar: R3(), fo: R3() }], L: [{ th: R3(), sh: R3() }, { th: R3(), sh: R3() }] };
+  const A = S.A, L = S.L, run = P === 'run', moving = P === 'walk' || run, cad = o.cadence || (run ? 8.6 : 5.2), ph = pr + t * cad;
+  if (!moving) { S.roll += Math.sin(t * 0.7 + pr) * 0.018; S.twist += Math.sin(t * 0.5 + pr) * 0.03; S.hyaw += Math.sin(t * 0.6 + pr * 2) * 0.07; S.hp += Math.sin(t * 0.8 + pr) * 0.025;
+    A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (0.07 + Math.sin(t * 0.9 + i) * 0.02); a.ar.x = Math.sin(t * 1.1 + i * 2 + pr) * 0.04; a.fo.x = -0.1; }); }
+  if (moving) { const sn = Math.sin(ph), cs = Math.cos(ph), amp = run ? 1.0 : 0.62, sw = run ? 0.95 : 0.52;
+    L[0].th.x = sn * amp; L[1].th.x = -sn * amp; L[0].sh.x = Math.max(0, -cs * 0.6 - sn * 0.4) * (run ? 1.6 : 0.95); L[1].sh.x = Math.max(0, cs * 0.6 + sn * 0.4) * (run ? 1.6 : 0.95);
+    A[0].ar.x = -sn * sw; A[1].ar.x = sn * sw; A[0].fo.x = -(run ? 1.1 : 0.2) - Math.max(0, sn) * 0.3; A[1].fo.x = -(run ? 1.1 : 0.2) - Math.max(0, -sn) * 0.3;
+    A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * 0.06; });
+    S.hy += Math.abs(cs) * (run ? 0.06 : 0.035) - 0.02; S.lean = run ? 0.2 : 0.06; S.twist = sn * (run ? 0.2 : 0.1); S.roll = cs * 0.035; S.hyaw = -S.twist * 0.8; S.hp = -S.lean * 0.6 + Math.abs(cs) * 0.015; }
+  if (P === 'wave') { const w = Math.sin(t * 7.5 + pr), side = o.side === 'left' ? 0 : 1, sg = side ? -1 : 1; A[side].ar.z = sg * (2.5 + w * 0.05); A[side].fo.z = sg * (0.15 + w * 0.55); S.hroll = sg * 0.06; S.roll += sg * 0.02; }
+  if (P === 'talk') { A[1].ar.x = -0.65 + Math.sin(t * 3.1 + pr) * 0.28; A[1].fo.x = -0.95 + Math.sin(t * 4.3 + pr) * 0.32; A[0].ar.x = -0.25 + Math.sin(t * 2.3 + 1) * 0.12; A[0].fo.x = -0.6; S.hp += Math.sin(t * 2.7 + pr) * 0.05; S.hyaw += Math.sin(t * 1.3 + pr) * 0.1; }
+  if (P === 'shrug') { const u = smooth(0, 0.14, kk); A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (0.45 + Math.sin(t * 3) * 0.03) * u; a.ar.x = -0.25 * u; a.fo.x = -1.0 * u; }); S.hroll = 0.12 * u; S.hp -= 0.04; }
+  if (P === 'cry') { A.forEach((a) => { a.ar.x = -2.1; a.fo.x = -1.7; }); S.hp = 0.32; S.roll += Math.sin(t * 14) * 0.01; S.lean = 0.08; }
+  if (P === 'clap') { const u = Math.sin(t * 13 + pr); A.forEach((a, i) => { a.ar.x = -1.15; a.fo.x = -0.5; a.ar.y = (i ? 1 : -1) * (0.45 + u * 0.3); }); }
+  if (P === 'cheer') { A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (2.6 + Math.sin(t * 9 + i) * 0.1); }); S.hy += Math.abs(Math.sin(t * 6 + pr)) * 0.09; S.hp = -0.12; }
+  if (P === 'sit') { S.hy = o.seat ?? 0.56; const ta = o.seat ? 0.95 : 1.55; L.forEach((l) => { l.th.x = -ta; l.sh.x = ta * 0.95; }); A.forEach((a) => { a.ar.x = -0.5; a.fo.x = -0.6; }); S.lean = 0.04; }
+  if (P === 'kneel' || P === 'pickup') { const dn = smooth(0, 0.14, kk); S.hy = lerp(0.8, 0.4, dn); L[0].th.x = -0.05 * dn; L[1].th.x = -0.05 * dn; L.forEach((l) => { l.sh.x = 1.62 * dn; }); S.lean = 0.16 * dn; S.hp += 0.14 * dn;
+    A.forEach((a) => { a.ar.x = -0.75 * dn; a.fo.x = -0.5 * dn; });
+    if (P === 'pickup') { const rc = smooth(0.1, 0.3, kk); S.lean = lerp(0.16, 0.5, rc) * dn; A.forEach((a, i) => { a.ar.x = lerp(-0.75, -1.35, rc) * dn; a.fo.x = lerp(-0.5, -0.1, rc) * dn; a.ar.z = (i ? -1 : 1) * 0.12; }); S.hp += 0.15 * rc; } }
+  if (P === 'handsup') A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * 2.4; a.fo.z = (i ? -1 : 1) * 0.15; });
+  if (P === 'hold' || o.hold) { const u = smooth(0, 0.1, kk); A[1].ar.x = -1.0 * u; A[1].fo.x = -0.9 * u; A[0].ar.x = -0.9 * u; A[0].fo.x = -0.8 * u; }
+  if (P === 'phone') { const u = smooth(0, 0.1, kk); A.forEach((a) => { a.ar.x = -1.15 * u; a.fo.x = -1.0 * u; }); S.hp += 0.3 * u; S.hyaw *= 0.3; }
+  if (P === 'slump') { S.lean = 0.22; S.hp = 0.2; A.forEach((a) => { a.ar.x = 0.08; }); }
+  if (P === 'point') { const u = smooth(0, 0.08, kk); A[1].ar.x = -1.57 * u; A[1].fo.x = -0.05; }
+  if (P === 'lie') { S.hy = 0.3; }
+  if (P === 'reach') { const u = smooth(0, 0.1, kk); A[1].ar.x = -1.5 * u; A[1].fo.x = -0.1 * u; S.lean = 0.1 * u; }
+  if (P === 'recoil') { const u = smooth(0, 0.06, kk); A.forEach((a, i) => { a.ar.x = -0.4 * u; a.ar.z = (i ? -1 : 1) * 0.5 * u; a.fo.x = -0.9 * u; }); S.lean = -0.1 * u; S.hp = -0.1 * u; }
+  return S;
+}
+function blendS(a, b, k) {
+  const out = { A: [], L: [] }; for (const key of ['hy', 'lean', 'twist', 'roll', 'hp', 'hyaw', 'hroll']) out[key] = lerp(a[key], b[key], k);
+  const jb = (p, q) => ({ x: lerp(p.x, q.x, k), y: lerp(p.y, q.y, k), z: lerp(p.z, q.z, k) });
+  for (let i = 0; i < 2; i++) { out.A.push({ ar: jb(a.A[i].ar, b.A[i].ar), fo: jb(a.A[i].fo, b.A[i].fo) }); out.L.push({ th: jb(a.L[i].th, b.L[i].th), sh: jb(a.L[i].sh, b.L[i].sh) }); }
+  return out;
+}
+function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of this character; k: 0..1 through the shot; lt: seconds into the shot
+  const pr = o.phase || 0, A = c.arms, L = c.legs;
+  // position: a straight run, or a path (walked at a steady pace, facing where it goes)
+  let x, z, rotDeg = o.rot || 0, forcedWalk = false;
+  const at = o.at || [0, 0], km = o.moveDur ? clamp((lt - (o.moveFrom || 0)) / o.moveDur, 0, 1) : k, travelling = !o.moveDur || (km > 0 && km < 1);
+  if (o.path && o.path.length > 1) { const pts = o.path, seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+    let d = km * tot, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const f = seg[i] ? clamp(d / seg[i], 0, 1) : 0;
+    x = lerp(pts[i][0], pts[i + 1][0], f); z = lerp(pts[i][1], pts[i + 1][1], f); const dx = pts[i + 1][0] - pts[i][0], dz = pts[i + 1][1] - pts[i][1]; const target = Math.atan2(dx, dz) * 180 / Math.PI;
+    if (o.rot === undefined) { const prev = c._yaw ?? target; let diff = ((target - prev + 540) % 360) - 180; rotDeg = prev + diff * 0.2; c._yaw = rotDeg; } forcedWalk = travelling; }
+  else { x = at[0]; z = at[1]; if (o.to) { const e = o.ease === 'smooth' || o.linear === false ? smooth(0, 1, km) : km; x = lerp(at[0], o.to[0], e); z = lerp(at[1], o.to[1], e); if (o.moveDur) forcedWalk = travelling && o.pose === undefined; } rotDeg = lerp(rotDeg, o.rotTo ?? rotDeg, smooth(0, 1, k)); }
+  c.root.position.set(x, 0, z); c.root.rotation.y = rotDeg * Math.PI / 180;
+  // pose: one, or a sequence that crossfades over 0.35 s
+  const seq = o.seq || [{ t: 0, pose: forcedWalk ? 'walk' : (o.pose || 'stand') }];
+  let si = 0; for (let i = 0; i < seq.length; i++) if (lt >= seq[i].t) si = i;
+  const cur = seq[si], since = lt - cur.t, kk = clamp(since / 4, 0, 1);
+  const holdK = cur.hold !== undefined ? cur.hold : (o.hold || (cur.pose === 'phone' ? 'phone' : ''));
+  const oo = Object.assign({}, o, { hold: holdK });
+  let S = solvePose(cur.pose || 'stand', oo, t, kk, pr);
+  if (si > 0 && since < 0.35) S = blendS(solvePose(seq[si - 1].pose || 'stand', oo, t, 1, pr), S, smooth(0, 0.35, since));
   c.torso.scale.set(1, 1 + Math.sin(t * 2.2 + pr) * 0.012, 1 + Math.sin(t * 2.2 + pr) * 0.01);
-  if (!moving) { roll += Math.sin(t * 0.7 + pr) * 0.018; twist += Math.sin(t * 0.5 + pr) * 0.03; hyaw += Math.sin(t * 0.6 + pr * 2) * 0.07; hp += Math.sin(t * 0.8 + pr) * 0.025;
-    A.forEach((a, i) => { a.ar.rotation.z = (i ? -1 : 1) * (0.07 + Math.sin(t * 0.9 + i) * 0.02); a.ar.rotation.x = Math.sin(t * 1.1 + i * 2 + pr) * 0.04; a.fo.rotation.x = -0.1; }); }
-  if (moving) { const s = Math.sin(ph), cs = Math.cos(ph), amp = run ? 1.0 : 0.62, sw = run ? 0.95 : 0.52;
-    L[0].th.rotation.x = s * amp; L[1].th.rotation.x = -s * amp; L[0].sh.rotation.x = Math.max(0, -cs * 0.6 - s * 0.4) * (run ? 1.6 : 0.95); L[1].sh.rotation.x = Math.max(0, cs * 0.6 + s * 0.4) * (run ? 1.6 : 0.95);
-    A[0].ar.rotation.x = -s * sw; A[1].ar.rotation.x = s * sw; A[0].fo.rotation.x = -(run ? 1.1 : 0.2) - Math.max(0, s) * 0.3; A[1].fo.rotation.x = -(run ? 1.1 : 0.2) - Math.max(0, -s) * 0.3;
-    A.forEach((a, i) => { a.ar.rotation.z = (i ? -1 : 1) * 0.06; });
-    hy += Math.abs(cs) * (run ? 0.06 : 0.035) - 0.02; lean = run ? 0.2 : 0.06; twist = s * (run ? 0.2 : 0.1); roll = cs * 0.035; hyaw = -twist * 0.8; hp = -lean * 0.6 + Math.abs(cs) * 0.015; }
-  if (P === 'wave') { const w = Math.sin(t * 7.5 + pr), side = o.side === 'left' ? 0 : 1, sg = side ? -1 : 1; A[side].ar.rotation.z = sg * (2.5 + w * 0.05); A[side].fo.rotation.z = sg * (0.15 + w * 0.55); hroll = sg * 0.06; roll += sg * 0.02; }
-  if (P === 'talk') { A[1].ar.rotation.x = -0.65 + Math.sin(t * 3.1 + pr) * 0.28; A[1].fo.rotation.x = -0.95 + Math.sin(t * 4.3 + pr) * 0.32; A[0].ar.rotation.x = -0.25 + Math.sin(t * 2.3 + 1) * 0.12; A[0].fo.rotation.x = -0.6; hp += Math.sin(t * 2.7 + pr) * 0.05; hyaw += Math.sin(t * 1.3 + pr) * 0.1; }
-  if (P === 'shrug') { const u = smooth(0, 0.2, k); A.forEach((a, i) => { a.ar.rotation.z = (i ? -1 : 1) * (0.45 + Math.sin(t * 3) * 0.03) * u; a.ar.rotation.x = -0.25 * u; a.fo.rotation.x = -1.0 * u; }); hroll = 0.12 * u; hp -= 0.04; }
-  if (P === 'cry') { A.forEach((a) => { a.ar.rotation.x = -2.1; a.fo.rotation.x = -1.7; }); hp = 0.32; roll += Math.sin(t * 14) * 0.01; lean = 0.08; }
-  if (P === 'clap') { const u = Math.sin(t * 13 + pr); A.forEach((a, i) => { a.ar.rotation.x = -1.15; a.fo.rotation.x = -0.5; a.ar.rotation.y = (i ? 1 : -1) * (0.45 + u * 0.3); }); }
-  if (P === 'cheer') { A.forEach((a, i) => { a.ar.rotation.z = (i ? -1 : 1) * (2.6 + Math.sin(t * 9 + i) * 0.1); }); hy += Math.abs(Math.sin(t * 6 + pr)) * 0.09; hp = -0.12; }
-  if (P === 'sit') { hy = 0.56; L.forEach((l) => { l.th.rotation.x = -1.55; l.sh.rotation.x = 1.5; }); A.forEach((a) => { a.ar.rotation.x = -0.5; a.fo.rotation.x = -0.6; }); }
-  if (P === 'kneel') { const dn = smooth(0, 0.22, k); hy = lerp(0.8, 0.4, dn); L.forEach((l) => { l.th.rotation.x = -0.05; l.sh.rotation.x = 1.62 * dn; }); lean = 0.16 * dn; A.forEach((a) => { a.ar.rotation.x = -0.75 * dn; a.fo.rotation.x = -0.5 * dn; }); hp += 0.14 * dn; }
-  if (P === 'handsup') A.forEach((a, i) => { a.ar.rotation.z = (i ? -1 : 1) * 2.4; a.fo.rotation.z = (i ? -1 : 1) * 0.15; });
-  if (P === 'hold' || o.hold) { const u = smooth(0, 0.14, k); A[1].ar.rotation.x = -1.0 * u; A[1].fo.rotation.x = -0.9 * u; A[0].ar.rotation.x = -0.9 * u; A[0].fo.rotation.x = -0.8 * u; }
-  if (P === 'phone') { const u = smooth(0, 0.14, k); A.forEach((a) => { a.ar.rotation.x = -1.15 * u; a.fo.rotation.x = -1.0 * u; }); hp += 0.3 * u; hyaw *= 0.3; }
-  if (P === 'slump') { lean = 0.22; hp = 0.2; A.forEach((a) => { a.ar.rotation.x = 0.08; }); }
-  if (P === 'point') { const u = smooth(0, 0.12, k); A[1].ar.rotation.x = -1.57 * u; A[1].fo.rotation.x = -0.05; }
-  if (P === 'lie') { hy = 0.3; }
+  let hp = S.hp, hyaw = S.hyaw, gaze = o.gaze || 0;
   if (o.nod) hp += Math.sin(t * 5 + pr) * 0.1 * smooth(0, 0.1, k);
   if (o.head) { hyaw = (o.head[0] || 0) * Math.PI / 180; hp += (o.head[1] || 0) * Math.PI / 180; }
   if (Math.abs(hyaw) > 0.18) gaze = Math.sign(hyaw);
-  c.hips.position.y = hy; c.hips.rotation.set(lean, twist * -0.5, roll); c.torso.rotation.set(0, twist, 0); c.head.rotation.set(hp, hyaw - twist * 0.0, hroll);
+  A.forEach((a, i) => { a.ar.rotation.set(S.A[i].ar.x, S.A[i].ar.y, S.A[i].ar.z); a.fo.rotation.set(S.A[i].fo.x, S.A[i].fo.y, S.A[i].fo.z); });
+  L.forEach((l, i) => { l.th.rotation.set(S.L[i].th.x, S.L[i].th.y, S.L[i].th.z); l.sh.rotation.set(S.L[i].sh.x, S.L[i].sh.y, S.L[i].sh.z); });
+  c.hips.position.y = S.hy; c.hips.rotation.set(S.lean, S.twist * -0.5, S.roll); c.torso.rotation.set(0, S.twist, 0); c.head.rotation.set(hp, hyaw, S.hroll);
+  const moving = cur.pose === 'walk' || cur.pose === 'run' || forcedWalk, ph = pr + t * (o.cadence || (cur.pose === 'run' ? 8.6 : 5.2));
   c.hairBack.rotation.x = moving ? 0.12 + Math.sin(ph * 2 + 1) * 0.08 : Math.sin(t * 1.3 + pr) * 0.025 - hp * 0.4;
-  holdItem(c, o.hold || (P === 'phone' ? 'phone' : '')); c.face.material.map = faceTex(o.face || 'neutral', ((t + pr * 0.7) % 3.4) < 0.13, gaze);
-  c.root.visible = true;
+  holdItem(c, holdK); c.face.material.map = faceTex(cur.face || o.face || 'neutral', ((t + pr * 0.7) % 3.4) < 0.13, gaze);
+  c.root.visible = !(o.hideAt !== undefined && lt >= o.hideAt);
 }
 
 // ------------------------------------------------------------ first-person hands and phone
@@ -732,9 +767,7 @@ function buildFP() {
     const arm = new THREE.Group(); arm.position.set(s * 0.115, -0.24, -0.3); arm.rotation.set(-1.2, s * -0.32, s * 0.04); arm.scale.setScalar(0.75); fp.add(arm);
     put(arm, capsule(0.06, 0.5, sleeve), 0, -0.12, 0);
     put(arm, capsule(0.052, 0.07, skinH), 0, 0.2, 0);              // wrist
-    put(arm, rb(0.11, 0.1, 0.06, 0.04, skinH), 0, 0.3, 0);            // palm
-    for (let i = 0; i < 3; i++) { const f = capsule(0.017, 0.06, skinH); f.position.set(-s * (0.06 + i * 0.004), 0.3 + (i - 1) * 0.03, -0.02); f.rotation.z = s * 1.2; arm.add(f); f.castShadow = false; }
-    const th = capsule(0.02, 0.06, skinH); th.position.set(-s * 0.045, 0.37, 0.04); th.rotation.set(0.2, 0, s * 0.9); arm.add(th);
+    put(arm, rb(0.12, 0.13, 0.08, 0.04, skinH), 0, 0.31, 0);            // blocky mitten hand, no fingers
   }
   fpPhone = new THREE.Group(); fpPhone.position.set(0, -0.1, -0.5); fpPhone.rotation.set(-0.25, 0, 0); fpPhone.scale.setScalar(0.72); fp.add(fpPhone);
   const frame = mat(0x2a2d36, { roughness: 0.28, metalness: 0.75 });
@@ -788,6 +821,20 @@ function phoneScreen(kind, data = {}) {
 // ------------------------------------------------------------ the timeline
 const shots = SPEC.shots; let acc = 0; const starts = shots.map((s) => { const a = acc; acc += s.dur; return a; });
 const cast = {}; for (const [id, d] of Object.entries(SPEC.cast || {})) cast[id] = makeChar(d);
+const itemMap = {}, itemObjs = [];
+function makeItem(type) {
+  const g = new THREE.Group();
+  if (type === 'bag') { const b = makeBag(); b.position.y = 0.38; g.add(b); }
+  else if (type === 'orange') { const o = ball(0.075, fxMat(0xf08a1c, { rim: 0.2, m: { roughness: 0.55, emissive: 0xf08a1c, emissiveIntensity: 0.08 } })); o.castShadow = true; o.position.y = 0.075; g.add(o); const lf = rb(0.05, 0.01, 0.03, 0.005, mat(0x3f7f3a)); lf.position.set(0, 0.15, 0); g.add(lf); }
+  else if (type === 'bus') { const body = rb(2.5, 2.7, 9.2, 0.35, mat(0xd8493a, { roughness: 0.45, metalness: 0.2 })); body.position.y = 1.75; body.castShadow = true; g.add(body);
+    const st = rb(2.52, 0.4, 9.22, 0.1, mat(0xf2f0ea)); st.position.y = 1.2; g.add(st); const win = rb(2.54, 0.85, 8.0, 0.2, mat(0x1a2236, { roughness: 0.12, metalness: 0.5 })); win.position.y = 2.2; g.add(win);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.4), new THREE.MeshBasicMaterial({ map: textTex([{ text: '8:15  TOWN', color: '#ffb35a' }], { w: 512, h: 128, size: 70, bg: '#0a0a0a' }), toneMapped: false })); sg.position.set(0, 2.85, 4.62); g.add(sg);
+    for (const sx of [-1, 1]) for (const sz of [-3, 3]) { const w = cyl(0.5, 0.5, 0.3, 18, mat(0x16181d)); w.rotation.z = Math.PI / 2; put(g, w, sx * 1.15, 0.5, sz); }
+    const hl = glow(0xfff2c0); for (const sx of [-0.8, 0.8]) { const l = ball(0.14, hl); l.position.set(sx, 1.0, 4.62); g.add(l); } }
+  g.visible = false; return g;
+}
+const extras = []; { const pal = [[0xd9a066, 0x2a1d14, 0x9a3a3a, 0x2a2f3c, 'short'], [0xf0c9a8, 0x6a3b1e, 0x3a7a5a, 0x3a2f52, 'long'], [0x8d5a3a, 0x1c1c1c, 0xd0d0d6, 0x2a2f3c, 'curly'], [0xe8b98f, 0xcfae6a, 0x4a6fd0, 0x3b4560, 'bun'], [0xc98d66, 0x2a1c14, 0xe0a23a, 0x2f3a5a, 'cap'], [0xf0c9a8, 0x1c1c1c, 0x6a4a8a, 0x2a2a30, 'short'], [0xb07a52, 0x3a2a1a, 0x2f8f8f, 0x3a3a46, 'long'], [0xe8b98f, 0xdddddd, 0x8a5a3a, 0x3a3f4a, 'white']];
+  pal.forEach(([skin, hair, top, bottom, hs], j) => extras.push({ c: makeChar({ skin, hair, top, bottom, hairStyle: hs, scale: 0.9 + (j % 3) * 0.03 }), dir: j % 2 ? 1 : -1, x: j < 4 ? 4.6 + j * 0.55 : -(4.6 + (j - 4) * 0.6), z0: j * 8.3 })); }
 buildFP();
 const clockText = (h) => { const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.round((h - Math.floor(h)) * 60) % 60; const ap = hh >= 12 ? 'PM' : 'AM'; return `${(hh % 12) || 12}:${String(mm).padStart(2, '0')} ${ap}`; };
 const cp = new THREE.Vector3(), ct = new THREE.Vector3(), V = (a) => new THREE.Vector3(...a);
@@ -819,9 +866,30 @@ function drawShot(i, t) {
   // animated bits of the set
   set.traverse((o) => { const u = o.userData; if (u.drone) { o.position.y = u.y0 + Math.sin(t * 1.3 + (u.ph || 0)) * 0.25; o.rotation.y = t * 0.5; } if (u.flame !== undefined) o.scale.set(1, 1.5 + Math.sin(t * 9 + u.flame * 2) * 0.25, 1); });
   if (set.userData.pods) set.userData.pods.forEach((p, j) => { const dir = j % 2 ? 1 : -1; p.position.z = ((p.position.z - dir * 0.0 + (j * 37) % 100 - 50 + dir * t * (3 + j)) % 140) - 70 + 0; });
-  // characters
-  for (const id in cast) cast[id].root.visible = false;
-  for (const o of (sh.chars || [])) { const c = cast[o.who]; if (!c) continue; poseChar(c, o, t, k); c.root.position.x += off; }
+  if (set.userData.cars) for (const q of set.userData.cars) q.obj.visible = sh.traffic !== false, q.obj.position.z = ((q.z0 + q.dir * q.sp * t + 90) % 130 + 130) % 130 - 90;
+  // characters (and the passers-by who keep the street alive)
+  for (const id in cast) cast[id].root.visible = false; for (const e of extras) e.c.root.visible = false;
+  const nCrowd = (sh.set === 'street' || sh.set === 'wall') ? (sh.crowd ?? 4) : 0;
+  for (let j = 0; j < Math.min(nCrowd, extras.length); j++) { const e = extras[j], ln = ((t * 1.25 * e.dir + e.z0) % 60 + 60) % 60 - 44;
+    poseChar(e.c, { at: [e.x, ln], rot: e.dir > 0 ? 0 : 180, pose: 'walk', phase: j * 1.7, cadence: 4.6 + (j % 3) * 0.4, face: 'neutral' }, t, 0, 0); e.c.root.position.x += off; }
+  for (const o of (sh.chars || [])) { const c = cast[o.who]; if (!c) continue; poseChar(c, o, t, k, lt); c.root.position.x += off; }
+  // free-moving props (a dropped bag, rolling oranges, a bus): keyframed phases, positions can follow a hand
+  for (const o3 of itemObjs) o3.visible = false;
+  (sh.items || []).forEach((it, n) => {
+    const key = i + ':' + n; let ob = itemMap[key]; if (!ob) { ob = itemMap[key] = makeItem(it.type); scene.add(ob); itemObjs.push(ob); }
+    const tg = (v, at) => { if (typeof v !== 'string') return new THREE.Vector3(v[0], v[1], v[2]); const [, who, idx] = v.split(':'); const c = cast[who], co = (sh.chars || []).find((q) => q.who === who);
+      poseChar(c, co, starts[i] + at, clamp(at / sh.dur, 0, 1), at); c.root.position.x += off; c.root.updateMatrixWorld(true); const p = c.arms[+idx].hand.getWorldPosition(new THREE.Vector3()); p.x -= off; if (it.type === 'bag') p.y -= 0.36; return p; };
+    let cur = it.pos ? new THREE.Vector3(...it.pos) : null, pos = cur && cur.clone(), vis = !it.hidden && !!cur;
+    for (const ph of it.phases || []) { if (lt < ph.t) break; const dur = ph.dur || 0.5, q = clamp((lt - ph.t) / dur, 0, 1), spec = ph.fall || ph.move || ph.roll;
+      if (spec) { const from = spec.from ? tg(spec.from, ph.t) : (cur || new THREE.Vector3()), to = tg(spec.to, ph.t + dur); if (spec.dy) to.y += spec.dy; if (spec.from && spec.dy) from.y += spec.dy;
+        const e = ph.fall ? q * q : ph.roll ? 1 - (1 - q) * (1 - q) : ph.lin ? q : (ph.easeOut ? 1 - (1 - q) * (1 - q) : ph.easeIn ? q * q : smooth(0, 1, q));
+        pos = from.clone().lerp(to, e); vis = true;
+        if (ph.fall && q >= 1) { const bq = (lt - ph.t - dur) / 0.34; if (bq < 1) pos.y += Math.sin(Math.PI * bq) * (ph.bounce ?? 0.1) * (1 - bq); }
+        if (q >= 1) { cur = to.clone(); if (ph.hideAfter) vis = false; if (!pos) pos = cur.clone(); } else if (ph.roll) ob.rotation.z = -e * (ph.spin ?? 6); }
+      if (ph.hide) vis = false; if (ph.show) vis = true; }
+    if (vis && pos) { ob.position.set(pos.x + off, pos.y, pos.z); ob.rotation.y = (it.rot || 0) * Math.PI / 180; ob.visible = true; }
+  });
+  for (const o of (sh.chars || [])) { const c = cast[o.who]; if (c) { poseChar(c, o, t, k, lt); c.root.position.x += off; } }
   // first person
   fp.visible = !!sh.fp;
   if (sh.fp) { const f = sh.fp, rise = smooth(0, 0.18, k) * (1 - smooth(0.88, 1, k)); fp.position.set(Math.sin(t * 1.2) * 0.004, -0.34 * (1 - rise) + Math.sin(t * 1.6) * 0.004, 0);
