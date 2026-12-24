@@ -156,7 +156,8 @@
     "data": {
      "time": "11:09",
      "date": "Tuesday",
-     "line": "7:00 AM"
+     "line": "7:00 AM",
+     "clock": "11:09"
     }
    },
    "capY": 760,
@@ -183,12 +184,16 @@
     }
    },
    "fp": {
-    "phone": "text",
+    "phone": "lock",
     "data": {
-     "lines": [
-      "New message",
-      "From: Me, 10 years later"
-     ]
+     "time": "11:11",
+     "date": "Tuesday",
+     "clock": "11:11",
+     "notif": {
+      "app": "Messages",
+      "title": "Me, 10 years later",
+      "text": "Do not be scared. It is me."
+     }
     }
    },
    "sfx": [
@@ -230,10 +235,13 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "Me (2036)",
-      "Do not be scared. It is me."
-     ]
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      }
+     ],
+     "clock": "11:12"
     }
    },
    "capY": 760,
@@ -262,10 +270,16 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "Me (2036)",
-      "Do not take the 8:15 bus."
-     ]
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      },
+      {
+       "text": "Do not take the 8:15 bus."
+      }
+     ],
+     "clock": "11:13"
     }
    },
    "sfx": [
@@ -346,10 +360,21 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "You",
-      "Who is this?"
-     ]
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      },
+      {
+       "text": "Do not take the 8:15 bus."
+      },
+      {
+       "text": "Who is this?",
+       "me": true
+      }
+     ],
+     "clock": "3:10",
+     "status": "typing..."
     }
    },
    "capY": 760,
@@ -378,10 +403,20 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "Me (2036)",
-      "Trust me. Just this once."
-     ]
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus."
+      },
+      {
+       "text": "Who is this?",
+       "me": true
+      },
+      {
+       "text": "Trust me. Just this once."
+      }
+     ],
+     "clock": "3:12"
     }
    },
    "sfx": [
@@ -783,10 +818,13 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "Me (2036)",
-      "Good. Now you can meet her."
-     ]
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Good. Now you can meet her."
+      }
+     ],
+     "clock": "8:45"
     }
    },
    "sfx": [
@@ -878,12 +916,11 @@
     }
    },
    "fp": {
-    "phone": "text",
+    "phone": "contact",
     "data": {
-     "lines": [
-      "New contact",
-      "Her"
-     ]
+     "name": "Her",
+     "sub": "New contact saved",
+     "clock": "6:30"
     }
    },
    "capY": 760,
@@ -956,10 +993,15 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "To: Me (2016)",
-      "Do not take the 8:15 bus."
-     ]
+     "from": "Me (2016)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus.",
+       "me": true
+      }
+     ],
+     "clock": "11:11",
+     "status": "to your past self"
     }
    },
    "capY": 760,
@@ -988,10 +1030,15 @@
    "fp": {
     "phone": "text",
     "data": {
-     "lines": [
-      "Sent",
-      "Delivered 11:11 PM, 2016"
-     ]
+     "from": "Me (2016)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus.",
+       "me": true
+      }
+     ],
+     "clock": "11:12",
+     "status": "Delivered"
     }
    },
    "sfx": [

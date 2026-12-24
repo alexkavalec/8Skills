@@ -37,7 +37,10 @@ Top level: `title`, `mood` (pad chords: `warm` `cold` `tense` `hopeful`), `cast`
   - faces: `neutral smile happy sad worry surprise sleepy serious`
   - hold: `flowers phone bag`
 - `props`: `[{type, at:[x,z(,y)], rot}]`: tree, lamp, car, pod, drone, table, chair, sign, poster, flowers, candles, bench, bed, nightstand, plant.
-- `fp`: first-person hands and phone: `{phone: lock|noservice|text, data}`; lock data `{time, date, line, charging}`.
+- `fp`: first-person hands and a phone with a real UI: `{phone: lock|noservice|text|contact, data}`.
+  - lock: `{time, date, line (alarm), charging, notif: {app, title, text}, clock}`
+  - text (a chat): `{from, status, clock, msgs: [{text, me?}]}` (older `lines: [sender, message...]` still works)
+  - contact: `{name, sub}`; noservice: `{title, sub}`
 - On screen: `text` (caption), `title {text, hl}`, `label` and `place` (HUD), `clock`, `hud: false`, `hudTop`, `textAt`.
 - Cuts and sound: `cut` (hard cut), `flash` (photo flash), `sfx: [{t, name}]` with `t` relative to the shot.
 
