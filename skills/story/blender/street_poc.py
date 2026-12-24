@@ -1,9 +1,9 @@
 # proof of concept: the 8:15 bus-stop street built in Blender, path-traced hero frame (Cycles), baked lighting, glTF export for three.js.
-# usage: blender -b -P street_poc.py -- <outdir> [hero] [bake] [export]
+# usage: blender -b -P street_poc.py -- <outdir> [hero] [bake=k/n] [export]   (bake in parts so each call stays short; export reads the baked PNGs)
 import bpy, bmesh, sys, time, math, os, random
 from mathutils import Vector
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-out = args[0] if args else '.'; steps = set(args[1:]) or {'hero', 'bake', 'export'}
+out = args[0] if args else '.'; steps = set(args[1:]) or {'hero', 'export'}
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -142,6 +142,8 @@ rig, rig_parts = character(-4.85, 1.0, math.radians(180))   # faces +Y... rotate
 sc.frame_set(7)
 tm('character built')
 
+
+for n_, o_ in enumerate(static): o_.name = 'S%02d_%s' % (n_, o_.name.split('.')[0])
 def render(name, engine, samples=96):
     t = time.time()
     if engine == 'CYCLES':
@@ -150,36 +152,72 @@ def render(name, engine, samples=96):
         for d in p.devices: d.use = d.type == 'ONEAPI'
     else: sc.render.engine = 'BLENDER_EEVEE'
     sc.render.filepath = os.path.join(out, name + '.png'); bpy.ops.render.render(write_still=True); print('TIMING', name, round(time.time() - t, 1), 's', flush=True)
-
+def gpu():
+    sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'GPU'; c.use_denoising = False
+    p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'ONEAPI'; p.get_devices()
+    for d in p.devices: d.use = d.type == 'ONEAPI'
+    return c
 if 'hero' in steps:
     render('hero_cycles', 'CYCLES', 96); render('hero_eevee', 'EEVEE')
 
-# ---------- bake the static set's lighting (direct + indirect sky/sun, colour) into per-object lightmaps
-if 'bake' in steps or 'export' in steps:
-    sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'GPU'; c.samples = 128; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-    p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'ONEAPI'; p.get_devices()
-    for d in p.devices: d.use = d.type == 'ONEAPI'
-    for o in rig_parts: o.hide_render = False
-    tb = time.time(); done = 0
-    for o in static:
-        if o.type != 'MESH' or o.name.startswith('bldglass'): continue
-        size = 2048 if o.dimensions.y > 30 else 1024
-        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
-        for md in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
-        o.data.uv_layers.new(name='lm'); o.data.uv_layers.active = o.data.uv_layers['lm']
-        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.01); bpy.ops.object.mode_set(mode='OBJECT')
+import numpy as np
+lmdir = os.path.join(out, 'lm'); os.makedirs(lmdir, exist_ok=True)
+def prep_uv(o):
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    for md in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
+    if 'lm' not in o.data.uv_layers: o.data.uv_layers.new(name='lm')
+    o.data.uv_layers.active = o.data.uv_layers['lm']
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.006); bpy.ops.object.mode_set(mode='OBJECT')
+def lm_size(o):
+    n = o.name
+    if '_road' in n or '_pave' in n: return 4096, 128
+    if '_bld' in n and 'glass' not in n: return 2048, 96
+    return 1024, 128
+def blur(img, passes=2):
+    w, h = img.size; a = np.empty(w * h * 4, dtype=np.float32); img.pixels.foreach_get(a); a = a.reshape(h, w, 4)
+    for _ in range(passes):
+        b = a.copy(); b[1:-1, 1:-1, :3] = (a[:-2, 1:-1, :3] + a[2:, 1:-1, :3] + a[1:-1, :-2, :3] + a[1:-1, 2:, :3] + 4 * a[1:-1, 1:-1, :3]) / 8.0; a = b
+    img.pixels.foreach_set(a.reshape(-1)); img.update()
+bake = [x for x in steps if x.startswith('bake')]
+if bake:
+    k, n = (bake[0].split('=')[1].split('/') if '=' in bake[0] else ('0', '1')); k, n = int(k), int(n)
+    c = gpu(); tb = time.time()
+    for idx, o in enumerate(static):
+        if idx % n != k or o.name.split('_', 1)[1].startswith('bldglass'): continue
+        size, spp = lm_size(o); c.samples = spp; prep_uv(o)
         img = bpy.data.images.new('lm_' + o.name, size, size, float_buffer=False)
         for slot in o.material_slots:
-            m = slot.material; m.use_nodes = True; n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = img; m.node_tree.nodes.active = n
-        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT', 'COLOR'}, margin=8, use_clear=True)
-        # unlit baked material for export: black base, baked image in emission
-        nm = bpy.data.materials.new('baked_' + o.name); nm.use_nodes = True; b = nm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 1
-        tx = nm.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = img; uv = nm.node_tree.nodes.new('ShaderNodeUVMap'); uv.uv_map = 'lm'; nm.node_tree.links.new(uv.outputs[0], tx.inputs[0]); nm.node_tree.links.new(tx.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.0
-        o.data.materials.clear(); o.data.materials.append(nm); done += 1
-        print('baked', o.name, size, round(time.time() - tb, 1), flush=True)
-    tm('baked %d objects' % done)
+            m = slot.material; m.use_nodes = True; nd = m.node_tree.nodes.new('ShaderNodeTexImage'); nd.image = img; m.node_tree.nodes.active = nd
+        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT', 'COLOR'}, margin=12, use_clear=True)
+        blur(img); img.filepath_raw = os.path.join(lmdir, o.name + '.png'); img.file_format = 'PNG'; img.save()
+        print('baked', o.name, size, spp, round(time.time() - tb, 1), flush=True)
+    tm('bake part %d/%d' % (k, n))
 if 'export' in steps:
+    # sky panorama (also gives the sun direction and the environment light for three.js)
     for o in list(bpy.data.objects):
-        if o.name.startswith('bldglass'): o.select_set(False)
-    bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'street.glb'), export_format='GLB', export_animations=True, export_cameras=True, export_apply=True, export_image_format='JPEG', export_jpeg_quality=88, export_yup=True)
+        if o.type == 'MESH': o.hide_render = True
+    sc.camera = bpy.data.objects.new('pano', bpy.data.cameras.new('pano')); sc.collection.objects.link(sc.camera); pc = sc.camera; pc.data.type = 'PANO'
+    try: pc.data.panorama_type = 'EQUIRECTANGULAR'
+    except Exception: pc.data.cycles.panorama_type = 'EQUIRECTANGULAR'
+    pc.location = (0, 0, 2); pc.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler()
+    c = gpu(); c.samples = 48; sc.render.resolution_x, sc.render.resolution_y = 2048, 1024; sc.render.image_settings.file_format = 'HDR'; sc.render.filepath = os.path.join(out, 'sky.hdr'); bpy.ops.render.render(write_still=True)
+    im = bpy.data.images.load(os.path.join(out, 'sky.hdr')); a = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)
+    lum = a[..., :3].sum(axis=2); yy, xx = np.unravel_index(np.argmax(lum), lum.shape); W_, H_ = im.size
+    u = (xx + 0.5) / W_; v = 1 - (yy + 0.5) / H_      # image origin is bottom-left in Blender
+    phi = (u - 0.5) * 2 * math.pi; el = (v - 0.5) * math.pi; sun_dir = [math.cos(el) * math.cos(phi), math.sin(el), math.cos(el) * math.sin(phi)]
+    import json; json.dump({'sun': sun_dir, 'peak': float(lum.max())}, open(os.path.join(out, 'sky.json'), 'w')); print('SUN', sun_dir, float(lum.max()))
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH': o.hide_render = False
+    sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    glassm = bpy.data.materials.new('glassx'); glassm.use_nodes = True; gb = glassm.node_tree.nodes['Principled BSDF']; gb.inputs['Base Color'].default_value = (0.02, 0.03, 0.05, 1); gb.inputs['Roughness'].default_value = 0.1; gb.inputs['Emission Color'].default_value = (0.11, 0.2, 0.32, 1); gb.inputs['Emission Strength'].default_value = 1.0
+    for o in static:
+        if o.type != 'MESH': continue
+        prep_uv(o)
+        if o.name.split('_', 1)[1].startswith('bldglass'): o.data.materials.clear(); o.data.materials.append(glassm); continue
+        pth = os.path.join(lmdir, o.name + '.png')
+        if not os.path.exists(pth): print('MISSING', o.name); continue
+        img = bpy.data.images.load(pth); nm = bpy.data.materials.new('baked_' + o.name); nm.use_nodes = True; b = nm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 1
+        tx = nm.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = img; uv = nm.node_tree.nodes.new('ShaderNodeUVMap'); uv.uv_map = 'lm'; nm.node_tree.links.new(uv.outputs[0], tx.inputs[0]); nm.node_tree.links.new(tx.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.0
+        o.data.materials.clear(); o.data.materials.append(nm)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'street.glb'), export_format='GLB', export_animations=True, export_cameras=True, export_apply=True, export_image_format='JPEG', export_jpeg_quality=92, export_yup=True)
     tm('exported'); print('GLB bytes', os.path.getsize(os.path.join(out, 'street.glb')))
