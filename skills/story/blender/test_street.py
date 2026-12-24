@@ -16,7 +16,7 @@ for s in (-1, 1):
 box('torso', (-4.85, 3, 1.15), (0.6, 0.33, 0.66), blue, 0.05); box('head', (-4.85, 3, 1.75), (0.56, 0.5, 0.54), skin, 0.05)
 box('legs', (-4.85, 3, 0.4), (0.5, 0.3, 0.8), mat('pants', (0.05, 0.06, 0.15)), 0.04)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
-sky = nt.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'NISHITA'; sky.sun_elevation = math.radians(14); sky.sun_rotation = math.radians(200); bg = nt.nodes.new('ShaderNodeBackground'); o_ = nt.nodes.new('ShaderNodeOutputWorld')
+sky = nt.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'MULTIPLE_SCATTERING'; sky.sun_elevation = math.radians(14); sky.sun_rotation = math.radians(200); bg = nt.nodes.new('ShaderNodeBackground'); o_ = nt.nodes.new('ShaderNodeOutputWorld')
 nt.links.new(sky.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], o_.inputs[0])
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.location = (-1.0, 9.5, 1.6); cam.rotation_euler = (math.radians(88), 0, math.radians(180 + 6)); cam.data.lens = 28
