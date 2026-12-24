@@ -203,20 +203,22 @@ if 'export' in steps:
     c = gpu(); c.samples = 48; sc.render.resolution_x, sc.render.resolution_y = 2048, 1024; sc.render.image_settings.file_format = 'HDR'; sc.render.filepath = os.path.join(out, 'sky.hdr'); bpy.ops.render.render(write_still=True)
     im = bpy.data.images.load(os.path.join(out, 'sky.hdr')); a = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)
     lum = a[..., :3].sum(axis=2); yy, xx = np.unravel_index(np.argmax(lum), lum.shape); W_, H_ = im.size
-    u = (xx + 0.5) / W_; v = 1 - (yy + 0.5) / H_      # image origin is bottom-left in Blender
+    u = (xx + 0.5) / W_; v = (yy + 0.5) / H_      # pixel rows start at the bottom in Blender
     phi = (u - 0.5) * 2 * math.pi; el = (v - 0.5) * math.pi; sun_dir = [math.cos(el) * math.cos(phi), math.sin(el), math.cos(el) * math.sin(phi)]
     import json; json.dump({'sun': sun_dir, 'peak': float(lum.max())}, open(os.path.join(out, 'sky.json'), 'w')); print('SUN', sun_dir, float(lum.max()))
     for o in list(bpy.data.objects):
         if o.type == 'MESH': o.hide_render = False
     sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
-    glassm = bpy.data.materials.new('glassx'); glassm.use_nodes = True; gb = glassm.node_tree.nodes['Principled BSDF']; gb.inputs['Base Color'].default_value = (0.02, 0.03, 0.05, 1); gb.inputs['Roughness'].default_value = 0.1; gb.inputs['Emission Color'].default_value = (0.11, 0.2, 0.32, 1); gb.inputs['Emission Strength'].default_value = 1.0
+    glassm = bpy.data.materials.new('glassx'); glassm.use_nodes = True; gb = glassm.node_tree.nodes['Principled BSDF']; gb.inputs['Base Color'].default_value = (0.02, 0.03, 0.05, 1); gb.inputs['Roughness'].default_value = 0.1; gb.inputs['Emission Color'].default_value = (0.07, 0.12, 0.2, 1); gb.inputs['Emission Strength'].default_value = 1.0
     for o in static:
         if o.type != 'MESH': continue
         prep_uv(o)
         if o.name.split('_', 1)[1].startswith('bldglass'): o.data.materials.clear(); o.data.materials.append(glassm); continue
         pth = os.path.join(lmdir, o.name + '.png')
         if not os.path.exists(pth): print('MISSING', o.name); continue
-        img = bpy.data.images.load(pth); nm = bpy.data.materials.new('baked_' + o.name); nm.use_nodes = True; b = nm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 1
+        img = bpy.data.images.load(pth)
+        if '_road' in o.name or '_pave' in o.name: blur(img, 6)
+        nm = bpy.data.materials.new('baked_' + o.name); nm.use_nodes = True; b = nm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 1
         tx = nm.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = img; uv = nm.node_tree.nodes.new('ShaderNodeUVMap'); uv.uv_map = 'lm'; nm.node_tree.links.new(uv.outputs[0], tx.inputs[0]); nm.node_tree.links.new(tx.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.0
         o.data.materials.clear(); o.data.materials.append(nm)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'street.glb'), export_format='GLB', export_animations=True, export_cameras=True, export_apply=True, export_image_format='JPEG', export_jpeg_quality=92, export_yup=True)
