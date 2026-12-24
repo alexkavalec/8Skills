@@ -107,4 +107,4 @@ for o in (you, her, bag, bus):
     for fc in (o.animation_data.action.fcurves if hasattr(o.animation_data.action, 'fcurves') else []): pass
 sc.frame_set(1)
 tm('animated')
-exec(compile(_src[_src.index("for n_, o_ in enumerate(static)"):].replace("export_animations=True,", "export_animations=True, export_animation_mode='SCENE',").replace("export_cameras=True", "export_cameras=False"), 'poc_tail', 'exec'), globals())
+exec(compile(_src[_src.index("for n_, o_ in enumerate(static)"):].replace("export_animations=True,", "export_animations=True, export_animation_mode='SCENE',"), 'poc_tail', 'exec'), globals())
