@@ -60,3 +60,11 @@ Procedural noise, normal maps and roughness maps on road, pavement, plaster, woo
 - `seq: [{t, pose, hold, face}, ...]` changes pose over the shot with 0.35 s blends. Extra poses: `pickup` (crouch and reach down), `reach`, `recoil`. `sit` with `seat` (e.g. 0.74 on a bed) sits at that height with the feet near the floor. `hold: "bag"`.
 - `items: [{type: "bag"|"orange"|"bus", pos, rot, hidden, phases: [{t, dur, fall|move|roll: {from, to}}]}]` are free props. `from`/`to` may be `"hand:<who>:<0|1>"` so a bag falls out of a hand or is lifted into one.
 - `crowd: n` passers-by on the pavements (default 4 on street sets, 0 to turn off); `traffic: false` hides the moving cars. The first-person hands are plain mitts (no fingers).
+
+## Street layout and collisions (check every shot against this)
+
+- Road: x from -3.7 to 3.7 (lanes at x = -1.1 and 1.1; the bus stops at x = -2.45). Pavements: x -7.4..-3.8 and 3.8..7.4. Never put a person, bench or table at |x| < 3.9.
+- Left pavement: lamps at x = -4.3 (z = 9, -2, -13, ...), trees at x = -6.4, cafe tables at x = -7.0 with chairs out to x = -5.9. The clear walking lane is x = -5.8 to -4.5 (walk at -4.85). A bench at the stop is `{"type":"bench","at":[-5.2,-1.0],"rot":90}` (faces the road, spans z -1.9..-0.1): paths there use x = -4.55.
+- Room: the bed is centred at (-1.5, -2.6); its foot edge is z = -1.5. To sit on it use `"pose":"sit","seat":0.82` at z = -1.64 (hips on the edge, thighs over it). Nightstand at (0.1, -3.55), plant at (2.7, -3.2).
+- Characters are about 0.6 m wide: keep paths at least 0.5 m from every prop and from each other.
+- When the story jumps years, add an aged cast entry for every recurring character (e.g. `herOld`: grey hair, glasses).

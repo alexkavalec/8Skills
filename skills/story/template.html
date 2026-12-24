@@ -551,7 +551,7 @@ function buildStreet(g, era, v) {
     g.userData.pods = [pod(g, 1.6, -20), pod(g, -1.7, -48, 0x40264a), pod(g, 1.7, 10, 0x1f3a4a)].map((p, i) => { p.rotation.y = i % 2 ? Math.PI : 0; return p; });
     sign(g, 8.2, 3.7, -6, -Math.PI / 2, ['DRONE HUB', { text: 'OPEN 24 / 7', color: '#ff9ee6' }], { w: 3.6, h: 1.2 }); }
   else { car(g, 2.6, -16, 0, 0xe0c25a); g.userData.cars = [[1.1, -1, 0xc35a4a, 5, 6.5], [1.1, -1, 0x4a7ac3, -45, 7.5], [-1.1, 1, 0x6a8a5a, -20, 7], [-1.1, 1, 0xd8d2c4, 30, 6]].map(([x, dir, col, z0, sp]) => ({ obj: car(g, x, z0, dir > 0 ? 0 : Math.PI, col), x, dir, z0, sp }));
-    table(g, -6.2, 0, {}); table(g, -6.4, -4, {}); }
+    table(g, -7.0, 0, {}); table(g, -7.1, -4, {}); }
 }
 function buildRoom(g, era, v) {
   const F = era === 'future', empty = v === 'empty';
