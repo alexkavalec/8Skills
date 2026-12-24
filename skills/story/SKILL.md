@@ -68,3 +68,15 @@ Procedural noise, normal maps and roughness maps on road, pavement, plaster, woo
 - Room: the bed is centred at (-1.5, -2.6); its foot edge is z = -1.5. To sit on it use `"pose":"sit","seat":0.82` at z = -1.64 (hips on the edge, thighs over it). Nightstand at (0.1, -3.55), plant at (2.7, -3.2).
 - Characters are about 0.6 m wide: keep paths at least 0.5 m from every prop and from each other.
 - When the story jumps years, add an aged cast entry for every recurring character (e.g. `herOld`: grey hair, glasses).
+
+## Cinematic stack, round 2 (all on by default)
+
+- Ground: pavements are the zero level and the road is sunk 0.22 m, so feet always stand on the surface they are on (`gAt` in the template does this for characters and items; props on the road such as cars are lowered in `car()`).
+- Procedural architecture: every building gets a plinth, cornice, string course, pilasters, window sills, shutters, balconies with alpha-masked railings, setback tiers and rooftop equipment (water tanks, chimneys, AC units; solar panels, masts and landing pads in the future era). Repeated parts are instanced.
+- Instanced foliage: meadow grass (14,000 clumps with wind and flowers), hedges, bushes, reeds, rocks, lily pads and every tree leaf card are single instanced draws.
+- World dressing: bollards, hydrants, bins, planters with hedges, bikes, a post box, manholes, crosswalks, string lights, cafe umbrellas, a picnic.
+- Flow maps: the water in `water` props advects ripples and foam along a procedural flow-map vector field (two-phase blend).
+- Global illumination (approximate): the sky is baked to an environment map each time the light changes and lights every surface, plus a ground-bounce light and screen-space AO. This is not path-traced GI.
+- Volumetric clouds: a ray-marched cloud layer in the sky that drifts and is lit by the sun (`clouds` 0..1 sets cover).
+- God rays: radial light shafts from the sun through gaps in buildings and clouds (`godrays` strength). The sun sits behind street scenes (`sunBack`) so they show.
+- Cinematic finish: subtle depth of field from the depth buffer (`dof`, per-shot `dof`), chromatic fringe, sharpen, split-toned grade, vignette (`vignette`), film grain (`grain`), dithering.
