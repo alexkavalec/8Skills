@@ -127,7 +127,8 @@ def prepare(template, spec, dur, work, three=False):
         if 'postprocessing/' in html:                          # bloom and friends, with the files they import
             for rel in ['postprocessing/EffectComposer.js', 'postprocessing/Pass.js', 'postprocessing/RenderPass.js', 'postprocessing/ShaderPass.js',
                         'postprocessing/MaskPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js', 'shaders/CopyShader.js',
-                        'shaders/LuminosityHighPassShader.js', 'shaders/OutputShader.js']:
+                        'shaders/LuminosityHighPassShader.js', 'shaders/OutputShader.js', 'postprocessing/GTAOPass.js', 'shaders/GTAOShader.js',
+                        'shaders/PoissonDenoiseShader.js', 'math/SimplexNoise.js', 'objects/Reflector.js']:
                 link(t / 'examples' / 'jsm' / rel, work / 'vendor' / 'three' / 'addons' / rel)
 
 

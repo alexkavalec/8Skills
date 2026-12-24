@@ -33,10 +33,10 @@ Top level: `title`, `mood` (pad chords: `warm` `cold` `tense` `hopeful`), `cast`
 - `dur` seconds. `time` / `timeTo` (a clock like `"7:20 AM"`, drives sun, moon, sky, stars, window and neon glow), or `tod`.
 - `cam`: `{from, to, look, lookTo, fov, linear, sway}` or first person `{pov: {at:[x,z], yaw, pitch, pitchTo, eye, walk}}`.
 - `chars`: `[{who, at:[x,z], to, rot, pose, face, head:[yaw,pitch], hold, phase, cadence, side}]`.
-  - poses: `stand walk wave sit kneel handsup hold phone slump point lie`
+  - poses: `stand walk run wave talk shrug cry clap cheer sit kneel handsup hold phone slump point lie`; extras `rotTo` (turn), `nod`, `gaze`, `ease: "smooth"`
   - faces: `neutral smile happy sad worry surprise sleepy serious`
   - hold: `flowers phone bag`
-- `props`: `[{type, at:[x,z(,y)], rot}]`: tree, lamp, car, pod, drone, table, chair, sign, poster, flowers, candles, bench, bed, nightstand, plant.
+- `props`: `[{type, at:[x,z(,y)], rot}]`: tree, lamp, car, pod, drone, table, chair, sign, poster, flowers, candles, bench, bed, nightstand, plant, fence (`len`), water (`w`, `d`: a pool with caustics and a rippling reflective surface).
 - `fp`: first-person hands and a phone with a real UI: `{phone: lock|noservice|text|contact, data}`.
   - lock: `{time, date, line (alarm), charging, notif: {app, title, text}, clock}`
   - text (a chat): `{from, status, clock, msgs: [{text, me?}]}` (older `lines: [sender, message...]` still works)
@@ -49,3 +49,7 @@ Sound is automatic: a mood pad, soft whooshes on cuts, a hum indoors, wind outdo
 ## Other stories
 
 Copy the example and change the cast, sets, text and times. Ideas: waking up in the past, the last person awake in the city, a message from yourself, the day everyone's phones went silent. New props or sets go in `PROPS` and `BUILDERS` in `template.html`.
+
+## Graphics stack (the quality bar for every 3D video)
+
+Procedural noise, normal maps and roughness maps on road, pavement, plaster, wood and grass; ground-truth ambient occlusion (GTAO); soft PCF directional shadows from the sun or moon; skin subsurface scattering and Fresnel rim light; planar reflections on wet roads, glossy floors and water; animated water caustics; volumetric height fog with sun scattering; emissive bloom; ACES tone mapping; interior mapping (every facade window is a lit or dark room with parallax); alpha-masked leaves and chain-link fences; characters with walk, run, talk, shrug, cry, clap and cheer cycles, blinking, idle sway and swinging hair. Spec switches: `ao` (0 turns it off), `fog` (multiplier), `wet` (0 to 1, road reflections), `reflections: false`.
