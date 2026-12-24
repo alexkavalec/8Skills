@@ -106,5 +106,6 @@ for f in range(1, NF + 2):
 for o in (you, her, bag, bus):
     for fc in (o.animation_data.action.fcurves if hasattr(o.animation_data.action, 'fcurves') else []): pass
 sc.frame_set(1)
+cam.location = (5.2, 11.5, 1.55); cam.rotation_euler = (Vector((4.5, -1.0, 1.3)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 tm('animated')
 exec(compile(_src[_src.index("for n_, o_ in enumerate(static)"):].replace("export_animations=True,", "export_animations=True, export_animation_mode='SCENE',"), 'poc_tail', 'exec'), globals())
