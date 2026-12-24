@@ -93,12 +93,12 @@ tm('scene built')
 
 # ---------- world: morning sky
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
-sky = nt.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'MULTIPLE_SCATTERING'; sky.sun_elevation = math.radians(17); sky.sun_rotation = math.radians(100); sky.air_density = 1.0; sky.dust_density = 2.0
+sky = nt.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'MULTIPLE_SCATTERING'; sky.sun_elevation = math.radians(17); sky.sun_rotation = math.radians(100); sky.air_density = 1.0
 bg = nt.nodes.new('ShaderNodeBackground'); wo = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(sky.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], wo.inputs[0])
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.location = (-5.0, 10.5, 1.5); cam.data.lens = 24; cam.data.sensor_width = 36
 direction = Vector((-4.6, -3.0, 1.35)) - cam.location; cam.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
-sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast' if hasattr(sc.view_settings, 'look') else sc.view_settings.look
+sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'AgX'; 
 
 # ---------- rigged boxy character (armature + rigid box parts on bones) with a walk cycle
 def character(x, y, rotz):
