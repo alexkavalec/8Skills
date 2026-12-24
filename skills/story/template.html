@@ -533,7 +533,7 @@ function buildStreet(g, era, v) {
     while (z > -85) {
       const w = 6 + rnd() * 4, hgt = F ? 20 + rnd() * 26 : 9 + rnd() * 6, dep = 9;
       const wall = F ? pick([0x46527e, 0x4d4478, 0x39527a, 0x56598a]) : pick([0xd9a98a, 0xe8c79a, 0xc98f77, 0xe3d2b3, 0xb7c3a6, 0xd6b3a0]);
-      put(g, rb(dep, hgt, w, F ? 0.25 : 0.2, surf('plaster', 2, Math.max(1, hgt / 6), { color: wall, rough: 1, ns: 0.7 })), s * (9 + dep / 2), hgt / 2, z - w / 2);
+      put(g, rb(dep, hgt, w, F ? 0.25 : 0.2, surf('plaster', 2, Math.max(1, hgt / 6), { color: wall, rough: 1, ns: 0.3 })), s * (9 + dep / 2), hgt / 2, z - w / 2);
       const cols = Math.max(2, Math.round(w / 2.2)), rows = Math.max(3, Math.round(hgt / 2.6));
       const fm = facadeMat(era, cols, rows, wall, ((z * 3) | 0) & 7);
       const fp = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.5, hgt - 1.2), fm); fp.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; fp.position.set(s * 9 - s * 0.02, hgt / 2 + 0.35, z - w / 2); g.add(fp);
@@ -558,7 +558,7 @@ function buildRoom(g, era, v) {
   ground(g, 7, 8, empty ? 0x20253a : 0xb08a62, 0, 0.85, empty ? 'paving' : 'wood', 3, 4).position.set(0, 0, 0);
   reflPlane(g, 7, 8, 0, 0.006, 0, { amt: empty ? 0.5 : 0.3, dist: 0.004, patch: 0, q: 0.4 });
   const wallC = empty ? 0x1a2036 : 0xe8d7c0;
-  for (const [x, y, z, w, h, d] of [[0, 1.6, -4, 7, 3.2, 0.2], [-3.5, 1.6, 0, 0.2, 3.2, 8], [3.5, 1.6, 0, 0.2, 3.2, 8]]) put(g, rb(w, h, d, 0.05, surf('plaster', 2, 1, { color: wallC, rough: 1, ns: 0.6 })), x, y, z);
+  for (const [x, y, z, w, h, d] of [[0, 1.6, -4, 7, 3.2, 0.2], [-3.5, 1.6, 0, 0.2, 3.2, 8], [3.5, 1.6, 0, 0.2, 3.2, 8]]) put(g, rb(w, h, d, 0.05, surf('plaster', 2, 1, { color: wallC, rough: 1, ns: 0.22 })), x, y, z);
   const win = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), new THREE.MeshBasicMaterial({ color: 0x9ab, toneMapped: false })); win.position.set(0, 1.7, -3.88); g.add(win); skyFaces.push(win);
   const city = ctex(256, 128, (c) => { c.clearRect(0, 0, 256, 128); for (let i = 0; i < 18; i++) { const w = 8 + rnd() * 18, h = 20 + rnd() * (F ? 90 : 50); c.fillStyle = F ? '#141a32' : '#3a3f55'; c.fillRect(i * 14, 128 - h, w, h); if (F && rnd() < .8) { c.fillStyle = pick(['#59ffe0', '#ff5ec8', '#b48cff']); c.fillRect(i * 14, 128 - h, 2, h); } } });
   const sil = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), new THREE.MeshBasicMaterial({ map: city, transparent: true, toneMapped: false })); sil.position.set(0, 1.7, -3.86); g.add(sil);
