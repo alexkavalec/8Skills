@@ -3,7 +3,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const DIR = new URLSearchParams(location.search).get('dir'); const W = 540, H = 960, S = 2;
+const DIR = '/' + new URLSearchParams(location.search).get('dir'); const W = 540, H = 960, S = 2;
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W * S, H * S, false); r.setPixelRatio(1);
 r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
