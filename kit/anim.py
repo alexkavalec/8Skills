@@ -296,6 +296,19 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     if snap:
         snapshots(work, snap, out.with_suffix('.snaps'))
         return
+    if '--frames' in args:                        # frames of a 3D story at given times (or "mid": the middle of every shot), several at once: --frames 1.5,4
+        v = args[args.index('--frames') + 1]
+        ts = v
+        if v == 'mid':
+            t, ts = 0.0, []
+            for x in spec['shots']:
+                ts.append(f"{t + float(x['dur']) * .55:.2f}")
+                t += float(x['dur'])
+            ts = ','.join(ts)
+        fd = out.with_suffix('.frames')
+        if fd.exists():
+            shutil.rmtree(fd)
+        sys.exit(subprocess.run(['node', str(KIT / 'snap_story.js'), str(work), str(fd), ts]).returncode)
     if '--check' in args:                         # solidity check: camera, bodies and furniture must not pass through each other
         r = subprocess.run(['node', str(KIT / 'check_story.js'), str(work)], text=True)
         sys.exit(r.returncode)

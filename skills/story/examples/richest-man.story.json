@@ -1,0 +1,3678 @@
+{
+ "title": "What if you woke up as the richest man on Earth?",
+ "mood": "warm",
+ "res": 1,
+ "out": "richestman.mp4",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3112847,
+   "bottom": 3422796,
+   "style": "hoodie"
+  },
+  "rich": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 1844288,
+   "bottom": 1844288,
+   "shoes": 1052692,
+   "body": "bowtie",
+   "bodyColor": 14263866
+  },
+  "sam": {
+   "skin": 9263674,
+   "hair": 1840144,
+   "hairStyle": "curly",
+   "top": 13124922,
+   "bottom": 3095130,
+   "scale": 0.92
+  },
+  "banker": {
+   "preset": "banker"
+  },
+  "lawyer": {
+   "preset": "lawyer"
+  },
+  "biz": {
+   "preset": "businessman"
+  },
+  "photo": {
+   "preset": "photographer"
+  },
+  "butler": {
+   "preset": "waiter"
+  },
+  "guard1": {
+   "preset": "security_guard"
+  },
+  "guard2": {
+   "preset": "security_guard",
+   "skin": 15251855
+  },
+  "dj": {
+   "preset": "dj"
+  },
+  "rock": {
+   "preset": "rockstar"
+  },
+  "magic": {
+   "preset": "magician"
+  },
+  "tour": {
+   "preset": "tourist"
+  },
+  "foot": {
+   "preset": "footballer"
+  },
+  "king": {
+   "preset": "king"
+  },
+  "clown": {
+   "preset": "clown"
+  }
+ },
+ "shots": [
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "9:30 PM",
+   "dur": 4.3,
+   "title": {
+    "text": "What if you woke up as the richest man on Earth?",
+    "hl": "the richest man on Earth"
+   },
+   "text": "One bench. One pizza. One best friend.",
+   "cam": {
+    "from": [
+     2.3,
+     1.7,
+     -2.3
+    ],
+    "to": [
+     1.5,
+     1.5,
+     -2.9
+    ],
+    "look": [
+     -2.4,
+     0.95,
+     -3.45
+    ],
+    "lookTo": [
+     -2.4,
+     0.95,
+     -3.45
+    ],
+    "fov": 48
+   },
+   "items": [
+    {
+     "type": "pizza_box_open",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_eat",
+       "face": "happy",
+       "hold": "pizza_slice",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      },
+      {
+       "t": 2.6,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "pizza_slice",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -2.74
+     ]
+    },
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      },
+      {
+       "t": 2.8,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 2.7,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:52 PM",
+   "dur": 3.2,
+   "text": "You fall asleep with twelve dollars.",
+   "stat": {
+    "label": "Bank balance",
+    "value": "$12",
+    "sub": "payday is in six days"
+   },
+   "cam": {
+    "from": [
+     1.9,
+     2.3,
+     0.9
+    ],
+    "to": [
+     1.3,
+     2.1,
+     0.2
+    ],
+    "look": [
+     -1.75,
+     0.55,
+     -2.55
+    ],
+    "lookTo": [
+     -1.75,
+     0.55,
+     -2.55
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "lie",
+       "face": "sleepy"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.98,
+      -2.32
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:00 AM",
+   "dur": 3.2,
+   "text": "Your phone will not stop buzzing.",
+   "cam": {
+    "from": [
+     1.0,
+     1.35,
+     1.9
+    ],
+    "to": [
+     0.5,
+     1.25,
+     1.2
+    ],
+    "look": [
+     -1.4,
+     0.95,
+     -1.6
+    ],
+    "lookTo": [
+     -1.4,
+     0.95,
+     -1.6
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sleepy",
+       "hold": ""
+      },
+      {
+       "t": 1.0,
+       "pose": "sit_hands_lap",
+       "face": "sleepy",
+       "hold": "phone",
+       "look": [
+        -1.4,
+        0.75,
+        -0.9
+       ]
+      },
+      {
+       "t": 2.2,
+       "pose": "sit_hands_lap",
+       "face": "surprise",
+       "hold": "phone",
+       "look": [
+        -1.4,
+        0.75,
+        -0.9
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "buzz",
+     "gain": -8
+    },
+    {
+     "t": 1.4,
+     "name": "buzz",
+     "gain": -8
+    },
+    {
+     "t": 2.1,
+     "name": "notify",
+     "gain": -6
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:01 AM",
+   "dur": 3.2,
+   "text": "Your bank says good morning.",
+   "capY": 330,
+   "cam": {
+    "pov": {
+     "at": [
+      -1.5,
+      -1.2
+     ],
+     "yaw": 180,
+     "pitch": -8,
+     "eye": 1.3
+    }
+   },
+   "fp": {
+    "phone": "lock",
+    "data": {
+     "time": "7:01",
+     "date": "Saturday",
+     "clock": "7:01",
+     "line": "",
+     "notif": {
+      "app": "BANK",
+      "title": "New balance",
+      "text": "$400,000,000,000"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "notify",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:01 AM",
+   "dur": 3.2,
+   "text": "Eleven zeros. You count them twice.",
+   "stat": {
+    "label": "Bank balance",
+    "value": "$400,000,000,000",
+    "sub": "the most on Earth"
+   },
+   "cam": {
+    "from": [
+     -0.4,
+     1.5,
+     2.0
+    ],
+    "to": [
+     -0.7,
+     1.5,
+     1.4
+    ],
+    "look": [
+     -1.5,
+     1.5,
+     -1.6
+    ],
+    "lookTo": [
+     -1.5,
+     1.5,
+     -1.6
+    ],
+    "fov": 45
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "surprise",
+       "hold": "phone",
+       "look": [
+        -1.45,
+        0.7,
+        -0.9
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "sit_attentive",
+       "face": "surprise",
+       "hold": "phone",
+       "look": [
+        -0.6,
+        1.4,
+        1.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "sparkle",
+     "gain": -8
+    },
+    {
+     "t": 1.8,
+     "name": "heartbeat",
+     "gain": -6
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:00 AM",
+   "dur": 3.3,
+   "text": "By eight, there is a line outside your door.",
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      8.35,
+      -2.5
+     ],
+     "rot": -90,
+     "color": 5913170,
+     "kind": "house",
+     "number": "12",
+     "glow": 16762746,
+     "glowK": 0.8,
+     "open": 1
+    }
+   ],
+   "cam": {
+    "from": [
+     2.7,
+     2.4,
+     3.0
+    ],
+    "to": [
+     3.1,
+     2.15,
+     2.3
+    ],
+    "look": [
+     6.35,
+     1.05,
+     -2.7
+    ],
+    "lookTo": [
+     6.35,
+     1.05,
+     -2.7
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        5.6,
+        1.4,
+        -4.0
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      7.45,
+      -2.15
+     ]
+    },
+    {
+     "who": "banker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 0.6,
+       "pose": "bow_head",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      5.75,
+      -2.15
+     ]
+    },
+    {
+     "who": "lawyer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 0.85,
+       "pose": "hail",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 60,
+     "at": [
+      5.55,
+      -3.45
+     ]
+    },
+    {
+     "who": "biz",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 1.1,
+       "pose": "present",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 30,
+     "at": [
+      5.35,
+      -4.7
+     ]
+    },
+    {
+     "who": "photo",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 1.35,
+       "pose": "hold",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 10,
+     "at": [
+      5.25,
+      -5.8
+     ]
+    },
+    {
+     "who": "tour",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "hail",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.2,
+      -6.85
+     ]
+    },
+    {
+     "who": "magic",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      },
+      {
+       "t": 1.85,
+       "pose": "wave_small",
+       "face": "happy",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      4.95,
+      -7.95
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "camera",
+     "gain": -8
+    },
+    {
+     "t": 1.7,
+     "name": "camera",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:01 AM",
+   "dur": 3.5,
+   "text": "Yesterday, this man refused to lend you ten dollars.",
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      8.35,
+      -2.5
+     ],
+     "rot": -90,
+     "color": 5913170,
+     "kind": "house",
+     "number": "12",
+     "glow": 16762746,
+     "glowK": 0.8,
+     "open": 1
+    }
+   ],
+   "cam": {
+    "from": [
+     3.9,
+     1.6,
+     1.5
+    ],
+    "to": [
+     4.3,
+     1.55,
+     1.0
+    ],
+    "look": [
+     6.55,
+     1.15,
+     -2.15
+    ],
+    "lookTo": [
+     6.55,
+     1.15,
+     -2.15
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "banker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "bow_deep",
+       "face": "smile",
+       "hold": ""
+      },
+      {
+       "t": 1.7,
+       "pose": "offer",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        7.4,
+        1.5,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      5.75,
+      -2.15
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hands_on_hips",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        5.75,
+        1.0,
+        -2.15
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "arms_crossed",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        5.75,
+        1.5,
+        -2.15
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      7.45,
+      -2.15
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "estate",
+   "era": "past",
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      14.6
+     ],
+     "rot": -90,
+     "color": 13115434
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      11.7
+     ],
+     "rot": -90,
+     "color": 15251488
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      8.8
+     ],
+     "rot": -90,
+     "color": 2777800
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      5.9
+     ],
+     "rot": -90,
+     "color": 3115594
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      3.0
+     ],
+     "rot": -90,
+     "color": 15789284
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      0.09999999999999964
+     ],
+     "rot": -90,
+     "color": 14707232
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      -2.799999999999999
+     ],
+     "rot": -90,
+     "color": 14263866
+    }
+   ],
+   "time": "12:00 PM",
+   "dur": 3.9,
+   "text": "By noon, you own a house with its own fountain.",
+   "cam": {
+    "from": [
+     -1.0,
+     1.9,
+     15.5
+    ],
+    "to": [
+     -2.6,
+     9.0,
+     21.0
+    ],
+    "look": [
+     0,
+     2.6,
+     -8.0
+    ],
+    "lookTo": [
+     0.6,
+     3.2,
+     -10.0
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_proud",
+       "face": "smile"
+      }
+     ],
+     "path": [
+      [
+       0.6,
+       10.5
+      ],
+      [
+       0.6,
+       5.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.2,
+     "ease": "smooth"
+    },
+    {
+     "who": "butler",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "neutral"
+      }
+     ],
+     "path": [
+      [
+       -0.9,
+       12.0
+      ],
+      [
+       -0.9,
+       7.1
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.2,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "estate",
+   "era": "past",
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      14.6
+     ],
+     "rot": -90,
+     "color": 13115434
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      11.7
+     ],
+     "rot": -90,
+     "color": 15251488
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      8.8
+     ],
+     "rot": -90,
+     "color": 2777800
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      5.9
+     ],
+     "rot": -90,
+     "color": 3115594
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      3.0
+     ],
+     "rot": -90,
+     "color": 15789284
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      0.09999999999999964
+     ],
+     "rot": -90,
+     "color": 14707232
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      -2.799999999999999
+     ],
+     "rot": -90,
+     "color": 14263866
+    }
+   ],
+   "time": "12:20 PM",
+   "dur": 3.2,
+   "text": "Seven cars, one for each day. You cannot drive.",
+   "cam": {
+    "from": [
+     4.4,
+     2.6,
+     18.6
+    ],
+    "to": [
+     4.9,
+     2.2,
+     17.6
+    ],
+    "look": [
+     8.2,
+     0.6,
+     5.0
+    ],
+    "lookTo": [
+     8.2,
+     0.6,
+     5.0
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "present",
+       "face": "happy",
+       "look": [
+        8.6,
+        0.8,
+        8.0
+       ]
+      },
+      {
+       "t": 1.9,
+       "pose": "shrug_big",
+       "face": "worry",
+       "look": [
+        4.6,
+        1.6,
+        18.0
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      5.2,
+      12.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "chime",
+     "gain": -10
+    },
+    {
+     "t": 1.9,
+     "name": "pop",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "1:00 PM",
+   "dur": 3.2,
+   "text": "Someone is paid to hold your sandwich.",
+   "cam": {
+    "from": [
+     0.5,
+     1.6,
+     7.3
+    ],
+    "to": [
+     0.4,
+     1.55,
+     6.6
+    ],
+    "look": [
+     0.15,
+     1.1,
+     2.4
+    ],
+    "lookTo": [
+     0.15,
+     1.1,
+     2.4
+    ],
+    "fov": 48
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile",
+       "look": [
+        0.9,
+        1.3,
+        2.5
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "look": [
+        1.3,
+        1.5,
+        5.8
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -0.7,
+      2.4
+     ]
+    },
+    {
+     "who": "butler",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "attention",
+       "face": "serious",
+       "hold": "sandwich"
+      },
+      {
+       "t": 0.1,
+       "pose": "offer",
+       "face": "serious",
+       "hold": "sandwich"
+      }
+     ],
+     "rot": -20,
+     "holdHand": 0,
+     "at": [
+      0.75,
+      2.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "goldchair",
+     "at": [
+      -0.7,
+      2.4
+     ],
+     "rot": 20
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "2:00 PM",
+   "dur": 3.7,
+   "text": "Spend a million dollars a day. It lasts a thousand years.",
+   "stat": {
+    "label": "At $1,000,000 a day",
+    "value": "1,095 years",
+    "sub": "until it runs out"
+   },
+   "props": [
+    {
+     "type": "cash_pallet",
+     "at": [
+      -1.75,
+      0.2
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      1.75,
+      0.2
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      -1.75,
+      -1.4
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      1.75,
+      -1.4
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      -1.75,
+      -3.0
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      1.75,
+      -3.0
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      -3.4,
+      -1.4
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      3.4,
+      -1.4
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      -3.4,
+      0.2
+     ],
+     "rot": 0,
+     "scale": 1.25
+    },
+    {
+     "type": "cash_pallet",
+     "at": [
+      3.4,
+      0.2
+     ],
+     "rot": 0,
+     "scale": 1.25
+    }
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.7,
+     5.2
+    ],
+    "to": [
+     0.2,
+     2.6,
+     7.4
+    ],
+    "look": [
+     0,
+     1.1,
+     0.2
+    ],
+    "lookTo": [
+     0,
+     1.1,
+     0.2
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "awe",
+       "face": "surprise",
+       "look": [
+        1.7,
+        1.0,
+        0.2
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "look_around",
+       "face": "worry"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      1.3
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "7:00 PM",
+   "dur": 3.5,
+   "text": "By dinner, you have ten new best friends.",
+   "cam": {
+    "from": [
+     0.5,
+     2.0,
+     6.6
+    ],
+    "to": [
+     0.2,
+     3.2,
+     8.2
+    ],
+    "look": [
+     0,
+     1.2,
+     -0.6
+    ],
+    "lookTo": [
+     0,
+     1.2,
+     -0.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "happy"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      1.9
+     ]
+    },
+    {
+     "who": "dj",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.4,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 16,
+     "at": [
+      -1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "rock",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.47,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -16,
+     "at": [
+      1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "magic",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.54,
+       "pose": "fist_pump",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 24,
+     "at": [
+      -2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "tour",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.6099999999999999,
+       "pose": "clap_high",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -24,
+     "at": [
+      2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "foot",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.68,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 12,
+     "at": [
+      -1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "king",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.75,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -12,
+     "at": [
+      1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "clown",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.8199999999999998,
+       "pose": "fist_pump",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "biz",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.89,
+       "pose": "clap_high",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -20,
+     "at": [
+      2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "photo",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 1.96,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 7,
+     "at": [
+      -0.8,
+      -2.8
+     ]
+    },
+    {
+     "who": "banker",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      },
+      {
+       "t": 2.0300000000000002,
+       "pose": "clap",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -7,
+     "at": [
+      0.8,
+      -2.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "chime",
+     "gain": -8
+    },
+    {
+     "t": 1.4,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "7:20 PM",
+   "dur": 3.7,
+   "text": "They laugh at all your jokes. You have not told any.",
+   "cam": {
+    "from": [
+     0.5,
+     1.5,
+     4.9
+    ],
+    "to": [
+     0.25,
+     1.5,
+     4.5
+    ],
+    "look": [
+     0,
+     1.3,
+     1.9
+    ],
+    "lookTo": [
+     0,
+     1.3,
+     1.9
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shocked_freeze",
+       "face": "neutral"
+      },
+      {
+       "t": 1.8,
+       "pose": "shocked_freeze",
+       "face": "worry",
+       "look": [
+        -1.75,
+        1.4,
+        0.6
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      1.9
+     ]
+    },
+    {
+     "who": "dj",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 16,
+     "at": [
+      -1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "rock",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap_slow",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -16,
+     "at": [
+      1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "magic",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 24,
+     "at": [
+      -2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "tour",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -24,
+     "at": [
+      2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "foot",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap_slow",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 12,
+     "at": [
+      -1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "king",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -12,
+     "at": [
+      1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "clown",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "biz",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap_slow",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -20,
+     "at": [
+      2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "photo",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": 7,
+     "at": [
+      -0.8,
+      -2.8
+     ]
+    },
+    {
+     "who": "banker",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.9
+       ]
+      }
+     ],
+     "rot": -7,
+     "at": [
+      0.8,
+      -2.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "7:40 PM",
+   "dur": 3.2,
+   "text": "Then each of them needs a small favor.",
+   "cam": {
+    "from": [
+     3.4,
+     2.2,
+     5.2
+    ],
+    "to": [
+     2.9,
+     2.1,
+     4.9
+    ],
+    "look": [
+     -0.3,
+     1.1,
+     0.9
+    ],
+    "lookTo": [
+     -0.3,
+     1.1,
+     0.9
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stop_palm",
+       "face": "worry",
+       "look": [
+        0.6,
+        1.4,
+        0
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "nervous",
+       "face": "worry",
+       "look": [
+        -1.2,
+        1.4,
+        0.5
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "who": "dj",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.5,
+       "pose": "offer",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 16,
+     "at": [
+      -1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "rock",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.5700000000000001,
+       "pose": "offer",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -16,
+     "at": [
+      1.75,
+      0.6
+     ]
+    },
+    {
+     "who": "magic",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.64,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 24,
+     "at": [
+      -2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "tour",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.71,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -24,
+     "at": [
+      2.7,
+      -0.7
+     ]
+    },
+    {
+     "who": "foot",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.78,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 12,
+     "at": [
+      -1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "king",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.8500000000000001,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -12,
+     "at": [
+      1.35,
+      -1.1
+     ]
+    },
+    {
+     "who": "clown",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.92,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "biz",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 0.99,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -20,
+     "at": [
+      2.2,
+      -2.5
+     ]
+    },
+    {
+     "who": "photo",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 1.06,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 7,
+     "at": [
+      -0.8,
+      -2.8
+     ]
+    },
+    {
+     "who": "banker",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      },
+      {
+       "t": 1.1300000000000001,
+       "pose": "plead",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -7,
+     "at": [
+      0.8,
+      -2.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 0.9,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.2,
+     "name": "tick",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "8:30 PM",
+   "dur": 3.7,
+   "text": "Only one message does not ask for money.",
+   "capY": 1500,
+   "cam": {
+    "pov": {
+     "at": [
+      0,
+      2.0
+     ],
+     "yaw": 0,
+     "pitch": -3,
+     "eye": 1.6
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Sam",
+     "status": "online",
+     "clock": "8:30",
+     "msgs": [
+      {
+       "text": "Pizza tonight?"
+      },
+      {
+       "text": "Same bench. My treat."
+      },
+      {
+       "text": "Bring napkins."
+      }
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "notify",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "time": "8:32 PM",
+   "dur": 3.2,
+   "text": "Your guards say no. Too dangerous.",
+   "cam": {
+    "from": [
+     3.5,
+     1.9,
+     0.2
+    ],
+    "to": [
+     3.2,
+     1.8,
+     0.6
+    ],
+    "look": [
+     0,
+     1.15,
+     3.7
+    ],
+    "lookTo": [
+     0,
+     1.15,
+     3.7
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "smile"
+      },
+      {
+       "t": 1.4,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        0.5,
+        1.5,
+        4.6
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "sad_head_down",
+       "face": "sad"
+      }
+     ],
+     "path": [
+      [
+       0,
+       0.6
+      ],
+      [
+       0,
+       2.7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.2,
+     "ease": "smooth"
+    },
+    {
+     "who": "guard1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "at_ease",
+       "face": "serious",
+       "hold": ""
+      },
+      {
+       "t": 0.8,
+       "pose": "stop_palm",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.7
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.55,
+      4.4
+     ]
+    },
+    {
+     "who": "guard2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "at_ease",
+       "face": "serious",
+       "hold": ""
+      },
+      {
+       "t": 0.9,
+       "pose": "shake_head",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.6,
+      4.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.1,
+     "name": "thud",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "variant": "dining",
+   "time": "9:00 PM",
+   "dur": 3.7,
+   "text": "So you eat alone. Twenty chairs, one person.",
+   "cam": {
+    "from": [
+     0.5,
+     1.9,
+     4.6
+    ],
+    "to": [
+     0.9,
+     2.9,
+     7.4
+    ],
+    "look": [
+     0,
+     0.8,
+     -5.5
+    ],
+    "lookTo": [
+     0,
+     0.8,
+     -5.5
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      -9.05
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "era": "past",
+   "variant": "dining",
+   "time": "9:10 PM",
+   "dur": 3.5,
+   "text": "The steak costs nine thousand dollars. It tastes of nothing.",
+   "cam": {
+    "from": [
+     1.75,
+     1.55,
+     -6.6
+    ],
+    "to": [
+     1.5,
+     1.5,
+     -6.85
+    ],
+    "look": [
+     0,
+     0.88,
+     -8.75
+    ],
+    "lookTo": [
+     0,
+     0.88,
+     -8.75
+    ],
+    "fov": 46
+   },
+   "items": [
+    {
+     "type": "steak_plate",
+     "pos": [
+      0,
+      0.605,
+      -8.27
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "who": "rich",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_eat",
+       "face": "neutral",
+       "hold": "gold_fork",
+       "look": [
+        0,
+        0.7,
+        -8.27
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "sit_hands_lap",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        0,
+        0.7,
+        -8.27
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      -9.05
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "9:30 PM",
+   "dur": 3.3,
+   "text": "Across town, someone is saving you a seat.",
+   "cam": {
+    "from": [
+     1.5,
+     1.4,
+     -5.6
+    ],
+    "to": [
+     1.2,
+     1.35,
+     -5.2
+    ],
+    "look": [
+     -2.4,
+     0.85,
+     -3.7
+    ],
+    "lookTo": [
+     -2.4,
+     0.85,
+     -3.7
+    ],
+    "fov": 46
+   },
+   "items": [
+    {
+     "type": "pizza_box",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_elbows_knees",
+       "face": "neutral",
+       "hold": ""
+      },
+      {
+       "t": 1.6,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        -0.5,
+        1.4,
+        3.0
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "estate",
+   "era": "past",
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      14.6
+     ],
+     "rot": -90,
+     "color": 13115434
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      11.7
+     ],
+     "rot": -90,
+     "color": 15251488
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      8.8
+     ],
+     "rot": -90,
+     "color": 2777800
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      5.9
+     ],
+     "rot": -90,
+     "color": 3115594
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      3.0
+     ],
+     "rot": -90,
+     "color": 15789284
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      0.09999999999999964
+     ],
+     "rot": -90,
+     "color": 14707232
+    },
+    {
+     "type": "sportscar",
+     "at": [
+      8.6,
+      -2.799999999999999
+     ],
+     "rot": -90,
+     "color": 14263866
+    }
+   ],
+   "time": "9:40 PM",
+   "dur": 3.3,
+   "text": "So the richest man on Earth sneaks out.",
+   "cam": {
+    "from": [
+     -1.9,
+     1.65,
+     13.2
+    ],
+    "to": [
+     -2.0,
+     1.6,
+     13.8
+    ],
+    "look": [
+     -1.5,
+     1.05,
+     5.6
+    ],
+    "lookTo": [
+     -1.5,
+     1.05,
+     5.6
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_sneak",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       -3.0,
+       4.6
+      ],
+      [
+       -3.0,
+       8.4
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "guard1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "guard_duty",
+       "face": "serious",
+       "hold": "flashlight"
+      }
+     ],
+     "rot": 165,
+     "at": [
+      0.0,
+      3.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.6,
+     "name": "tick",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "9:50 PM",
+   "dur": 3.0,
+   "text": "No car. No guards. Just you.",
+   "cam": {
+    "from": [
+     -4.55,
+     1.5,
+     -0.9
+    ],
+    "to": [
+     -4.65,
+     1.5,
+     7.9
+    ],
+    "look": [
+     -4.95,
+     1.15,
+     -5.6
+    ],
+    "lookTo": [
+     -4.95,
+     1.15,
+     3.8
+    ],
+    "fov": 50,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_jog",
+       "face": "happy"
+      }
+     ],
+     "path": [
+      [
+       -4.95,
+       -5.6
+      ],
+      [
+       -4.95,
+       3.8
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.2,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "10:00 PM",
+   "dur": 4.7,
+   "text": "\"You still owe me five dollars.\"",
+   "textAt": 2.6,
+   "cam": {
+    "from": [
+     2.0,
+     1.6,
+     -2.6
+    ],
+    "to": [
+     1.5,
+     1.5,
+     -3.0
+    ],
+    "look": [
+     -2.3,
+     0.95,
+     -3.4
+    ],
+    "lookTo": [
+     -2.3,
+     0.95,
+     -3.4
+    ],
+    "fov": 50
+   },
+   "items": [
+    {
+     "type": "pizza_box_open",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      },
+      {
+       "t": 2.1,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      }
+     ],
+     "rotEnd": 90,
+     "path": [
+      [
+       -0.9,
+       0.4
+      ],
+      [
+       -1.3,
+       -1.6
+      ],
+      [
+       -1.97,
+       -2.74
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.7,
+     "ease": "smooth"
+    },
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -1.2,
+        1.4,
+        -0.6
+       ]
+      },
+      {
+       "t": 1.4,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      },
+      {
+       "t": 2.6,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "steps",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "10:01 PM",
+   "dur": 3.5,
+   "text": "The best five dollars you ever spent.",
+   "cam": {
+    "from": [
+     1.1,
+     1.55,
+     -2.9
+    ],
+    "to": [
+     0.75,
+     1.5,
+     -3.1
+    ],
+    "look": [
+     -2.35,
+     1.0,
+     -3.5
+    ],
+    "lookTo": [
+     -2.35,
+     1.0,
+     -3.5
+    ],
+    "fov": 48
+   },
+   "items": [
+    {
+     "type": "pizza_box_open",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "hold": "banknote",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      },
+      {
+       "t": 0.4,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "hold": "banknote",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -2.02,
+         0.93,
+         -3.38
+        ]
+       }
+      },
+      {
+       "t": 2.4,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -2.74
+     ]
+    },
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -2.1,
+        1.0,
+        -3.5
+       ]
+      },
+      {
+       "t": 1.0,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -2.1,
+        1.0,
+        -3.5
+       ],
+       "touch": {
+        "hand": 0,
+        "at": [
+         -2.02,
+         0.93,
+         -3.59
+        ]
+       }
+      },
+      {
+       "t": 2.4,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "banknote",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      }
+     ],
+     "rot": 90,
+     "holdHand": 0,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 2.3,
+     "name": "sparkle",
+     "gain": -6
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "10:05 PM",
+   "dur": 3.2,
+   "text": "Who would you call first?",
+   "cam": {
+    "from": [
+     1.6,
+     1.6,
+     -2.9
+    ],
+    "to": [
+     3.0,
+     2.3,
+     -1.6
+    ],
+    "look": [
+     -2.4,
+     1.0,
+     -3.4
+    ],
+    "lookTo": [
+     -2.3,
+     1.2,
+     -3.5
+    ],
+    "fov": 48,
+    "linear": true
+   },
+   "items": [
+    {
+     "type": "pizza_box_open",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_eat",
+       "face": "happy",
+       "hold": "pizza_slice",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -2.74
+     ]
+    },
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.5,
+      -3.5
+     ],
+     "rot": 90,
+     "len": 2.5
+    },
+    {
+     "type": "lamp",
+     "at": [
+      -2.9,
+      -5.9
+     ],
+     "light": 60
+    }
+   ],
+   "time": "10:05 PM",
+   "dur": 3.0,
+   "cam": {
+    "from": [
+     3.0,
+     2.3,
+     -1.6
+    ],
+    "to": [
+     4.2,
+     2.9,
+     -0.3
+    ],
+    "look": [
+     -2.3,
+     1.2,
+     -3.5
+    ],
+    "lookTo": [
+     -2.2,
+     1.5,
+     -3.6
+    ],
+    "fov": 48,
+    "linear": true
+   },
+   "items": [
+    {
+     "type": "pizza_box_open",
+     "pos": [
+      -2.48,
+      0.29,
+      -3.5
+     ],
+     "rot": 90
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_eat",
+       "face": "happy",
+       "hold": "pizza_slice",
+       "look": [
+        -1.6,
+        1.4,
+        -3.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -2.74
+     ]
+    },
+    {
+     "who": "sam",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.4,
+        -3.4
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.5,
+      -4.26
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "chime",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  }
+ ]
+}

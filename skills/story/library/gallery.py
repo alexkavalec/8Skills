@@ -15,7 +15,8 @@ def shots_for(names, cols, rows, dx, dz, cam, kind):
     for s in range(0, len(names), per):
         grp = names[s:s + per]; ch, its, tags = [], [], []
         for j, n in enumerate(grp):
-            r, c = divmod(j, cols); x = (c - (cols - 1) / 2) * dx; z = (r - (rows - 1) / 2) * dz
+            r, c = (rows - 1, cols - 1) if n[1] == 'cash_pallet' and len(grp) < per - cols else divmod(j, cols)   # the big pallet stands in the empty corner, hiding nothing
+            x = (c - (cols - 1) / 2) * dx; z = (r - (rows - 1) / 2) * dz
             name = n if kind == 'chars' else n[1]
             if kind == 'chars': ch.append({"who": n, "at": [x, z], "rot": 0, "pose": "stand", "face": "smile"})
             else: its.append({"type": n[1], "pos": [x, 0, z]})

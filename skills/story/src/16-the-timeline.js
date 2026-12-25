@@ -46,7 +46,7 @@ function drawShot(i, t) {
   const sh = shots[i], lt = t - starts[i], k = clamp(lt / sh.dur, 0, 1);
   for (const key in setCache) setCache[key].visible = false;
   const set = getSet(sh.set || 'street', sh.era || 'past', sh.variant, sh.props); set.visible = true;
-  curSetName = sh.set || 'street'; const off = set.position.x;
+  curSetName = sh.set || 'street'; curSet = set; set.updateMatrixWorld(); for (const o of sh.chars || []) o._dur = sh.dur; const off = set.position.x;
   const h0 = parseHour(sh.time ?? '12 PM'), h1 = sh.timeTo !== undefined ? parseHour(sh.timeTo) : h0; let hh = lerp(h0, h1 < h0 - 12 ? h1 + 24 : h1, k);
   if (sh.tod !== undefined) hh = parseHour(sh.tod);
   curLand = set.userData.land || null; curShadowR = sh.shadowR || 0; { const LD = !!curLand; camera.far = LD ? 6000 : 260; camera.near = LD ? 0.4 : 0.05; sky.scale.setScalar(LD ? 25 : 1); stars.scale.setScalar(LD ? 25 : 1); }
@@ -71,7 +71,7 @@ function drawShot(i, t) {
   for (const id in cast) cast[id].root.visible = false; for (const e of extras) e.c.root.visible = false;
   const nCrowd = (sh.set === 'street' || sh.set === 'wall') ? (sh.crowd ?? 4) : 0;
   for (let j = 0; j < Math.min(nCrowd, extras.length); j++) { const e = extras[j], ln = ((t * 1.25 * e.dir + e.z0) % 60 + 60) % 60 - 44;
-    poseChar(e.c, { at: [e.x, ln], rot: e.dir > 0 ? 0 : 180, pose: 'walk', phase: j * 1.7, cadence: 4.6 + (j % 3) * 0.4, face: 'neutral' }, t, 0, 0); e.c.root.position.x += off; }
+    poseChar(e.c, { at: [e.x, ln], rot: e.dir > 0 ? 0 : 180, pose: 'walk', phase: j * 1.7, dist: t * 1.25 + j, face: 'neutral' }, t, 0, 0); e.c.root.position.x += off; }
   for (const o of (sh.chars || [])) { const c = cast[o.who]; if (!c) continue; poseChar(c, o, t, k, lt); c.root.position.x += off; }
   // labels (gallery shots): [{text, at:[x,y,z], w, size}] drawn as camera-facing tags
   for (const tg of tagObjs) tg.visible = false;
@@ -99,7 +99,8 @@ function drawShot(i, t) {
   fp.visible = !!sh.fp;
   if (sh.fp) { const f = sh.fp, rise = smooth(0, 0.18, k) * (1 - smooth(0.88, 1, k)); fp.position.set(Math.sin(t * 1.2) * 0.004, -0.34 * (1 - rise) + Math.sin(t * 1.6) * 0.004, 0);
     fpPhone.visible = f.phone !== false && !!f.phone; if (f.phone) { fpScreen.material.map = phoneScreen(f.phone, f.data || {}); fpScreen.material.needsUpdate = true; } }
-  composer.render();
+  set.traverse((o) => { if (o.userData.tick) o.userData.tick(t, lt); });
+  if (!window.__noRender) composer.render();
   return { sh, lt, k, hh };
 }
 function renderAt(t) {
@@ -120,46 +121,48 @@ function renderAt(t) {
   $('fade').style.opacity = String(Math.max(fin, fout)); $('flash').style.opacity = sh.flash ? String(1 - smooth(0, 0.35, lt)) : '0';
 }
 
-// ---- solidity check (build.py --check): nothing may pass through anything else
-function solidsOf(set) {
-  if (set.userData.solids) return set.userData.solids; const L = [], inv = new THREE.Matrix4(), m4 = new THREE.Matrix4(), bw = new THREE.Box3();
-  set.updateMatrixWorld(true);
-  set.traverse((o) => {
-    if (!o.isMesh || !o.geometry) return; const mt = Array.isArray(o.material) ? o.material[0] : o.material; if (!mt || mt.transparent || mt.alphaTest > 0 || mt.side === THREE.DoubleSide && mt.map && !mt.map.isCanvasTexture) return;
-    o.geometry.computeBoundingBox(); const gb = o.geometry.boundingBox; if (!gb) return;
-    const add = (mw) => { bw.copy(gb).applyMatrix4(mw); const sz = bw.getSize(new THREE.Vector3()); if (bw.max.y < 0.22 || Math.min(sz.x, sz.y, sz.z) < 0.12 && Math.max(sz.x, sz.y, sz.z) > 6 || Math.max(sz.x, sz.z) > 60 || sz.y < 0.1) return; L.push({ round: /Sphere|Icosahedron/.test(o.geometry.type), box: gb, inv: mw.clone().invert(), min: bw.min.clone(), max: bw.max.clone(), name: `at ${((bw.min.x + bw.max.x) / 2).toFixed(1)},${((bw.min.z + bw.max.z) / 2).toFixed(1)} h${bw.max.y.toFixed(1)}` }); };
-    if (o.isInstancedMesh) { if (o.count > 600) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); add(m4.clone().premultiply(o.matrixWorld)); } } else add(o.matrixWorld);
-  });
-  set.userData.doors = []; set.traverse((o) => { if (o.userData.door) set.userData.doors.push(o.getWorldPosition(new THREE.Vector3())); });
-  return (set.userData.solids = L);
-}
-const hitSolid = (L, p, ign) => { for (const s of L) { if (p.x < s.min.x || p.x > s.max.x || p.y < s.min.y || p.y > s.max.y || p.z < s.min.z || p.z > s.max.z) continue; const q = p.clone().applyMatrix4(s.inv); const b = s.box; if (s.round) { const cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2, cz = (b.min.z + b.max.z) / 2, ex = (b.max.x - b.min.x) / 2, ey = (b.max.y - b.min.y) / 2, ez = (b.max.z - b.min.z) / 2; if (((q.x - cx) / ex) ** 2 + ((q.y - cy) / ey) ** 2 + ((q.z - cz) / ez) ** 2 < 0.85) return s; continue; } if (q.x > b.min.x + 0.01 && q.x < b.max.x - 0.01 && q.y > b.min.y + 0.01 && q.y < b.max.y - 0.01 && q.z > b.min.z + 0.01 && q.z < b.max.z - 0.01) return s; } return null; };
-window.__chkAll = () => {
-  const issues = [], seen = new Set();
-  for (let i = 0; i < shots.length; i++) {
-    const sh = shots[i], ts = []; for (let t = 0.2; t < sh.dur - 0.05; t += 0.45) ts.push(t); ts.push(sh.dur - 0.05);
+// ---- solidity check (build.py --check): every body part, held thing, prop and wall is a box, and no two may be inside each other
+const TOL = { self: 0.022, solid: 0.02, other: 0.02, item: 0.02 };
+const SELF = [];   // pairs of one body's parts that must stay apart (joined neighbours are left out)
+for (const i of [0, 1]) { for (const a of ['arm', 'fore', 'hand']) for (const b of ['head', 'torso', 'hips', 'thigh0', 'thigh1', 'shin0', 'shin1']) if (!(a === 'arm' && b === 'torso')) SELF.push([a + i, b]); }
+for (const a of ['arm0', 'fore0', 'hand0']) for (const b of ['arm1', 'fore1', 'hand1']) SELF.push([a, b]); for (const a of ['shin0', 'foot0', 'thigh0']) for (const b of ['shin1', 'foot1', 'thigh1']) SELF.push([a, b]);
+const near3 = (o, q, m = 0) => { const r = Math.hypot(...o.h) + m; return o.c[0] + r > q.min[0] && o.c[0] - r < q.max[0] && o.c[1] + r > q.min[1] && o.c[1] - r < q.max[1] && o.c[2] + r > q.min[2] && o.c[2] - r < q.max[2]; };
+const ptIn = (L, p, m = 0) => { for (const q of L) if (p.x > q.min[0] - m && p.x < q.max[0] + m && p.y > q.min[1] - m && p.y < q.max[1] + m && p.z > q.min[2] - m && p.z < q.max[2] + m && sdObb(q, p.x, p.y, p.z) < m) return q; return null; };
+window.__chkAll = (from = 0, to = shots.length, step = 0.2) => {
+  window.__noRender = true; const issues = new Map(); window.__chkStat = { frames: 0, pairs: 0 };
+  for (let i = from; i < Math.min(to, shots.length); i++) {
+    const sh = shots[i], ts = []; for (let t = 0.02; t < sh.dur - 0.03; t += step) ts.push(t); ts.push(sh.dur - 0.02); const prev = {};
     for (const lt of ts) {
-      const t = starts[i] + lt; drawShot(i, t); const set = getSet(sh.set || 'street', sh.era || 'past', sh.variant, sh.props), L = solidsOf(set), off = set.position.x;
-      const rep = (key, msg, at) => { if (seen.has(i + key)) return; if (at && (set.userData.doors || []).some((d) => Math.hypot(d.x - at.x, d.z - at.z) < 1.6)) return; seen.add(i + key); issues.push(`shot ${i} @${lt.toFixed(1)}s (${(sh.text || '').slice(0, 28)}): ${msg}`); };
-      const cp = camera.position.clone(), fw = new THREE.Vector3(); camera.getWorldDirection(fw);
-      let h = hitSolid(L, cp); if (h) rep('cam', 'camera is inside a solid (' + h.name + ')');
-      else if ((h = hitSolid(L, cp.clone().addScaledVector(fw, 0.4)))) rep('camb', 'camera is blocked 0.4 m ahead by a solid (' + h.name + ')');
-      if (!sh.noViewCheck) { const to = ct.clone(), dist = cp.distanceTo(to); for (let d = 0.45; d < dist - 0.9; d += 0.12) { const q = hitSolid(L, cp.clone().lerp(to, d / dist)); if (q) { rep('blk', `the view of the subject is blocked at ${d.toFixed(1)} m by a solid (${q.name})`); break; } } }
-      const pos = [];
-      for (const o of (sh.chars || [])) {
-        const c = cast[o.who]; if (!c) continue; const r = c.root; r.updateMatrixWorld(true); const sc = r.scale.x || 1, wp = r.getWorldPosition(new THREE.Vector3()); wp.x += 0; pos.push([o.who, wp, sc, o.pose]);
-        const pz = (o.seq ? o.seq.filter((q) => q.t <= lt).pop()?.pose : o.pose); if (pz === 'lie') continue; const sitting = pz === 'sit' || !!CLIPS[pz]?.sit; const hy = sitting ? (o.seat ?? 0.56) * sc : 0;
-        const dir = new THREE.Vector3(Math.sin(r.rotation.y), 0, Math.cos(r.rotation.y)), side = new THREE.Vector3(dir.z, 0, -dir.x);
-        const pts = sitting ? [[0.14, 0, 'seat'], [0.4, 0, 'chest'], [0.4, 1, 'shoulder'], [0.4, -1, 'shoulder'], [0.72, 0, 'head']] : [[0.25, 0, 'legs'], [0.6, 0, 'hips'], [1.0, 0, 'chest'], [1.0, 1, 'shoulder'], [1.0, -1, 'shoulder'], [1.35, 0, 'head']];
-        for (const [yy, sd, nm] of pts) { const p = wp.clone(); p.y += sitting ? hy + yy * sc : yy * sc; p.addScaledVector(side, sd * 0.17 * sc); const q = hitSolid(L, p); if (q) { rep(o.who + nm, `${o.who} (${sitting ? 'sitting' : o.pose || 'walking'}) ${nm} is inside a solid (${q.name})`, p); break; } }
+      const t = starts[i] + lt; drawShot(i, t); scene.updateMatrixWorld(true); window.__chkStat.frames++; const set = curSet, off = set.position.x, L = staticObbs(set).concat(movingObbs(set));
+      const rep = (key, msg, pen = 0) => { const k = i + key, o = issues.get(k); if (!o) issues.set(k, { msg: `shot ${i} (${(sh.text || '').slice(0, 26)}): ${msg}`, t0: lt, t1: lt, pen }); else { o.t1 = lt; o.pen = Math.max(o.pen, pen); } };
+      const cpos = camera.position.clone(), fw = new THREE.Vector3(); camera.getWorldDirection(fw); let h = ptIn(L, cpos, 0.06);
+      if (h) rep('cam', 'the camera is inside or touching ' + h.name); else if ((h = ptIn(L, cpos.clone().addScaledVector(fw, 0.4)))) rep('camb', 'the camera is blocked 0.4 m ahead by ' + h.name);
+      if (!sh.noViewCheck) { const dist = cpos.distanceTo(ct); for (let d = 0.45; d < dist - 0.9; d += 0.12) { const q = ptIn(L, cpos.clone().lerp(ct, d / dist)); if (q) { rep('blk', `the view of the subject is blocked at ${d.toFixed(1)} m by ${q.name}`); break; } } }
+      const bodies = []; const addBody = (who, c, o) => { if (!c.root.visible) return; const P = {}; for (const p of PARTS) P[p[0]] = partObb(c, p); const hl = []; if (c.held.children.length) { meshObbs(c.held, hl); hl.forEach((q) => { q.name = 'the ' + c.heldKind; }); } bodies.push({ who, c, o, P, held: hl, y: c.root.position.y }); };
+      for (const o of sh.chars || []) if (cast[o.who]) addBody(o.who, cast[o.who], o);
+      extras.forEach((e, j) => { if (e.c.root.visible) addBody('passer-by ' + j, e.c, { pose: 'walk' }); });
+      for (const B of bodies) {
+        for (const [a, b] of SELF) { const p = obbPen(B.P[a], B.P[b]); window.__chkStat.pairs++; if (p > TOL.self) rep(B.who + a + b, `${B.who}: ${a} goes through own ${b}`, p); }
+        for (const n in B.P) { const leg = /shin|foot/.test(n); for (const q of L) { if (leg && q.max[1] < B.y + 0.21 || !near3(B.P[n], q)) continue; const p = obbPen(B.P[n], q); window.__chkStat.pairs++; if (p > TOL.solid) rep(B.who + n + q.name, `${B.who}: ${n} goes through ${q.name}`, p); } }
+        for (const hq of B.held) { for (const n of ['head', 'torso', 'hips', 'thigh0', 'thigh1']) { const p = obbPen(hq, B.P[n]); if (p > TOL.item) rep(B.who + 'held' + n, `${B.who}: ${hq.name} in hand goes through own ${n}`, p); } for (const q of L) if (near3(hq, q)) { const p = obbPen(hq, q); if (p > TOL.item) rep(B.who + 'heldS' + q.name, `${B.who}: ${hq.name} in hand goes through ${q.name}`, p); } }
+        // feet: on the ground (unless hopping, sitting or lying), and a planted foot must not slide
+        const ps = B.o.seq ? B.o.seq.filter((q) => q.t <= lt).pop()?.pose : B.o.pose, low = Math.min(...[0, 1].map((k) => { const f = B.P['foot' + k]; return f.c[1] - f.h[0] * Math.abs(f.u[0][1]) - f.h[1] * Math.abs(f.u[1][1]) - f.h[2] * Math.abs(f.u[2][1]); }));
+        if (low < B.y - 0.04) rep(B.who + 'sink', `${B.who}: a foot is under the floor`, B.y - low);
+        const pp = prev[B.who]; prev[B.who] = [B.c.root.position.x, B.c.root.position.z]; if (pp && !isGait(ps) && !isSit(ps) && B.o.path && B.o.seq) { const v = Math.hypot(pp[0] - prev[B.who][0], pp[1] - prev[B.who][1]) / step; if (v > 0.25) rep(B.who + 'slide', `${B.who} slides along at ${v.toFixed(1)} m/s in the pose "${ps || 'stand'}" (use a walk pose while moving)`); }
       }
+      for (let a = 0; a < bodies.length; a++) for (let b = a + 1; b < bodies.length; b++) { const A = bodies[a], B = bodies[b]; if (Math.hypot(A.P.torso.c[0] - B.P.torso.c[0], A.P.torso.c[2] - B.P.torso.c[2]) > 2.6) continue;
+        for (const m in A.P) for (const n in B.P) { const p = obbPen(A.P[m], B.P[n]); window.__chkStat.pairs++; if (p > TOL.other) rep(A.who + m + B.who + n, `${A.who}'s ${m} goes through ${B.who}'s ${n}`, p); }
+        for (const [X, Y] of [[A, B], [B, A]]) for (const hq of X.held) for (const n in Y.P) { if (/hand/.test(n)) continue; const p = obbPen(hq, Y.P[n]); if (p > TOL.item) rep(X.who + 'h' + Y.who + n, `${hq.name} held by ${X.who} goes through ${Y.who}'s ${n}`, p); } }
+      (sh.items || []).forEach((it, n) => { const ob = itemMap[i + ':' + n]; if (!ob || !ob.visible) return; const act = (it.phases || []).filter((q) => q.t <= lt).pop(), sp = act && (act.fall || act.move || act.roll), inHand = sp && (typeof sp.to === 'string' || typeof sp.from === 'string' && lt < act.t + (act.dur || 0.5)), going = act && lt < act.t + (act.dur || 0.5); if (inHand) return;
+        const O = meshObbs(ob, []); if (!O.length) return; let bad = null; for (const q of O) for (const s of L) if (near3(q, s)) { const p = obbPen(q, s); if (p > TOL.item && (!bad || p > bad[0])) bad = [p, s.name]; } if (bad) rep('it' + n, `the ${it.type} goes through ${bad[1]}`, bad[0]);
+        if (!going) { for (const B of bodies) for (const m in B.P) { if (/hand|fore/.test(m)) continue; for (const q of O) { const p = obbPen(q, B.P[m]); if (p > TOL.item) { rep('itb' + n + B.who + m, `the ${it.type} goes through ${B.who}'s ${m}`, p); break; } } }
+          const lo = Math.min(...O.map((q) => q.min[1])), sup = Math.max(gAt(ob.position.x - off, ob.position.z), topUnder(L, ob.position.x, ob.position.z, -1, lo + 0.05) ?? -9), so = (sh.items || []).reduce((m, i2, n2) => { const o2 = itemMap[i + ':' + n2]; if (n2 === n || !o2 || !o2.visible) return m; const v = topUnder(meshObbs(o2, []), ob.position.x, ob.position.z, -1, lo + 0.05); return v === null ? m : Math.max(m, v); }, sup); if (lo - so > 0.04 && !it.float) rep('itf' + n, `the ${it.type} floats ${(lo - so).toFixed(2)} m above what is under it`); } });
       { const G = armyCache[JSON.stringify(sh.armies || []) + '|' + set.position.x]; if (sh.armies && G) { const m = new THREE.Matrix4(), v = new THREE.Vector3();
           for (const ar of G.userData.list) { const body = ar.children[0]; for (let i = 0; i < body.count; i++) { body.getMatrixAt(i, m); v.setFromMatrixPosition(m); v.x += G.position.x;
-            for (const q of pos) { const d = Math.hypot(v.x - q[1].x, v.z - q[1].z); if (d < 0.55 * q[2] && Math.abs(v.y - q[1].y) < 1.2) { rep(q[0] + 'army' + i, `${q[0]} stands inside a soldier of the army (${d.toFixed(2)} m)`); } } } } } }
-      for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) { const d = Math.hypot(pos[a][1].x - pos[b][1].x, pos[a][1].z - pos[b][1].z); if (d < 0.36 * (pos[a][2] + pos[b][2]) && Math.abs(pos[a][1].y - pos[b][1].y) < 0.6) rep(pos[a][0] + pos[b][0], `${pos[a][0]} and ${pos[b][0]} overlap (${d.toFixed(2)} m apart)`); }
+            for (const q of bodies.map((B) => [B.who, B.c.root.position, B.c.S])) { const d = Math.hypot(v.x - q[1].x, v.z - q[1].z); if (d < 0.55 * q[2] && Math.abs(v.y - q[1].y) < 1.2) { rep(q[0] + 'army' + i, `${q[0]} stands inside a soldier of the army (${d.toFixed(2)} m)`); } } } } } }
     }
   }
-  return issues;
+  window.__noRender = false; return [...issues.values()].map((o) => `${o.msg}${o.pen ? ` by ${(o.pen * 100).toFixed(0)} cm` : ''} @${o.t0.toFixed(1)}${o.t1 > o.t0 ? '-' + o.t1.toFixed(1) : ''}s`);
 };
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);

@@ -96,16 +96,18 @@ function candles(p, x, z, n = 4) {
   }
   const L = new THREE.PointLight(0xffb45a, 0, 9, 1.8); L.userData.base = 0.4 * n; L.position.set(x, 0.6, z + 0.4); p.add(L); pointLights.push(L);
 }
-function bench(p, x, z, ry) {
+function bench(p, x, z, ry, len = 1.9) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
-  put(g, rb(1.8, 0.1, 0.55, 0.04, mat(0x8a5a3a)), 0, 0.5, 0); put(g, rb(1.8, 0.5, 0.08, 0.04, mat(0x8a5a3a)), 0, 0.85, -0.25);
-  for (const s of [-0.8, 0.8]) put(g, rb(0.08, 0.5, 0.5, 0.03, mat(0x2a2f3c)), s, 0.25, 0);
+  // seat top 0.29 m: these people have short legs, so their feet reach the ground
+  const wood = mat(0x8a5a3a), iron = mat(0x2a2f3c, { roughness: 0.5, metalness: 0.5 }); for (const z of [-0.24, -0.05, 0.14]) put(g, rb(len, 0.05, 0.18, 0.015, wood), 0, 0.265, z); for (const y of [0.5, 0.7, 0.9]) put(g, rb(len, 0.14, 0.05, 0.015, wood), 0, y, -0.36);
+  for (const s of [-len / 2 + 0.15, len / 2 - 0.15]) { put(g, rb(0.07, 0.24, 0.5, 0.02, iron), s, 0.12, -0.09); put(g, rb(0.07, 0.98, 0.05, 0.02, iron), s, 0.49, -0.41); }
 }
 function bed(p, x, z, ry, o = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
-  put(g, rb(2.0, 0.3, 2.2, 0.08, mat(0x5a4636)), 0, 0.15, 0); put(g, rb(1.9, 0.25, 2.0, 0.1, mat(0xe9e3da)), 0, 0.43, 0.05);
-  put(g, rb(1.9, 0.14, 1.3, 0.07, mat(o.blanket || 0x5b6fb0)), 0, 0.6, 0.45); put(g, rb(1.9, 0.9, 0.16, 0.06, mat(0x5a4636)), 0, 0.55, -1.05);
-  put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), -0.45, 0.62, -0.7); put(g, rb(0.8, 0.2, 0.45, 0.1, mat(0xf4f0ea)), 0.45, 0.62, -0.7);
+  // low bed: mattress top 0.36 m, so someone can sit on its foot edge; the head end has a deep pillow under the raised head and shoulders
+  const wood = mat(0x5a4636); put(g, rb(2.0, 0.16, 2.3, 0.04, wood), 0, 0.12, 0); for (const sx of [-0.9, 0.9]) for (const sz of [-1.05, 1.05]) put(g, rb(0.1, 0.06, 0.1, 0.02, wood), sx, 0.03, sz);
+  put(g, rb(1.9, 0.14, 2.14, 0.06, mat(0xe9e3da)), 0, 0.27, 0.04); put(g, rb(1.94, 0.05, 1.45, 0.024, mat(o.blanket || 0x5b6fb0)), 0, 0.345, 0.4); put(g, rb(1.94, 0.055, 0.2, 0.025, mat(0xf4f0ea)), 0, 0.35, -0.36); put(g, rb(2.0, 0.95, 0.1, 0.04, wood), 0, 0.5, -1.17);
+  for (const sx of [-0.48, 0.48]) put(g, rb(0.8, 0.1, 0.42, 0.05, mat(0xf4f0ea)), sx, 0.385, -0.86);
 }
 function nightstand(p, x, z) {
   const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g);

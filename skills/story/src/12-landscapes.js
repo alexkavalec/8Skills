@@ -204,6 +204,7 @@ function getSet(name, era, variant, props) {
   const key = [name, era, variant || '', JSON.stringify(props || [])].join('|');
   if (setCache[key]) return setCache[key];
   const g = new THREE.Group(); g.position.x = (setCount++) * 400; scene.add(g);
+  buildProps = props || [];
   (BUILDERS[name] || buildVoid)(g, era || 'past', variant || '');
   for (const d of (props || [])) if (PROPS[d.type]) PROPS[d.type](g, Object.assign({ era: era || 'past' }, d)); else if (ITEMS[d.type]) { const it = buildItem(d.type); const bb = new THREE.Box3().setFromObject(it); it.position.set(d.at[0], (d.at[2] ?? 0) - bb.min.y * (d.scale || 1), d.at[1]); it.rotation.y = (d.rot || 0) * Math.PI / 180; it.scale.setScalar(d.scale || 1); g.add(it); }
   flushLeaves(g);

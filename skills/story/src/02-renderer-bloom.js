@@ -28,7 +28,7 @@ const fogPass = new ShaderPass({
     float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
     void main(){
-      vec4 col = texture2D(tDiffuse, vUv); float d = texture2D(tDepth, vUv).x;
+      vec4 col = texture2D(tDiffuse, vUv); if (!(col.r >= 0.0 && col.r < 60000.0 && col.g >= 0.0 && col.g < 60000.0 && col.b >= 0.0 && col.b < 60000.0)) { col = vec4(0.0, 0.0, 0.0, 1.0); }   /* a single broken pixel would be smeared over the frame by the bloom */ float d = texture2D(tDepth, vUv).x;
       vec4 vp = projInv * vec4(vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); vp /= vp.w; vec3 wp = (camWorld * vp).xyz;
       vec3 rd = wp - camPos; float dist = length(rd); rd /= dist; dist = min(dist, maxD);
       float T = 1.0; vec3 S = vec3(0.0); const int N = 16; float sl = dist / float(N);

@@ -150,13 +150,15 @@ function grassAssets() {
   const at = new THREE.CanvasTexture(cv); grassMat = windMat(new THREE.MeshStandardMaterial({ color: 0xffffff, alphaMap: at, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }), 0.22, false);
 }
 // scatter n grass clumps over a rectangle (skipping anything `avoid` rejects); optionally flowers among them
+// nothing grows through a bench, table or door that a shot places on the grass
+let buildProps = []; const onProp = (x, z) => buildProps.some((d) => d.at && Math.hypot(x - d.at[0], z - d.at[1]) < (d.type === 'bench' ? (d.len || 1.9) / 2 + 0.35 : d.type === 'sportscar' ? 2.4 : 0.7));
 function grassField(parent, x0, z0, x1, z1, n, o = {}) {
   grassAssets(); const B = new Batch(grassGeo, grassMat), FL = new Batch(new THREE.SphereGeometry(0.055, 7, 5), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, emissive: 0x222222 }));
   const cols = o.colors || [0x5a9a3c, 0x6fae48, 0x4f8a36, 0x82b957, 0x66a041];
-  for (let i = 0, tries = 0; i < n && tries < n * 4; tries++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0); if (o.avoid && o.avoid(x, z)) continue; i++;
+  for (let i = 0, tries = 0; i < n && tries < n * 4; tries++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0); if (o.avoid && o.avoid(x, z) || onProp(x, z)) { if (o.avoid && !o.avoid(x, z)) i++; continue; } i++;
     const sc = (o.h || 1) * (0.55 + rnd() * 0.95); B.add(x, 0, z, sc * 1.1, sc, sc * 1.1, rnd() * 6.28, pick(cols));
     if (o.flowers && rnd() < o.flowers) FL.add(x + (rnd() - 0.5) * 0.15, 0.3 * sc + 0.1, z + (rnd() - 0.5) * 0.15, 1, 1, 1, 0, pick([0xf4f0e8, 0xffd23f, 0xe0457b, 0xb48cff, 0xff8a3d])); }
-  B.build(parent, false, true); FL.build(parent, false, true); }
+  B.build(parent, false, true); { const n0 = parent.children.length; FL.build(parent, false, true); for (const q of parent.children.slice(n0)) q.userData.soft = true; } }
 const bushGeo = new THREE.SphereGeometry(1, 12, 9), bushMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 });
 const rockGeo = new THREE.IcosahedronGeometry(1, 1), rockMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true });
 // instanced tree foliage: every leaf card of every tree in a set is one draw call, with wind

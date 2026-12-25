@@ -25,6 +25,7 @@ function makeChar(d) {
     put(ar, rb(0.16, 0.34, 0.16, 0.04, sleeveM), 0, -0.15, 0);
     const fo = new THREE.Group(); fo.position.set(0, -0.33, 0); ar.add(fo);
     put(fo, rb(0.15, 0.3, 0.15, 0.04, sleeveM), 0, -0.14, 0); const hand = put(fo, rb(0.12, 0.09, 0.12, 0.035, skin), 0, -0.33, 0); put(fo, rb(0.105, 0.075, 0.11, 0.03, skin), 0, -0.4, 0.005); put(fo, rb(0.04, 0.085, 0.045, 0.018, skin), s * -0.07, -0.37, 0.045).rotation.z = s * 0.35; put(fo, rb(0.152, 0.03, 0.152, 0.012, sleeveM), 0, -0.285, 0);
+    put(torso, rb(0.14, 0.13, 0.14, 0.03, sleeveM), s * 0.335, 0.575, 0); put(ar, rb(0.135, 0.12, 0.135, 0.05, sleeveM), 0, -0.325, 0); put(th, rb(0.19, 0.14, 0.19, 0.06, legM), 0, -0.39, 0);   // shoulder, elbow and knee blocks: no gap opens when a limb bends
     c.arms.push({ ar, fo, hand });
   }
   const head = new THREE.Group(); head.position.set(0, 0.8, 0); torso.add(head); c.head = head;

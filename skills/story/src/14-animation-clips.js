@@ -40,8 +40,8 @@ const CLIPS = (() => {
   add('point_far', { R: [-1.45, 0.15, -0.05, 0], hp: -0.05, lean: 0.05 });
   add('beckon', { R: [-1.2, 0.2, -1.4, 0], osc: [['A1.fo.x', 3.2, 0.5, 0]] });
   add('stop_palm', { R: [-1.5, 0.1, -0.2, 0], lean: -0.1 });
-  add('clap_slow', { A: [-1.15, 0.1, -0.5, 0], osc: [['A0.ar.y', 2, 0.45, 0], ['A1.ar.y', 2, -0.45, 0]] });
-  add('clap_high', { A: [-2.3, 0.2, -0.6, 0], osc: [['A0.ar.y', 5, 0.4, 0], ['A1.ar.y', 5, -0.4, 0]], hp: -0.2 });
+  add('clap_slow', { A: [-1.0, -0.38, -0.7, -0.25], osc: [['A0.ar.z', 2, 0.22, 0], ['A1.ar.z', 2, 0.22, 0]] });
+  add('clap_high', { A: [-1.9, -0.35, -0.5, -0.2], osc: [['A0.ar.z', 5, 0.2, 0], ['A1.ar.z', 5, 0.2, 0]], hp: -0.1 });
   add('fist_pump', { R: [-1.0, 0.4, -1.9, 0], osc: [['A1.ar.x', 4.5, 0.55, 0], ['hp', 4.5, 0.06, 0]] });
   add('fist_raise', { R: [-3.05, 0.1, -0.1, 0], hp: -0.1, lean: -0.05 });
   add('hand_on_heart', { R: [-1.0, -0.2, -2.3, -1.1], hp: 0.06, lean: -0.03 });
@@ -133,7 +133,7 @@ const CLIPS = (() => {
   add('reach_up', { R: [-2.9, 0.15, -0.1, 0], hp: -0.3, lean: -0.12 });
   add('pick_fruit', { R: [-2.7, 0.25, -0.3, 0], hp: -0.25, osc: [['A1.fo.x', 1.5, 0.35, 0]], lean: -0.1 });
   add('drink', { R: [-1.7, 0.1, -2.4, -0.2], hp: -0.3, lean: -0.08, osc: [['A1.fo.x', 0.4, 0.08, 0]] });
-  add('eat', { R: [-1.5, 0.1, -2.3, -0.2], hp: 0.05, osc: [['A1.fo.x', 1.6, 0.4, 0], ['hp', 1.6, 0.04, 0]] });
+  add('eat', { R: [-1.35, -0.1, -1.7, -0.5], hp: 0.05, osc: [['A1.fo.x', 1.6, 0.4, 0], ['hp', 1.6, 0.04, 0]] });
   add('write', { R: [-1.0, 0.15, -1.5, -0.2], L: [-0.9, 0.2, -1.2, -0.2], lean: 0.18, hp: 0.3, osc: [['A1.fo.z', 3.5, 0.1, 0]] });
   add('read', { A: [-1.0, 0.1, -1.7, -0.3], hp: 0.25, lean: 0.04, osc: [['hp', 0.5, 0.03, 0]] });
   add('dig', { lean: 0.35, A: [-1.0, 0.1, -0.8, 0], legs: [-0.3, 0.1, 0.1], osc: [['lean', 1.1, 0.25, 0], ['A0.ar.x', 1.1, 0.3, 0], ['A1.ar.x', 1.1, 0.3, 0]] });
@@ -158,23 +158,26 @@ const CLIPS = (() => {
   add('sit_hands_lap', { sit: true, A: [-0.3, 0.05, -1.1, -0.5], hp: 0.08 });
   add('sit_attentive', { sit: true, lean: -0.04, hp: -0.04, A: [-0.1, 0.05, -0.2, 0] });
   add('sit_slump', { sit: true, lean: 0.25, hp: 0.28 });
-  add('sit_eat', { sit: true, R: [-1.4, 0.1, -2.3, -0.2], osc: [['A1.fo.x', 1.6, 0.4, 0]], hp: 0.04 });
+  add('sit_eat', { sit: true, R: [-0.85, -0.1, -1.1, -0.5], osc: [['A1.fo.x', 0.8, 0.3, 0]], hp: 0.04 });
   add('sit_write', { sit: true, lean: 0.2, hp: 0.3, R: [-0.9, 0.1, -1.3, -0.2], osc: [['A1.fo.z', 3.5, 0.1, 0]] });
   add('sit_laugh', { sit: true, lean: -0.05, hp: -0.12, osc: [['lean', 7, 0.05, 0], ['hp', 7, 0.07, 0]] });
-  add('sit_cry', { sit: true, lean: 0.2, hp: 0.4, A: [-1.4, 0, -2.2, -1.0], osc: [['roll', 12, 0.012, 0]] });
+  add('sit_cry', { sit: true, lean: 0.12, hp: 0.3, A: [-0.95, 0.1, -1.6, -0.5], osc: [['roll', 12, 0.012, 0]] });
   add('sit_listen', { sit: true, hroll: 0.12, lean: 0.06, A: [-0.2, 0.05, -1.0, -0.3] });
   add('sit_talk', { sit: true, R: [-0.8, 0.2, -1.0, 0], osc: [['A1.ar.x', 3, 0.2, 0], ['A1.fo.x', 4.3, 0.3, 0], ['hyaw', 1.3, 0.1, 0]] });
   // ---- kneeling and low (8)
   add('kneel_pray', { hy: -0.4, legs: [-0.05, 1.62, 0.05], lean: 0.1, hp: 0.3, A: [-1.0, 0.05, -2.2, -0.9] });
   add('kneel_plead', { hy: -0.4, legs: [-0.05, 1.62, 0.05], lean: 0.1, hp: -0.1, A: [-1.3, 0.2, -1.5, -0.4] });
   add('kneel_look_up', { hy: -0.4, legs: [-0.05, 1.62, 0.05], hp: -0.45, A: [-0.2, 0.15, -0.3, 0] });
-  add('kneel_grieve', { hy: -0.4, legs: [-0.05, 1.62, 0.05], lean: 0.3, hp: 0.5, A: [-1.5, 0, -2.3, -0.7] });
+  add('kneel_grieve', { hy: -0.4, legs: [-0.05, 1.62, 0.05], lean: 0.25, hp: 0.3, A: [-1.25, 0.1, -2.0, -0.4] });
   add('crouch_low', { hy: -0.32, legs: [-0.9, 1.5, 0.1], lean: 0.2, A: [-0.5, 0.1, -0.7, 0] });
   add('squat_inspect', { hy: -0.36, legs: [-1.0, 1.6, 0.1], lean: 0.3, hp: 0.25, R: [-1.2, 0.1, -0.6, 0] });
   add('lunge', { hy: -0.15, legs: [-0.9, 0.2, 0.1], l1: [0.6, 0.5, 0.1], lean: 0.1, A: [-0.7, 0.2, -0.5, 0] });
   add('sleep_stand', { hp: 0.5, lean: 0.1, osc: [['hp', 0.3, 0.06, 0], ['roll', 0.3, 0.03, 0]] });
   return C;
 })();
+// walking: hip swing per gait, and radians of the walk cycle per metre so that a planted foot stays planted
+const SITSTEP = 0.5, GAIT = { walk: 0.6, run: 0.92 }, gaitK = (run) => 6.28318 / (4 * 0.8 * 0.92 * Math.sin(GAIT[run ? 'run' : 'walk']));
+const isGait = (p) => p === 'walk' || p === 'run' || !!CLIPS[p]?.gait, isSit = (p) => p === 'sit' || !!CLIPS[p]?.sit;
 function applyClip(S, c, t, kk, pr, o) {
   const u = smooth(0, 0.07, kk), A = S.A, L = S.L, lean0 = S.lean;
   if (c.sit) { S.hy = o.seat ?? 0.56; const ta = o.seat ? 0.95 : 1.55; L.forEach((l) => { l.th.x = -ta; l.sh.x = ta * 0.95; }); A.forEach((a) => { a.ar.x = -0.5; a.fo.x = -0.6; }); S.lean = 0.04; }
@@ -183,44 +186,46 @@ function applyClip(S, c, t, kk, pr, o) {
   arm(0, c.A); arm(1, c.A); arm(0, c.L); arm(1, c.R);
   const leg = (i, v) => { if (!v) return; const sg = i ? -1 : 1; L[i].th.x += v[0] * u; L[i].sh.x += v[1] * u; L[i].th.z += sg * (v[2] || 0) * u; };
   leg(0, c.legs); leg(1, c.legs); leg(0, c.l0); leg(1, c.l1);
-  if (c.osc) for (const [p, f, a, ph] of c.osc) { const w = Math.sin(t * f * 6.2832 + ph + pr) * a * u; const m = /^([AL])(\d)\.(\w+)\.(\w)$/.exec(p); if (m) S[m[1] === 'A' ? 'A' : 'L'][+m[2]][m[3]][m[4]] += w; else S[p] += w; }
+  if (c.osc) for (const [p, f, a, ph] of c.osc) { const w = Math.sin(t * f * 6.2832 + ph + pr) * a * u; const m = /^([AL])(\d)\.(\w+)\.(\w)$/.exec(p); if (m) S[m[1] === 'A' ? 'A' : 'L'][+m[2]][m[3]][m[4]] += m[4] === 'z' && +m[2] ? -w : w; else if (p === 'hy') S.hop += w; else S[p] += w; }
   const lc = S.lean - lean0; if (lc) L.forEach((l) => { l.th.x -= lc * (c.sit ? 0.6 : 1); });   // the legs hang from the hips: keep the feet planted when the body bends
 }
 
 // one pose -> plain numbers (so two poses can be blended): kk is the progress through the current pose, 0..1 over ~4 s
 function solvePose(P, o, t, kk, pr) {
-  const S = { hy: 0.8, lean: 0, twist: 0, roll: 0, hp: 0, hyaw: 0, hroll: 0, A: [{ ar: R3(), fo: R3() }, { ar: R3(), fo: R3() }], L: [{ th: R3(), sh: R3() }, { th: R3(), sh: R3() }] };
-  const CP = CLIPS[P], A = S.A, L = S.L, run = P === 'run' || CP?.gait === 'run', moving = P === 'walk' || run || CP?.gait === 'walk', cad = o.cadence || CP?.cad || (run ? 8.6 : 5.2), ph = pr + t * cad;
+  const S = { hop: 0, hy: 0.8, lean: 0, twist: 0, roll: 0, hp: 0, hyaw: 0, hroll: 0, A: [{ ar: R3(), fo: R3() }, { ar: R3(), fo: R3() }], L: [{ th: R3(), sh: R3() }, { th: R3(), sh: R3() }] };
+  const CP = CLIPS[P], A = S.A, L = S.L, run = P === 'run' || CP?.gait === 'run', moving = P === 'walk' || run || CP?.gait === 'walk', cad = o.cadence || CP?.cad || (run ? 8.6 : 5.2), ph = pr + (o._d !== undefined ? o._d * gaitK(run) : t * cad);
   if (!moving) { S.roll += Math.sin(t * 0.7 + pr) * 0.018; S.twist += Math.sin(t * 0.5 + pr) * 0.03; S.hyaw += Math.sin(t * 0.6 + pr * 2) * 0.07; S.hp += Math.sin(t * 0.8 + pr) * 0.025;
     A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (0.07 + Math.sin(t * 0.9 + i) * 0.02); a.ar.x = Math.sin(t * 1.1 + i * 2 + pr) * 0.04; a.fo.x = -0.1; }); }
-  if (moving) { const sn = Math.sin(ph), cs = Math.cos(ph), amp = run ? 1.0 : 0.62, sw = run ? 0.95 : 0.52;
-    L[0].th.x = sn * amp; L[1].th.x = -sn * amp; L[0].sh.x = Math.max(0, -cs * 0.6 - sn * 0.4) * (run ? 1.6 : 0.95); L[1].sh.x = Math.max(0, cs * 0.6 + sn * 0.4) * (run ? 1.6 : 0.95);
+  if (moving) { const sn = Math.sin(ph), cs = Math.cos(ph), gk = o._v !== undefined ? smooth(0, 0.55, o._v) : 1, amp = GAIT[run ? 'run' : 'walk'] * gk, sw = (run ? 0.95 : 0.52) * gk;
+    // the foot on the ground moves back exactly as fast as the body moves forward (no sliding): the leg swings evenly, straight at heel strike, bent on the way through
+    const wv = lerp(sn, Math.asin(sn * 0.98) / 1.3705, 0.7); L[0].th.x = Math.asin(Math.sin(amp) * wv); L[1].th.x = -L[0].th.x; const kb = (run ? 1.35 : 0.85) * gk;
+    L[0].sh.x = 0.06 + Math.max(0, -cs * 0.85 + sn * 0.3) * kb; L[1].sh.x = 0.06 + Math.max(0, cs * 0.85 - sn * 0.3) * kb; if (run) S.hop = 0.06 * cs * cs * gk;
     A[0].ar.x = -sn * sw; A[1].ar.x = sn * sw; A[0].fo.x = -(run ? 1.1 : 0.2) - Math.max(0, sn) * 0.3; A[1].fo.x = -(run ? 1.1 : 0.2) - Math.max(0, -sn) * 0.3;
     A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * 0.06; });
-    S.hy += Math.abs(cs) * (run ? 0.06 : 0.035) - 0.02; S.lean = run ? 0.2 : 0.06; S.twist = sn * (run ? 0.2 : 0.1); S.roll = cs * 0.035; S.hyaw = -S.twist * 0.8; S.hp = -S.lean * 0.6 + Math.abs(cs) * 0.015; }
+    S.lean = run ? 0.2 : 0.06; S.twist = sn * (run ? 0.2 : 0.1); S.roll = cs * 0.035; S.hyaw = -S.twist * 0.8; S.hp = -S.lean * 0.6 + Math.abs(cs) * 0.015; }
   if (P === 'wave') { const w = Math.sin(t * 7.5 + pr), side = o.side === 'left' ? 0 : 1, sg = side ? -1 : 1; A[side].ar.z = sg * (2.5 + w * 0.05); A[side].fo.z = sg * (0.15 + w * 0.55); S.hroll = sg * 0.06; S.roll += sg * 0.02; }
   if (P === 'talk') { A[1].ar.x = -0.65 + Math.sin(t * 3.1 + pr) * 0.28; A[1].fo.x = -0.95 + Math.sin(t * 4.3 + pr) * 0.32; A[0].ar.x = -0.25 + Math.sin(t * 2.3 + 1) * 0.12; A[0].fo.x = -0.6; S.hp += Math.sin(t * 2.7 + pr) * 0.05; S.hyaw += Math.sin(t * 1.3 + pr) * 0.1; }
   if (P === 'shrug') { const u = smooth(0, 0.14, kk); A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (0.45 + Math.sin(t * 3) * 0.03) * u; a.ar.x = -0.25 * u; a.fo.x = -1.0 * u; }); S.hroll = 0.12 * u; S.hp -= 0.04; }
   if (P === 'cry') { A.forEach((a) => { a.ar.x = -2.1; a.fo.x = -1.7; }); S.hp = 0.32; S.roll += Math.sin(t * 14) * 0.01; S.lean = 0.08; }
-  if (P === 'clap') { const u = Math.sin(t * 13 + pr); A.forEach((a, i) => { a.ar.x = -1.15; a.fo.x = -0.5; a.ar.y = (i ? 1 : -1) * (0.45 + u * 0.3); }); }
-  if (P === 'cheer') { A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (2.6 + Math.sin(t * 9 + i) * 0.1); }); S.hy += Math.abs(Math.sin(t * 6 + pr)) * 0.09; S.hp = -0.12; }
+  if (P === 'clap') { const u = Math.sin(t * 13 + pr); A.forEach((a, i) => { a.ar.x = -1.0; a.fo.x = -0.75; a.ar.z = (i ? 1 : -1) * (0.3 + u * 0.2); a.fo.z = (i ? 1 : -1) * 0.25; }); }
+  if (P === 'cheer') { A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * (2.6 + Math.sin(t * 9 + i) * 0.1); }); S.hop = Math.abs(Math.sin(t * 6 + pr)) * 0.09; S.hp = -0.12; }
   if (P === 'sit') { S.hy = o.seat ?? 0.56; const ta = o.seat ? 0.95 : 1.55; L.forEach((l) => { l.th.x = -ta; l.sh.x = ta * 0.95; }); A.forEach((a) => { a.ar.x = -0.5; a.fo.x = -0.6; }); S.lean = 0.04; }
   if (P === 'kneel' || P === 'pickup') { const dn = smooth(0, 0.14, kk); S.hy = lerp(0.8, 0.4, dn); L[0].th.x = -0.05 * dn; L[1].th.x = -0.05 * dn; L.forEach((l) => { l.sh.x = 1.62 * dn; }); S.lean = 0.16 * dn; S.hp += 0.14 * dn;
     A.forEach((a) => { a.ar.x = -0.75 * dn; a.fo.x = -0.5 * dn; });
     if (P === 'pickup') { const rc = smooth(0.1, 0.3, kk); S.lean = lerp(0.16, 0.5, rc) * dn; A.forEach((a, i) => { a.ar.x = lerp(-0.75, -1.35, rc) * dn; a.fo.x = lerp(-0.5, -0.1, rc) * dn; a.ar.z = (i ? -1 : 1) * 0.12; }); S.hp += 0.15 * rc; } }
   if (P === 'handsup') A.forEach((a, i) => { a.ar.z = (i ? -1 : 1) * 2.4; a.fo.z = (i ? -1 : 1) * 0.15; });
-  if (P === 'hold' || o.hold) { const u = smooth(0, 0.1, kk); A[1].ar.x = -1.0 * u; A[1].fo.x = -0.9 * u; A[0].ar.x = -0.9 * u; A[0].fo.x = -0.8 * u; }
+  if (P === 'hold' || o.hold && !CARRY.has(o.hold) && !(CP && (CP.A || CP.R || CP.L || CP.sit))) { const u = smooth(0, 0.1, kk); A[1].ar.x = -1.0 * u; A[1].fo.x = -0.9 * u; A[0].ar.x = -0.9 * u; A[0].fo.x = -0.8 * u; }
   if (P === 'phone') { const u = smooth(0, 0.1, kk); A.forEach((a) => { a.ar.x = -1.15 * u; a.fo.x = -1.0 * u; }); S.hp += 0.3 * u; S.hyaw *= 0.3; }
   if (P === 'slump') { S.lean = 0.22; S.hp = 0.2; A.forEach((a) => { a.ar.x = 0.08; }); }
   if (P === 'point') { const u = smooth(0, 0.08, kk); A[1].ar.x = -1.57 * u; A[1].fo.x = -0.05; }
-  if (P === 'lie') { S.hy = 0.3; }
+  if (P === 'lie') { S.lean = -1.37; S.twist *= 0.2; S.roll = 0; S.hp = 0.1; S.hyaw = o.lieYaw ?? 0.25; L.forEach((l) => { l.th.x = -0.2; l.sh.x = 0.03; }); A.forEach((a, i) => { a.ar.x = 0.05; a.ar.z = (i ? -1 : 1) * 0.12; a.fo.x = -0.2; }); }
   if (P === 'reach') { const u = smooth(0, 0.1, kk); A[1].ar.x = -1.5 * u; A[1].fo.x = -0.1 * u; S.lean = 0.1 * u; }
   if (P === 'recoil') { const u = smooth(0, 0.06, kk); A.forEach((a, i) => { a.ar.x = -0.4 * u; a.ar.z = (i ? -1 : 1) * 0.5 * u; a.fo.x = -0.9 * u; }); S.lean = -0.1 * u; S.hp = -0.1 * u; }
   if (CP) applyClip(S, CP, t, kk, pr, o);
   return S;
 }
 function blendS(a, b, k) {
-  const out = { A: [], L: [] }; for (const key of ['hy', 'lean', 'twist', 'roll', 'hp', 'hyaw', 'hroll']) out[key] = lerp(a[key], b[key], k);
+  const out = { A: [], L: [] }; for (const key of ['hop', 'hy', 'lean', 'twist', 'roll', 'hp', 'hyaw', 'hroll']) out[key] = lerp(a[key], b[key], k);
   const jb = (p, q) => ({ x: lerp(p.x, q.x, k), y: lerp(p.y, q.y, k), z: lerp(p.z, q.z, k) });
   for (let i = 0; i < 2; i++) { out.A.push({ ar: jb(a.A[i].ar, b.A[i].ar), fo: jb(a.A[i].fo, b.A[i].fo) }); out.L.push({ th: jb(a.L[i].th, b.L[i].th), sh: jb(a.L[i].sh, b.L[i].sh) }); }
   return out;
@@ -230,22 +235,32 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   // position: a straight run, or a path (walked at a steady pace, facing where it goes)
   let x, z, rotDeg = o.rot || 0, forcedWalk = false;
   const at = o.at || [0, 0], km = o.moveDur ? clamp((lt - (o.moveFrom || 0)) / o.moveDur, 0, 1) : k, travelling = !o.moveDur || (km > 0 && km < 1);
+  let dist, vel; const easeK = (q) => o.ease === 'smooth' ? smooth(0, 1, q) : q, dvK = o.ease === 'smooth' ? 6 * km * (1 - km) : 1, span = o.moveDur || o._dur || 4;
   if (o.path && o.path.length > 1) { const pts = o.path, seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
-    let d = (o.ease === 'smooth' ? smooth(0, 1, km) : km) * tot, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const f = seg[i] ? clamp(d / seg[i], 0, 1) : 0;
-    x = lerp(pts[i][0], pts[i + 1][0], f); z = lerp(pts[i][1], pts[i + 1][1], f); const dx = pts[i + 1][0] - pts[i][0], dz = pts[i + 1][1] - pts[i][1]; const target = Math.atan2(dx, dz) * 180 / Math.PI;
-    if (o.rot === undefined) { const prev = c._yaw ?? target; let diff = ((target - prev + 540) % 360) - 180; rotDeg = prev + diff * 0.2; c._yaw = rotDeg; } forcedWalk = travelling; }
-  else { x = at[0]; z = at[1]; if (o.to) { const e = o.ease === 'smooth' || o.linear === false ? smooth(0, 1, km) : km; x = lerp(at[0], o.to[0], e); z = lerp(at[1], o.to[1], e); if (o.moveDur) forcedWalk = travelling && o.pose === undefined; } rotDeg = lerp(rotDeg, o.rotTo ?? rotDeg, smooth(0, 1, k)); }
-  c.root.position.set(x, gAt(x, z), z); c.root.rotation.y = rotDeg * Math.PI / 180;
+    const onPath = (d) => { let i = 0; d = clamp(d, 0, tot); while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const f = seg[i] ? clamp(d / seg[i], 0, 1) : 0; return [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]; };
+    const d = easeK(km) * tot; dist = d; vel = travelling ? dvK * tot / span : 0;
+    // corners are rounded: the body follows the mean of the path 0.3 m either side and faces along it (the same at every seek)
+    const R = Math.min(0.3, d, tot - d), p0 = onPath(d - R), p1 = onPath(d + R), pm = onPath(d); x = (p0[0] + p1[0] + pm[0] * 2) / 4; z = (p0[1] + p1[1] + pm[1] * 2) / 4;
+    const h0 = onPath(d - 0.35), h1 = onPath(d + 0.35), dx = h1[0] - h0[0], dz = h1[1] - h0[1];
+    if (o.rot === undefined) { rotDeg = Math.atan2(dx, dz) * 180 / Math.PI; const turn = (to, q) => { const df = ((to - rotDeg + 540) % 360) - 180; rotDeg += df * q; };
+      if (o.rotStart !== undefined && o.moveDur) turn(o.rotStart, 1 - smooth(0, 0.5, lt - (o.moveFrom || 0) + 0.25)); if (o.rotEnd !== undefined && o.moveDur) turn(o.rotEnd, smooth(0, 0.55, lt - (o.moveFrom || 0) - o.moveDur + 0.15)); } forcedWalk = travelling; }
+  else { x = at[0]; z = at[1]; if (o.to) { const e = o.ease === 'smooth' || o.linear === false ? smooth(0, 1, km) : km, tl = Math.hypot(o.to[0] - at[0], o.to[1] - at[1]); x = lerp(at[0], o.to[0], e); z = lerp(at[1], o.to[1], e); dist = e * tl; vel = travelling ? dvK * tl / span : 0; if (o.moveDur) forcedWalk = travelling && o.pose === undefined; } rotDeg = lerp(rotDeg, o.rotTo ?? rotDeg, smooth(0, 1, o.turnDur ? clamp((lt - (o.turnAt || 0)) / o.turnDur, 0, 1) : k)); }
+  if (o.dist !== undefined) { dist = o.dist; vel = 1; }
+  const off = curSet ? curSet.position.x : 0; c.root.position.set(x, standY(x, z, off), z); c.root.rotation.y = rotDeg * Math.PI / 180;
   // pose: one, or a sequence that crossfades over 0.35 s
   const seq = o.seq || [{ t: 0, pose: forcedWalk ? 'walk' : (o.pose || 'stand') }];
   let si = 0; for (let i = 0; i < seq.length; i++) if (lt >= seq[i].t) si = i;
   const cur = seq[si], since = lt - cur.t, kk = clamp(since / 4, 0, 1);
   const holdK = cur.hold !== undefined ? cur.hold : (o.hold || c.d.hold || (cur.pose === 'phone' ? 'phone' : ''));
-  const oo = Object.assign({}, o, { hold: holdK });
+  const oo = Object.assign({}, o, { hold: holdK, _d: dist, _v: vel });
   const IDLES = ['idle_shift', 'weight_left', 'breathe_deep', 'weight_right', 'hands_clasped', 'fidget', 'relaxed_lean', 'look_around'], hsh = [...(o.who || 'x')].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0;
   const pn = (p) => ((p || 'stand') === 'stand' && !o.still && !holdK) ? IDLES[hsh % IDLES.length] : (p || 'stand');     // every standing character gets its own idle, never a frozen mannequin
-  let S = solvePose(pn(cur.pose), oo, t, kk, pr);
-  if (si > 0 && since < 0.35) S = blendS(solvePose(pn(seq[si - 1].pose), oo, t, 1, pr), S, smooth(0, 0.35, since));
+  const still = (p) => isGait(p) && dist !== undefined && vel === 0 ? 'stand' : p;                                          // someone who is not getting anywhere does not walk on the spot
+  const sitNow = isSit(cur.pose), sitPrev = si > 0 && isSit(seq[si - 1].pose), BT = sitNow !== sitPrev && si > 0 ? 0.8 : 0.35;
+  if (seq.some((q) => isSit(q.pose))) {                                                                                       // sitting down: stand in front of the seat, then the hips go back and down onto it ("at" is the seat; a path ends in front of it)
+    const w0 = si > 0 ? smooth(0, BT, since) : 1, w = sitNow ? (sitPrev ? 1 : w0) : sitPrev ? 1 - w0 : 0, sh = (o.path || o.to ? -w : 1 - w) * SITSTEP * c.S; x += Math.sin(c.root.rotation.y) * sh; z += Math.cos(c.root.rotation.y) * sh; c.root.position.set(x, standY(x, z, off), z); }
+  let S = solvePose(pn(still(cur.pose)), oo, t, kk, pr);
+  if (si > 0 && since < BT) S = blendS(solvePose(pn(still(seq[si - 1].pose)), oo, t, 1, pr), S, smooth(0, BT, since));
   c.torso.scale.set(1, 1 + Math.sin(t * 2.2 + pr) * 0.012, 1 + Math.sin(t * 2.2 + pr) * 0.01);
   let hp = S.hp, hyaw = S.hyaw, gaze = o.gaze || 0;
   if (o.nod) hp += Math.sin(t * 5 + pr) * 0.1 * smooth(0, 0.1, k);
@@ -257,12 +272,29 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
     const L1 = lk(cur), L0 = si > 0 ? lk(seq[si - 1]) : null;
     if (L1 || L0) { const a0 = L0 || [0, 0], a1 = L1 || [0, 0], u = si > 0 && since < 0.35 ? smooth(0, 0.35, since) : 1; const ease = smooth(0, 0.3, lt); hyaw = lerp(hyaw, lerp(a0[0], a1[0], u), ease); hp = lerp(hp, hp + lerp(a0[1], a1[1], u), ease); } }
   if (Math.abs(hyaw) > 0.18) gaze = Math.sign(hyaw);
-  A.forEach((a, i) => { a.ar.rotation.set(S.A[i].ar.x, S.A[i].ar.y, S.A[i].ar.z); a.fo.rotation.set(S.A[i].fo.x, S.A[i].fo.y, S.A[i].fo.z); });
-  L.forEach((l, i) => { l.th.rotation.set(S.L[i].th.x, S.L[i].th.y, S.L[i].th.z); l.sh.rotation.set(S.L[i].sh.x, S.L[i].sh.y, S.L[i].sh.z); });
-  c.hips.position.y = S.hy; c.hips.rotation.set(S.lean, S.twist * -0.5, S.roll); c.torso.rotation.set(0, S.twist, 0); c.head.rotation.set(hp, hyaw, S.hroll);
+  // in the pose data a sideways angle (z) is outward when it has the sign of the side (left +, right -); three.js turns the other way
+  A.forEach((a, i) => { a.ar.rotation.set(S.A[i].ar.x, S.A[i].ar.y, -S.A[i].ar.z); a.fo.rotation.set(S.A[i].fo.x, S.A[i].fo.y, -S.A[i].fo.z); });
+  L.forEach((l, i) => { l.th.rotation.set(S.L[i].th.x, S.L[i].th.y, -S.L[i].th.z); l.sh.rotation.set(S.L[i].sh.x, S.L[i].sh.y, S.L[i].sh.z); });
+  L.forEach((l) => { l.sh.rotation.x = clamp(l.sh.rotation.x, 0, 2.4); });
+  const lieNow = cur.pose === 'lie', bl = si > 0 ? smooth(0, BT, since) : 1;
+  c.hips.rotation.set(S.lean, S.twist * -0.5, S.roll); c.torso.rotation.set(0, S.twist, 0);
+  { // height: seated on the real top of the seat (found under the hips), lying on the real top of the bed, else standing on the lowest sole
+    const L0 = curSet && !curLand ? allObbs(curSet) : [], sb = -(1 - bl) * SITSTEP * c.S, up = (hi) => { const f = sitNow && !sitPrev ? sb : sitPrev && !sitNow ? -bl * SITSTEP * c.S : 0; return topUnder(L0, x + off + Math.sin(c.root.rotation.y) * f, z + Math.cos(c.root.rotation.y) * f, c.root.position.y + 0.12, hi); }; let base = null;
+    if (sitNow || sitPrev) { base = up(c.root.position.y + 1.0); const hs = base !== null ? (base - c.root.position.y) / c.S + 0.157 : (o.seat ?? 0.56); const w = sitNow ? (sitPrev ? 1 : bl) : 1 - bl;
+      const avail = hs - 0.04, phi = avail < 0.405 ? Math.acos(clamp(avail / 0.405, 0, 1)) : 0;                                    // knees go forward when the seat is low
+      L.forEach((l) => { l.th.rotation.x = lerp(l.th.rotation.x, -1.555 - S.lean, w); l.sh.rotation.x = lerp(l.sh.rotation.x, 1.555 - phi, w); });
+      c.hips.rotation.set(S.lean, 0, S.roll * (1 - w)); const stand = w < 1 ? -lowestY(c) : 0; c.hips.position.y = lerp(stand, hs + 0.2 * Math.sin(w * 3.1416) + Math.max(0, 0.115 * Math.cos(S.lean) + 0.155 * Math.abs(Math.sin(S.lean)) - 0.155), w); }
+    else if (lieNow) { base = up(c.root.position.y + 1.0) ?? c.root.position.y; const lo = lowestY(c, true); c.hips.position.y = (base - c.root.position.y) / c.S - lo + 0.004; }
+    else { const lo = lowestY(c); c.hips.position.y = -lo + Math.max(0, S.hop); } }
+  c.head.rotation.set(hp, hyaw, S.hroll);
   const CPc = CLIPS[cur.pose], moving = cur.pose === 'walk' || cur.pose === 'run' || !!CPc?.gait || forcedWalk, ph = pr + t * (o.cadence || CPc?.cad || (cur.pose === 'run' ? 8.6 : 5.2));
   c.hairBack.rotation.x = moving ? 0.12 + Math.sin(ph * 2 + 1) * 0.08 : Math.sin(t * 1.3 + pr) * 0.025 - hp * 0.4;
-  holdItem(c, holdK); c.face.material.map = faceTex(cur.face || o.face || 'neutral', ((t + pr * 0.7) % 3.4) < 0.13, gaze);
-  c.root.visible = !(o.hideAt !== undefined && lt >= o.hideAt);
+  { const hp0 = c.arms[(cur.holdHand ?? o.holdHand) === 0 ? 0 : 1].fo; if (c.held.parent !== hp0) hp0.add(c.held); } holdItem(c, holdK); c.face.material.map = faceTex(cur.face || o.face || 'neutral', ((t + pr * 0.7) % 3.4) < 0.13, gaze);
+  c.root.visible = !(o.hideAt !== undefined && lt >= o.hideAt) && !(o.showAt !== undefined && lt < o.showAt);
+  // touch: { hand: 0 (their right) | 1 (their left) | 'both', at: [x,y,z] } puts the hand exactly there, eased in and out over 0.4 s
+  const tch = [null, null], e4 = smooth(0, 0.4, since), pt = si > 0 ? seq[si - 1].touch : null, ct2 = cur.touch;
+  const pick2 = (T, i) => { if (!T) return null; const l = Array.isArray(T) ? T : [T]; const m = l.find((q) => q.hand === 'both' || (q.hand ?? 1) === i); return m ? [m.at[0] + off + (m.hand === 'both' ? (i ? 1 : -1) * (m.gap ?? 0.12) * Math.cos(c.root.rotation.y) : 0), m.at[1], m.at[2] - (m.hand === 'both' ? (i ? 1 : -1) * (m.gap ?? 0.12) * Math.sin(c.root.rotation.y) : 0)] : null; };
+  for (const i of [0, 1]) { const a = pick2(ct2, i), b = pick2(pt, i); if (a && b) tch[i] = { p: a.map((v, n) => lerp(b[n], v, e4)), k: 1 }; else if (a) tch[i] = { p: a, k: si > 0 ? e4 : 1 }; else if (b && e4 < 1) tch[i] = { p: b, k: 1 - e4 }; }
+  const x0 = c.root.position.x; c.root.position.x += off; solidify(c, tch, curSet && !curLand ? allObbs(curSet) : null); levelHeld(c, holdK); c.root.position.x = x0;
 }
 
