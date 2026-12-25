@@ -87,4 +87,6 @@ def beats(spec):
 
 
 if __name__ == '__main__':
+    import assemble
+    assemble.assemble()
     anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: total(s) + 0.4, three=True, check=check, beats=beats)
