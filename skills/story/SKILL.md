@@ -97,3 +97,9 @@ Procedural noise, normal maps and roughness maps on road, pavement, plaster, woo
 - **Doors:** `kind: "bank"|"house"|"gate"` builds a real portico, porch or free-standing gate. Open doors show a ray-marched interior room (`inside: hall|bank|dark|shop`, `wall`, `floor`, `lamp`, `depth`). `number` and `sign` set the plate text. Keep doors at x = 8.35 (east side, in front of the facade plinth).
 - **Paths:** `ease: "smooth"` eases walking in and out. Helpers for generators: `examples/storykit.py` (`act`, `cam`, `door`, `write`).
 - **Examples:** `kid-knows-everything.story.json` (`gen_kid.py`), `woke-up-in-sparta.story.json` (`gen_sparta.py`), `key-opens-everything.story.json` (`gen_key_chaos.py`).
+
+## Solidity check (run it before every render)
+
+`python3 skills/story/build.py <spec> --check` loads the built page and samples every shot every 0.45 s: the camera inside a solid or blocked within 0.4 m, the view of the subject blocked (set `"noViewCheck": true` on a shot that deliberately looks past a wall), a body (legs, hips, chest, shoulders, head) inside furniture, walls or trees, and characters overlapping each other. Fix every line it prints. Walking into a door prop is allowed. It cannot judge style, so also look at close frames of sitting, door and contact shots.
+
+Sitting: `seat` is the hip height in the character's own units, so world height = seat x scale. Adult on a bench 0.57, on a school chair 0.48, on a bed edge 0.82; a 0.62-scale kid on a school chair 0.78, on a bench 0.92, on the bed edge 1.38. A bench faces its local +z (the back is behind); sit with the same `rot`, place the camera in front of it, and sit two people 0.9 apart along the bench. Walls have no doorways unless the set builds one (the school has one at the right wall, z about 3).

@@ -296,6 +296,9 @@ def build(template, defaults, duration=lambda spec: 4.0, three=False, check=None
     if snap:
         snapshots(work, snap, out.with_suffix('.snaps'))
         return
+    if '--check' in args:                         # solidity check: camera, bodies and furniture must not pass through each other
+        r = subprocess.run(['node', str(KIT / 'check_story.js'), str(work)], text=True)
+        sys.exit(r.returncode)
     events = list(spec['sfx']) if isinstance(spec.get('sfx'), list) else []
     if auto_sfx and spec.get('sfx') is not False:
         events = auto_sfx(spec, voice) + events
