@@ -13,3 +13,10 @@ skills/stick-figure/engine/template/stills/
 skills/stick-figure/engine/template/silent.mp4
 out/rome.mp4
 kit/.deliver
+# generated renders and contact sheets (finished videos are delivered to the Youtube folder)
+out/*.mp4
+out/*.m4a
+*.sheet.jpg
+skills/*/examples/*.mp4
+skills/*/examples/*.silent.mp4
+skills/*/examples/.work/
