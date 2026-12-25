@@ -35,8 +35,8 @@ const facadeCache = {};
 // interior mapping: every window cell is a little room (walls, floor, ceiling, lamp, furniture) found by ray-marching a box behind the glass, so it has real parallax
 function interiorFX(m, cols, rows, seedOff, F) {
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.uGrid = { value: new THREE.Vector2(cols, rows) }; sh.uniforms.uSeed = { value: seedOff }; sh.uniforms.uNight = FXU.night; sh.uniforms.uWinM = { value: new THREE.Vector2(1.375, 1.625) }; sh.uniforms.uFut = { value: F ? 1 : 0 };
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform vec2 uGrid; uniform float uSeed; uniform float uNight; uniform vec2 uWinM; uniform float uFut;
+    sh.uniforms.uGrid = { value: new THREE.Vector2(cols, rows) }; sh.uniforms.uSeed = { value: seedOff }; sh.uniforms.uNight = FXU.night; sh.uniforms.uPower = FXU.power; sh.uniforms.uWinM = { value: new THREE.Vector2(1.375, 1.625) }; sh.uniforms.uFut = { value: F ? 1 : 0 };
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform vec2 uGrid; uniform float uSeed; uniform float uNight; uniform float uPower; uniform vec2 uWinM; uniform float uFut;
       float ih(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       void main() {`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       { vec2 cuv = vMapUv * uGrid; vec2 cell = floor(cuv); vec2 f = fract(cuv);
@@ -52,7 +52,7 @@ function interiorFX(m, cols, rows, seedOff, F) {
           vec3 tt = vec3(rd.x > 0.0 ? (bmax.x - o.x) / rd.x : (bmin.x - o.x) / rd.x, rd.y > 0.0 ? (bmax.y - o.y) / rd.y : (bmin.y - o.y) / rd.y, (bmin.z - o.z) / rd.z);
           float t = min(tt.x, min(tt.y, tt.z)); vec3 h = o + rd * t;
           float r1 = ih(cell * 1.7 + uSeed), r2 = ih(cell * 3.1 + 5.0 + uSeed), r3 = ih(cell * 5.3 + 11.0);
-          float lit = step(r1, 0.44);
+          float lit = step(r1, 0.44) * step(0.5, uPower);
           vec3 wallC = uFut > 0.5 ? mix(vec3(0.45, 0.9, 0.85), vec3(0.75, 0.55, 1.0), r2) : mix(vec3(1.0, 0.82, 0.58), mix(vec3(0.95, 0.9, 0.78), vec3(0.7, 0.8, 0.95), step(0.6, r2)), step(0.35, r2));
           vec3 ic; float lampX = (0.2 + 0.6 * r3) * uWinM.x;
           if (t == tt.z) { ic = wallC * 0.8; float sofa = step(h.y, 0.25 + 0.2 * r2) * step(0.08 * uWinM.x, h.x) * step(h.x, uWinM.x * 0.92); ic = mix(ic, wallC * vec3(0.35, 0.3, 0.4), sofa * step(0.4, r3));

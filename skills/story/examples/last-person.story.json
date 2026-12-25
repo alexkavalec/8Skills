@@ -1,0 +1,2548 @@
+{
+ "title": "What if you woke up as the last person on Earth?",
+ "mood": "cold",
+ "clouds": 0.25,
+ "dof": 0.005,
+ "res": 1,
+ "out": "lastperson.mp4",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3112847,
+   "bottom": 3422796,
+   "style": "hoodie"
+  },
+  "late": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3112847,
+   "bottom": 3422796,
+   "style": "hoodie",
+   "faceGear": "beard",
+   "faceColor": 2759700
+  },
+  "her": {
+   "skin": 10118468,
+   "hair": 1840144,
+   "hairStyle": "bun",
+   "top": 14262316,
+   "bottom": 4864564,
+   "scale": 0.88
+  },
+  "doll": {
+   "skin": 16052716,
+   "hair": 16052716,
+   "hairStyle": "short",
+   "top": 13123674,
+   "bottom": 16052716,
+   "shoes": 16052716,
+   "hat": "bowler",
+   "hatColor": 2237484,
+   "scale": 0.92
+  }
+ },
+ "shots": [
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "empty",
+   "time": "7:40 AM",
+   "dur": 3.7,
+   "title": {
+    "text": "What if you woke up as the last person on Earth?",
+    "hl": "the last person on Earth"
+   },
+   "text": "No engines. No voices. Nobody.",
+   "cam": {
+    "from": [
+     0.6,
+     2.2,
+     13.5
+    ],
+    "to": [
+     0.2,
+     5.6,
+     17.0
+    ],
+    "look": [
+     0.2,
+     2.2,
+     -8
+    ],
+    "lookTo": [
+     0,
+     3.0,
+     -14
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 1.0,
+       "pose": "look_around",
+       "face": "worry"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.1,
+      5.2
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:00 AM",
+   "dur": 3.3,
+   "text": "Your alarm rings. Nothing else does.",
+   "cam": {
+    "from": [
+     1.7,
+     1.85,
+     3.0
+    ],
+    "to": [
+     1.5,
+     1.75,
+     2.5
+    ],
+    "look": [
+     -0.72,
+     0.85,
+     -2.3
+    ],
+    "lookTo": [
+     -0.72,
+     0.85,
+     -2.3
+    ],
+    "fov": 54
+   },
+   "items": [
+    {
+     "type": "alarm_clock",
+     "pos": [
+      0.27,
+      0.655,
+      -3.4
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.5,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "look": [
+        0.4,
+        1.5,
+        -0.4
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "buzz",
+     "gain": -6
+    },
+    {
+     "t": 0.7,
+     "name": "buzz",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:05 AM",
+   "dur": 3.4,
+   "text": "You write to everyone. Nobody answers.",
+   "capY": 330,
+   "cam": {
+    "pov": {
+     "at": [
+      -1.5,
+      -1.2
+     ],
+     "yaw": 180,
+     "pitch": -8,
+     "eye": 1.3
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Everyone",
+     "status": "last seen yesterday",
+     "clock": "7:05",
+     "msgs": [
+      {
+       "text": "Hello?",
+       "me": true
+      },
+      {
+       "text": "Is anyone there?",
+       "me": true
+      },
+      {
+       "text": "Anyone at all?",
+       "me": true
+      }
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "t": 1.5,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "empty",
+   "time": "8:10 AM",
+   "dur": 3.6,
+   "text": "The cars are still here. The people are not.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 1",
+    "sub": ""
+   },
+   "cam": {
+    "from": [
+     -4.9,
+     1.7,
+     -2.2
+    ],
+    "to": [
+     -4.6,
+     1.75,
+     -1.2
+    ],
+    "look": [
+     -2.5,
+     0.85,
+     5.4
+    ],
+    "lookTo": [
+     -2.5,
+     0.85,
+     5.4
+    ],
+    "fov": 58
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_slow",
+       "face": "worry",
+       "look": [
+        -1.7,
+        0.8,
+        4.5
+       ]
+      },
+      {
+       "t": 2.4,
+       "pose": "stand",
+       "face": "worry",
+       "look": [
+        -1.6,
+        0.8,
+        4.4
+       ]
+      }
+     ],
+     "rotEnd": 100,
+     "path": [
+      [
+       -4.7,
+       7.6
+      ],
+      [
+       -4.2,
+       4.9
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 2.4,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.6,
+     "name": "blip",
+     "gain": -18
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "empty",
+   "time": "8:20 AM",
+   "dur": 3.0,
+   "text": "This coffee is still warm.",
+   "cam": {
+    "from": [
+     -5.35,
+     1.72,
+     1.35
+    ],
+    "to": [
+     -5.75,
+     1.6,
+     1.0
+    ],
+    "look": [
+     -7.15,
+     1.2,
+     0.1
+    ],
+    "lookTo": [
+     -7.15,
+     1.2,
+     0.1
+    ],
+    "fov": 40
+   },
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "steam",
+     "at": [
+      -7.25,
+      0.1,
+      1.2
+     ]
+    },
+    {
+     "type": "steam",
+     "at": [
+      -6.72,
+      -0.15,
+      1.2
+     ]
+    }
+   ],
+   "chars": [],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "empty",
+   "time": "8:30 AM",
+   "dur": 3.4,
+   "text": "You shout. Only the pigeons answer.",
+   "props": [
+    {
+     "type": "pigeons",
+     "at": [
+      0,
+      7.0,
+      -0.22
+     ],
+     "n": 60,
+     "w": 5.5,
+     "d": 6,
+     "flyAt": 1.0
+    }
+   ],
+   "cam": {
+    "from": [
+     -0.6,
+     1.0,
+     12.2
+    ],
+    "to": [
+     -0.5,
+     1.3,
+     11.6
+    ],
+    "look": [
+     0.2,
+     1.6,
+     5.0
+    ],
+    "lookTo": [
+     0.2,
+     2.6,
+     4.0
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 0.6,
+       "pose": "hail",
+       "face": "surprise"
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        0.6,
+        4.0,
+        8.5
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.1,
+      2.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "swipe",
+     "gain": -6
+    },
+    {
+     "t": 1.25,
+     "name": "swipe",
+     "gain": -8
+    },
+    {
+     "t": 1.5,
+     "name": "swipe",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "market",
+   "time": "11:00 AM",
+   "dur": 3.2,
+   "text": "So every shop is free.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 2",
+    "sub": ""
+   },
+   "props": [
+    {
+     "type": "cart",
+     "at": [
+      0.62,
+      0.5
+     ],
+     "rot": 0
+    }
+   ],
+   "cam": {
+    "from": [
+     -0.35,
+     1.6,
+     4.7
+    ],
+    "to": [
+     -0.25,
+     1.5,
+     3.8
+    ],
+    "look": [
+     0.0,
+     1.1,
+     -1.0
+    ],
+    "lookTo": [
+     0.0,
+     1.1,
+     -1.0
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "smile",
+       "hold": "cake_slice"
+      },
+      {
+       "t": 1.3,
+       "pose": "joy_jump",
+       "face": "happy",
+       "hold": "cake_slice"
+      }
+     ],
+     "rot": 10,
+     "at": [
+      -0.5,
+      -0.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.4,
+     "name": "sparkle",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "open",
+   "time": "5:30 PM",
+   "dur": 2.9,
+   "text": "Every road is yours.",
+   "props": [
+    {
+     "type": "drivecar",
+     "at": [
+      1.3,
+      -42
+     ],
+     "to": [
+      1.3,
+      20
+     ],
+     "over": 3.2,
+     "color": 14165038
+    }
+   ],
+   "cam": {
+    "from": [
+     -2.6,
+     0.75,
+     7.5
+    ],
+    "to": [
+     -2.9,
+     0.8,
+     7.9
+    ],
+    "look": [
+     1.1,
+     0.7,
+     -16
+    ],
+    "lookTo": [
+     1.3,
+     0.6,
+     2.0
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "riser",
+     "gain": -10
+    },
+    {
+     "t": 2.0,
+     "name": "whoosh",
+     "gain": -2
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "mansion",
+   "time": "8:00 PM",
+   "dur": 3.0,
+   "text": "Every palace is yours, too.",
+   "cam": {
+    "from": [
+     1.6,
+     1.4,
+     6.4
+    ],
+    "to": [
+     -0.6,
+     1.7,
+     7.0
+    ],
+    "look": [
+     0,
+     1.5,
+     0.5
+    ],
+    "lookTo": [
+     0,
+     1.5,
+     0.5
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "dance_arms_up",
+       "face": "happy"
+      },
+      {
+       "t": 1.5,
+       "pose": "dance_bounce",
+       "face": "happy"
+      }
+     ],
+     "rot": 10,
+     "at": [
+      0,
+      1.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "roof",
+   "shadowR": 26,
+   "time": "9:30 PM",
+   "dur": 3.7,
+   "text": "Then the city goes dark.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 12",
+    "sub": "the power fails"
+   },
+   "power": [
+    1,
+    0
+   ],
+   "cam": {
+    "from": [
+     0.3,
+     2.5,
+     5.0
+    ],
+    "to": [
+     0.1,
+     2.2,
+     3.8
+    ],
+    "look": [
+     0.4,
+     0.2,
+     -30
+    ],
+    "lookTo": [
+     0.4,
+     0.2,
+     -30
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "dof": 0.001,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "t": 1.8,
+       "pose": "surprised",
+       "face": "surprise"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.7,
+      -1.7
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "thud",
+     "gain": -8
+    },
+    {
+     "t": 1.5,
+     "name": "thud",
+     "gain": -6
+    },
+    {
+     "t": 2.3,
+     "name": "thud",
+     "gain": -4
+    },
+    {
+     "t": 3.0,
+     "name": "boom",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 60,
+     "w": 2.6,
+     "h": 1.5
+    }
+   ],
+   "time": "5:30 PM",
+   "dur": 3.2,
+   "text": "You count the days on the wall.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 60",
+    "sub": ""
+   },
+   "cam": {
+    "from": [
+     -0.6,
+     1.7,
+     1.7
+    ],
+    "to": [
+     -1.0,
+     1.65,
+     1.2
+    ],
+    "look": [
+     -3.3,
+     1.45,
+     -0.6
+    ],
+    "lookTo": [
+     -3.3,
+     1.45,
+     -0.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "write",
+       "face": "neutral",
+       "hold": "pencil",
+       "look": [
+        -3.4,
+        1.4,
+        -0.7
+       ]
+      },
+      {
+       "t": 2.2,
+       "pose": "sad_head_down",
+       "face": "sad",
+       "hold": "pencil"
+      }
+     ],
+     "rot": -90,
+     "holdHand": 0,
+     "at": [
+      -2.78,
+      -0.75
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.2,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.6,
+     "name": "tick",
+     "gain": -8
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "empty",
+   "time": "6:20 PM",
+   "dur": 3.6,
+   "text": "You tell jokes to a mannequin. It never laughs.",
+   "power": 0,
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -5.2,
+      -5.6
+     ],
+     "rot": 90,
+     "len": 2.6
+    }
+   ],
+   "cam": {
+    "from": [
+     -0.7,
+     1.55,
+     -5.1
+    ],
+    "to": [
+     -1.2,
+     1.5,
+     -5.25
+    ],
+    "look": [
+     -5.1,
+     0.95,
+     -5.6
+    ],
+    "lookTo": [
+     -5.1,
+     0.95,
+     -5.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -4.4,
+        1.3,
+        -5.9
+       ]
+      },
+      {
+       "t": 1.5,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -4.4,
+        1.3,
+        -5.9
+       ]
+      },
+      {
+       "t": 2.8,
+       "pose": "sit_slump",
+       "face": "sad"
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -5.2,
+      -4.95
+     ]
+    },
+    {
+     "who": "doll",
+     "at": [
+      -5.2,
+      -6.25
+     ],
+     "rot": 90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "neutral"
+      }
+     ],
+     "still": true
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 90,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0,
+      -2.2,
+      0.605
+     ],
+     "k": 5
+    }
+   ],
+   "time": "9:00 PM",
+   "dur": 3.2,
+   "text": "Every night, you set the table for two.",
+   "cam": {
+    "from": [
+     0.3,
+     1.85,
+     3.7
+    ],
+    "to": [
+     0.1,
+     1.75,
+     2.9
+    ],
+    "look": [
+     0,
+     0.95,
+     -2.2
+    ],
+    "lookTo": [
+     0,
+     0.95,
+     -2.2
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "neutral",
+       "look": [
+        0.9,
+        1.2,
+        -2.0
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_hands_lap",
+       "face": "sad",
+       "look": [
+        0.9,
+        0.9,
+        -2.1
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -1.0,
+      -2.2
+     ]
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 90,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0,
+      -2.2,
+      0.605
+     ],
+     "k": 5
+    }
+   ],
+   "time": "9:20 PM",
+   "dur": 3.0,
+   "text": "The other chair stays empty.",
+   "cam": {
+    "from": [
+     -2.3,
+     1.55,
+     -0.9
+    ],
+    "to": [
+     -2.0,
+     1.5,
+     -1.05
+    ],
+    "look": [
+     0.9,
+     0.7,
+     -2.25
+    ],
+    "lookTo": [
+     0.9,
+     0.7,
+     -2.25
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "look": [
+        1.0,
+        0.9,
+        -2.2
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -1.0,
+      -2.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "heartbeat",
+     "gain": -12
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 90,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7,
+     "onAt": 0.9
+    }
+   ],
+   "time": "9:40 PM",
+   "dur": 3.5,
+   "text": "You leave a lamp in the window. Just in case.",
+   "cam": {
+    "from": [
+     -1.9,
+     1.7,
+     -0.7
+    ],
+    "to": [
+     -1.35,
+     1.6,
+     -1.35
+    ],
+    "look": [
+     0.5,
+     1.2,
+     -3.6
+    ],
+    "lookTo": [
+     0.5,
+     1.2,
+     -3.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "reach",
+       "face": "neutral",
+       "look": [
+        0.75,
+        1.1,
+        -3.95
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        0.75,
+        1.15,
+        -3.95
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.7,
+      -3.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "wild",
+   "time": "7:30 AM",
+   "dur": 3.3,
+   "text": "Grass grows through the road.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 200",
+    "sub": ""
+   },
+   "power": 0,
+   "props": [
+    {
+     "type": "deer",
+     "at": [
+      -4.4,
+      -0.3
+     ],
+     "to": [
+      1.2,
+      0.2
+     ],
+     "over": 4.4,
+     "antlers": true
+    },
+    {
+     "type": "deer",
+     "at": [
+      -5.2,
+      -7.2
+     ],
+     "to": [
+      0.2,
+      -7.4
+     ],
+     "over": 4.4,
+     "scale": 0.86
+    },
+    {
+     "type": "deer",
+     "at": [
+      3.2,
+      -9.5
+     ],
+     "rot": -60,
+     "scale": 0.8
+    }
+   ],
+   "cam": {
+    "from": [
+     1.3,
+     1.35,
+     7.2
+    ],
+    "to": [
+     1.0,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -0.4,
+     1.0,
+     -1.0
+    ],
+    "lookTo": [
+     -0.4,
+     1.0,
+     -1.0
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "chars": [],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "roof",
+   "shadowR": 26,
+   "time": "11:30 PM",
+   "dur": 3.6,
+   "text": "Then, one night, you see a light.",
+   "stat": {
+    "label": "Last person on Earth",
+    "value": "Day 214",
+    "sub": ""
+   },
+   "power": 0,
+   "props": [
+    {
+     "type": "lonelight",
+     "at": [
+      8,
+      -88,
+      3
+     ],
+     "onAt": 1.0,
+     "size": 1.25
+    }
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     2.1,
+     3.9
+    ],
+    "to": [
+     0.5,
+     2.0,
+     3.0
+    ],
+    "look": [
+     0.9,
+     1.2,
+     -30
+    ],
+    "lookTo": [
+     1.6,
+     1.4,
+     -30
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "dof": 0.001,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "t": 1.5,
+       "pose": "surprised",
+       "face": "surprise"
+      },
+      {
+       "t": 2.7,
+       "pose": "point_far",
+       "face": "surprise"
+      }
+     ],
+     "rot": 172,
+     "at": [
+      -0.35,
+      -1.7
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "chime",
+     "gain": -4
+    },
+    {
+     "t": 1.8,
+     "name": "heartbeat",
+     "gain": -6
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "variant": "wild",
+   "time": "11:40 PM",
+   "dur": 3.2,
+   "text": "You run across the whole city.",
+   "power": 0,
+   "cam": {
+    "from": [
+     -3.3,
+     1.5,
+     -1.0
+    ],
+    "to": [
+     -3.3,
+     1.5,
+     9.0
+    ],
+    "look": [
+     -4.95,
+     1.2,
+     -5.8
+    ],
+    "lookTo": [
+     -4.95,
+     1.2,
+     4.2
+    ],
+    "fov": 54,
+    "linear": true
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_sprint",
+       "face": "happy",
+       "hold": "lantern"
+      }
+     ],
+     "path": [
+      [
+       -4.95,
+       -5.8
+      ],
+      [
+       -4.95,
+       5.2
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.2,
+     "ease": "smooth"
+    }
+   ],
+   "props": [
+    {
+     "type": "glowlight",
+     "at": [
+      -4.2,
+      -5.2,
+      1.3
+     ],
+     "to": [
+      -4.2,
+      5.8
+     ],
+     "over": 3.2,
+     "k": 16
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "heartbeat",
+     "gain": -6
+    },
+    {
+     "t": 1.6,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "hallway",
+   "time": "12:10 AM",
+   "dur": 3.0,
+   "power": 0,
+   "text": "The door is open.",
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      0,
+      -5.86
+     ],
+     "rot": 0,
+     "color": 4862502,
+     "glow": 16758888,
+     "glowK": 1.1,
+     "openAt": 0.1,
+     "openDur": 1.6
+    }
+   ],
+   "cam": {
+    "from": [
+     -0.55,
+     1.65,
+     0.6
+    ],
+    "to": [
+     -0.45,
+     1.6,
+     -0.6
+    ],
+    "look": [
+     0.05,
+     1.15,
+     -5.6
+    ],
+    "lookTo": [
+     0.05,
+     1.15,
+     -5.6
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_slow",
+       "face": "surprise"
+      },
+      {
+       "t": 1.15,
+       "pose": "stand",
+       "face": "surprise"
+      }
+     ],
+     "rotEnd": 180,
+     "path": [
+      [
+       0.1,
+       -2.6
+      ],
+      [
+       0.25,
+       -3.9
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.0,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "riser",
+     "gain": -16
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "variant": "hers",
+   "power": 0,
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ],
+     "color": 6964784,
+     "chair": 4151882
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.9,
+     "h": 2.0,
+     "per": 9,
+     "lw": 6,
+     "ink": "#24382a"
+    },
+    {
+     "type": "papernote",
+     "at": [
+      0.0,
+      -1.97,
+      0.609
+     ],
+     "rot": 0,
+     "lines": [
+      "I saw your lamp.",
+      "I went to find you."
+     ],
+     "w": 0.5,
+     "h": 0.3,
+     "size": 104
+    }
+   ],
+   "time": "12:11 AM",
+   "dur": 3.0,
+   "text": "The table is set for two.",
+   "cam": {
+    "from": [
+     0.5,
+     1.95,
+     3.8
+    ],
+    "to": [
+     0.3,
+     1.85,
+     3.2
+    ],
+    "look": [
+     -0.1,
+     0.95,
+     -2.0
+    ],
+    "lookTo": [
+     -0.1,
+     0.95,
+     -2.0
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_slow",
+       "face": "happy"
+      },
+      {
+       "t": 1.3,
+       "pose": "look_around",
+       "face": "worry"
+      }
+     ],
+     "rotEnd": 175,
+     "path": [
+      [
+       -0.9,
+       0.6
+      ],
+      [
+       -0.6,
+       -0.55
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.3,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "variant": "hers",
+   "power": 0,
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ],
+     "color": 6964784,
+     "chair": 4151882
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.9,
+     "h": 2.0,
+     "per": 9,
+     "lw": 6,
+     "ink": "#24382a"
+    },
+    {
+     "type": "papernote",
+     "at": [
+      0.0,
+      -1.97,
+      0.609
+     ],
+     "rot": 0,
+     "lines": [
+      "I saw your lamp.",
+      "I went to find you."
+     ],
+     "w": 0.5,
+     "h": 0.3,
+     "size": 104
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      -1.7,
+      0.1,
+      1.5
+     ],
+     "k": 7
+    }
+   ],
+   "time": "12:12 AM",
+   "dur": 3.2,
+   "text": "Someone else was counting the days.",
+   "cam": {
+    "from": [
+     0.1,
+     1.7,
+     1.4
+    ],
+    "to": [
+     -0.25,
+     1.65,
+     1.1
+    ],
+    "look": [
+     -2.85,
+     1.45,
+     -0.85
+    ],
+    "lookTo": [
+     -2.85,
+     1.45,
+     -0.85
+    ],
+    "fov": 60
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "awe",
+       "face": "surprise",
+       "look": [
+        -3.4,
+        1.7,
+        -0.9
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "hand_on_heart",
+       "face": "surprise",
+       "look": [
+        -3.4,
+        1.7,
+        -0.9
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      -2.35,
+      -1.05
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "variant": "hers",
+   "power": 0,
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ],
+     "color": 6964784,
+     "chair": 4151882
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.9,
+     "h": 2.0,
+     "per": 9,
+     "lw": 6,
+     "ink": "#24382a"
+    },
+    {
+     "type": "papernote",
+     "at": [
+      0.0,
+      -1.97,
+      0.609
+     ],
+     "rot": 0,
+     "lines": [
+      "I saw your lamp.",
+      "I went to find you."
+     ],
+     "w": 0.5,
+     "h": 0.3,
+     "size": 104
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      0.5,
+      -1.4,
+      1.3
+     ],
+     "k": 3.5,
+     "color": 16770752
+    }
+   ],
+   "time": "12:13 AM",
+   "dur": 3.4,
+   "text": "And there is a note.",
+   "cam": {
+    "from": [
+     0.03,
+     1.85,
+     -1.2
+    ],
+    "to": [
+     0.02,
+     1.66,
+     -1.45
+    ],
+    "look": [
+     0,
+     0.6,
+     -1.99
+    ],
+    "lookTo": [
+     0,
+     0.6,
+     -1.99
+    ],
+    "fov": 48
+   },
+   "noViewCheck": true,
+   "chars": [],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "variant": "hers",
+   "power": 0,
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ],
+     "color": 6964784,
+     "chair": 4151882
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.9,
+     "h": 2.0,
+     "per": 9,
+     "lw": 6,
+     "ink": "#24382a"
+    },
+    {
+     "type": "papernote",
+     "at": [
+      0.0,
+      -1.97,
+      0.609
+     ],
+     "rot": 0,
+     "lines": [
+      "I saw your lamp.",
+      "I went to find you."
+     ],
+     "w": 0.5,
+     "h": 0.3,
+     "size": 104
+    },
+    {
+     "type": "lonelight",
+     "at": [
+      -11,
+      -92,
+      2
+     ],
+     "size": 1.25
+    }
+   ],
+   "time": "12:14 AM",
+   "dur": 3.4,
+   "text": "Across the city, your own lamp is burning.",
+   "cam": {
+    "from": [
+     0.5,
+     1.75,
+     1.4
+    ],
+    "to": [
+     0.35,
+     1.75,
+     0.5
+    ],
+    "look": [
+     -2.2,
+     1.35,
+     -20
+    ],
+    "lookTo": [
+     -2.4,
+     1.3,
+     -20
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "dof": 0.001,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        -2.6,
+        1.3,
+        -20
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "hand_on_heart",
+       "face": "surprise",
+       "look": [
+        -2.6,
+        1.3,
+        -20
+       ]
+      }
+     ],
+     "rot": 190,
+     "at": [
+      0.78,
+      -3.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "heartbeat",
+     "gain": -5
+    },
+    {
+     "t": 1.9,
+     "name": "heartbeat",
+     "gain": -5
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0,
+      -2.2,
+      0.605
+     ],
+     "k": 5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    }
+   ],
+   "time": "12:50 AM",
+   "dur": 3.8,
+   "text": "The other chair is not empty.",
+   "cam": {
+    "from": [
+     -1.9,
+     1.7,
+     1.5
+    ],
+    "to": [
+     -1.45,
+     1.6,
+     0.8
+    ],
+    "look": [
+     0.75,
+     0.95,
+     -2.2
+    ],
+    "lookTo": [
+     0.75,
+     0.95,
+     -2.2
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "her",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "worry",
+       "look": [
+        -0.4,
+        1.1,
+        -2.2
+       ]
+      },
+      {
+       "t": 1.2,
+       "pose": "sit_attentive",
+       "face": "surprise",
+       "look": [
+        -1.4,
+        1.5,
+        0.3
+       ]
+      },
+      {
+       "t": 2.3,
+       "pose": "sit_attentive",
+       "face": "happy",
+       "look": [
+        -1.4,
+        1.5,
+        0.3
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      1.0,
+      -2.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.3,
+     "name": "sparkle",
+     "gain": -6
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0,
+      -2.2,
+      0.605
+     ],
+     "k": 5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    }
+   ],
+   "time": "12:55 AM",
+   "dur": 3.4,
+   "text": "Who would you hope to find?",
+   "cam": {
+    "from": [
+     0.2,
+     1.75,
+     3.6
+    ],
+    "to": [
+     0.1,
+     1.65,
+     2.6
+    ],
+    "look": [
+     0,
+     0.95,
+     -2.2
+    ],
+    "lookTo": [
+     0,
+     0.95,
+     -2.2
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "look": [
+        0.5,
+        1.2,
+        -1.9
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "look": [
+        0.5,
+        1.2,
+        -1.9
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -1.0,
+      -2.2
+     ]
+    },
+    {
+     "who": "her",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "look": [
+        -0.5,
+        1.2,
+        -1.9
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_talk",
+       "face": "happy",
+       "look": [
+        -0.5,
+        1.2,
+        -1.9
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      1.0,
+      -2.2
+     ]
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "flat",
+   "props": [
+    {
+     "type": "dinner",
+     "at": [
+      0,
+      -2.2
+     ]
+    },
+    {
+     "type": "tally",
+     "at": [
+      -3.44,
+      -0.6,
+      1.75
+     ],
+     "rot": 90,
+     "n": 214,
+     "w": 2.6,
+     "h": 1.5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0,
+      -2.2,
+      0.605
+     ],
+     "k": 5
+    },
+    {
+     "type": "oillamp",
+     "at": [
+      0.75,
+      -3.95,
+      0.84
+     ],
+     "k": 7
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      5,
+      -17,
+      8
+     ],
+     "k": 130,
+     "r": 60,
+     "color": 7309008
+    }
+   ],
+   "time": "12:55 AM",
+   "dur": 3.4,
+   "cam": {
+    "from": [
+     0,
+     1.75,
+     -7.0
+    ],
+    "to": [
+     0,
+     2.6,
+     -21
+    ],
+    "look": [
+     0,
+     1.4,
+     -2.2
+    ],
+    "lookTo": [
+     0,
+     1.2,
+     -3
+    ],
+    "fov": 50,
+    "linear": false
+   },
+   "noViewCheck": true,
+   "dof": 0.001,
+   "chars": [
+    {
+     "who": "late",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "look": [
+        0.5,
+        1.2,
+        -1.9
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "look": [
+        0.5,
+        1.2,
+        -1.9
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -1.0,
+      -2.2
+     ]
+    },
+    {
+     "who": "her",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "look": [
+        -0.5,
+        1.2,
+        -1.9
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_talk",
+       "face": "happy",
+       "look": [
+        -0.5,
+        1.2,
+        -1.9
+       ]
+      }
+     ],
+     "rot": -90,
+     "at": [
+      1.0,
+      -2.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "power": 0,
+   "crowd": 0,
+   "traffic": false,
+   "hud": false,
+   "hudTop": true
+  }
+ ]
+}

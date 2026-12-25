@@ -20,7 +20,7 @@ const extras = []; { const pal = [[0xd9a066, 0x2a1d14, 0x9a3a3a, 0x2a2f3c, 'shor
   pal.forEach(([skin, hair, top, bottom, hs], j) => extras.push({ c: makeChar({ skin, hair, top, bottom, hairStyle: hs, scale: 0.9 + (j % 3) * 0.03 }), dir: j % 2 ? 1 : -1, x: j < 4 ? 4.6 + j * 0.55 : -(4.6 + (j - 4) * 0.6), z0: j * 8.3 })); }
 buildFP();
 const clockText = (h) => { const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.round((h - Math.floor(h)) * 60) % 60; const ap = hh >= 12 ? 'PM' : 'AM'; return `${(hh % 12) || 12}:${String(mm).padStart(2, '0')} ${ap}`; };
-let curSetName = 'street', curShadowR = 0, curFar = 0, curHour = 12, curGloom = 0;
+let curSetName = 'street', curShadowR = 0, curFar = 0, curHour = 12, curGloom = 0, curPower = 1;
 const gAt = (x, z) => curSetName === 'land' ? landH(x, z) : ((curSetName === 'street' || curSetName === 'wall') && Math.abs(x) < 3.75 && !(curSetName === 'wall' && z < 2.4)) ? -0.22 : 0;
 const cp = new THREE.Vector3(), ct = new THREE.Vector3(), V = (a) => new THREE.Vector3(...a);
 let lastShot = -1;
@@ -53,7 +53,7 @@ function drawShot(i, t) {
   const fov = camFor(sh, k, t); camera.fov = fov; camera.updateProjectionMatrix();
   cp.x += off; ct.x += off; camera.position.copy(cp); camera.lookAt(ct);
   sky.position.copy(camera.position); stars.position.copy(camera.position);
-  curGloom = sh.gloom ? lerp(sh.gloom[0], sh.gloom[1], smooth(0, 1, clamp(lt / sh.dur, 0, 1))) : 0; applyTod(hh, new THREE.Vector3(ct.x, 0, ct.z)); FXU.time.value = t;
+  curGloom = sh.gloom ? lerp(sh.gloom[0], sh.gloom[1], smooth(0, 1, clamp(lt / sh.dur, 0, 1))) : 0; curPower = Array.isArray(sh.power) ? lerp(sh.power[0], sh.power[1], clamp((lt - 0.6) / (sh.dur - 1.4), 0, 1)) : sh.power ?? 1; applyTod(hh, new THREE.Vector3(ct.x, 0, ct.z)); FXU.time.value = t;
   camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); FXU.sunV.value.copy(sunDirW).transformDirection(camera.matrixWorldInverse);
   { const sp = cp.clone().addScaledVector(sunDirW, 500).applyMatrix4(camera.matrixWorldInverse), vd = sunDirW.clone().transformDirection(camera.matrixWorldInverse); const facing = clamp(-vd.z * 1.6 + 0.2, 0, 1);
     const clip = sp.clone().applyMatrix4(camera.projectionMatrix); const T0 = todAt(hh); const ru = raysPass.uniforms;

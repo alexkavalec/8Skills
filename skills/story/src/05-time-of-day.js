@@ -71,7 +71,7 @@ scene.fog = new THREE.Fog(0xffffff, 18, 90);
 const night = { v: 0 };                                   // 0 day .. 1 night, read by every lit window, lamp and neon
 const glowMats = { windows: [], lamps: [], neon: [] };    // materials whose emissive follows the night
 const sunDirW = new THREE.Vector3(0, 1, 0);
-const INDOOR = new Set(['mansion', 'cabin']);
+const INDOOR = new Set(['mansion', 'cabin', 'market', 'hallway']);
 // the darkness under an ash cloud, mixed in by a shot's gloom: [from, to]
 const GLOOM = { top: new THREE.Color(0x0e0a0a), hor: new THREE.Color(0x4a261c), sun: new THREE.Color(0xff9a6a), hemiS: new THREE.Color(0x8a7068), hemiG: new THREE.Color(0x40302a), fog: new THREE.Color(0x2e201c) };
 function applyTod(h, focus) {
@@ -83,7 +83,7 @@ function applyTod(h, focus) {
   const dayT = clamp((h - 6) / 13, 0, 1), el = Math.sin(dayT * Math.PI);
   const moon = T.night > .6;
   const ang = (moon ? ((h + 12) % 24 - 6) / 13 : (h - 6) / 13) * Math.PI;
-  const dir = new THREE.Vector3(Math.cos(ang) * 0.9, Math.max(0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || ['deck', 'nest', 'pompeii', 'campania'].includes(curSetName) ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
+  const dir = new THREE.Vector3(Math.cos(ang) * 0.9, Math.max(0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || curSetName === 'flat' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || ['deck', 'nest', 'pompeii', 'campania', 'roof'].includes(curSetName) ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
   sun.color.copy(T.sun); sun.intensity = T.sunInt * (SPEC.light || 1); sunDirW.copy(dir);
   updateEnv(T, dir); scene.environmentIntensity = (SPEC.gi ?? 1) * 0.62 * (1 - T.night * 0.35);
   bounce.color.copy(T.hemiG).lerp(T.sun, 0.35); bounce.intensity = (SPEC.gi ?? 1) * 0.3 * T.sunInt * (1 - T.night); bounce.target.position.copy(focus); bounce.position.copy(focus).add(new THREE.Vector3(0.2, -10, 0.4));
@@ -100,6 +100,9 @@ function applyTod(h, focus) {
   for (const m of glowMats.lamps) m.emissiveIntensity = lerp(0.1, 4.0, T.night);
   for (const m of glowMats.neon) m.emissiveIntensity = lerp(1.1, 3.2, T.night);
   for (const L of pointLights) L.intensity = L.userData.base * lerp(INDOOR.has(curSetName) ? 0.45 : 0.15, 1, T.night);
+  FXU.power.value = curPower; if (curPower < 1) { for (const k of ['windows', 'lamps', 'neon']) for (const m of glowMats[k]) m.emissiveIntensity *= curPower; for (const L of pointLights) L.intensity *= curPower; }
+  for (const m of glowMats.lamps) if (m.isMeshBasicMaterial) { m.userData.c0 = m.userData.c0 || m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(lerp(0.12, 1, curPower)); }
+  if (curSetName === 'hallway') { hemi.color.set(0x8fa0d0); hemi.intensity = 0.42; sun.intensity = 0.12; scene.environmentIntensity = 0.12; scene.fog.color.set(0x141826); }
   for (const f of skyFaces) f.material.color.copy(T.hor).lerp(T.top, .35);
   { const LD = curLand, sc = sun.shadow.camera, r = LD ? (curShadowR || 90) : curShadowR || 26, FR = LD || r > 40; if (sc.right !== r) { sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.far = FR ? 620 : 90; sc.updateProjectionMatrix(); }
     sun.position.copy(focus).addScaledVector(dir, FR ? 260 : 40); const u = fogPass.uniforms;

@@ -12,7 +12,7 @@ composer.setSize(W * RES, H * RES);
 composer.addPass(new RenderPass(scene, camera));
 
 // shared uniforms for every custom shader (time, night, sun direction in view space, rim colour)
-const FXU = { time: { value: 0 }, night: { value: 0 }, sunV: { value: new THREE.Vector3(0, 1, 0) }, sunC: { value: new THREE.Color(1, 1, 1) }, rimC: { value: new THREE.Color(0x9ab8ff) }, wet: { value: SPEC.wet ?? 0.42 } };
+const FXU = { power: { value: 1 }, time: { value: 0 }, night: { value: 0 }, sunV: { value: new THREE.Vector3(0, 1, 0) }, sunC: { value: new THREE.Color(1, 1, 1) }, rimC: { value: new THREE.Color(0x9ab8ff) }, wet: { value: SPEC.wet ?? 0.42 } };
 
 const SCENE_DEPTH = { tex: null };
 // the scene's depth survives only in the first buffer, which later passes overwrite: copy it once into a float target the post passes can sample
