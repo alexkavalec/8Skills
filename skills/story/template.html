@@ -776,6 +776,31 @@ function buildRoom(g, era, v) {
     for (let i = -3; i <= 3; i++) { const n = glow(0x59ffe0); glowMats.neon.push(n); const m = new THREE.Mesh(new THREE.BoxGeometry(0.04, 3.1, 0.04), n); m.position.set(i, 1.6, -3.9); g.add(m); } }
   const L = new THREE.PointLight(F ? 0x7ff7e0 : 0xffe0b0, 0, 16, 1.4); L.userData.base = empty ? 14 : 8; L.position.set(0, 2.9, -0.5); g.add(L); pointLights.push(L);
 }
+function buildVault(g, era, v) {          // a bank vault: steel walls, deposit boxes, a gold pile, laser beams and a red alarm lamp. Same footprint as the room (walls z=-4, x=+-3.5).
+  const steel = surf('paving', 3, 4, { color: 0x4a515c, rough: 0.55 });
+  ground(g, 7, 8, 0x2a2f38, 0, 0.5, 'paving', 3, 4);
+  reflPlane(g, 7, 8, 0, 0.006, 0, { amt: 0.5, dist: 0.004, patch: 0, q: 0.4 });
+  const wallM = mat(0x59616e, { roughness: 0.45, metalness: 0.6 });
+  for (const [x, y, z, w, h, d] of [[0, 1.6, -4, 7, 3.2, 0.2], [-3.5, 1.6, 0, 0.2, 3.2, 8], [3.5, 1.6, 0, 0.2, 3.2, 8], [0, 3.25, 0, 7, 0.2, 8]]) put(g, rb(w, h, d, 0.04, wallM), x, y, z);
+  for (let i = -3; i <= 3; i++) put(g, rb(0.08, 3.1, 0.06, 0.02, mat(0x3a414c, { metalness: 0.7, roughness: 0.4 })), i * 0.95, 1.6, -3.88);            // wall ribs
+  // safe-deposit boxes on the west wall
+  const boxM = mat(0x8a929c, { metalness: 0.75, roughness: 0.35 }), holeM = mat(0x15171d);
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) { const z = -3.2 + c * 0.82 * 0.9, y = 0.35 + r * 0.38; put(g, rb(0.06, 0.34, 0.7, 0.015, boxM), -3.36, y, z + 0.3); put(g, rb(0.02, 0.05, 0.05, 0.01, holeM), -3.32, y, z + 0.3); }
+  // big round vault door, open, on the back wall
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.16, 12, 36), mat(0xaab2bd, { metalness: 0.85, roughness: 0.3 })); ring.position.set(-1.8, 1.5, -3.8); g.add(ring);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.35, 32), mat(0x8e96a2, { metalness: 0.8, roughness: 0.35 })); disc.rotation.x = Math.PI / 2; disc.position.set(-0.55, 1.5, -3.55); disc.rotation.z = 0.6; g.add(disc);
+  for (let i = 0; i < 6; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.8, 0.06), mat(0xd9dde4, { metalness: 0.9, roughness: 0.25 })); sp.position.set(-0.55 + Math.sin(i) * 0.0, 1.5, -3.34); sp.rotation.z = i * Math.PI / 3; g.add(sp); }
+  // gold: stacked bars in a pyramid, a few coins
+  const gold = mat(0xe8b33a, { metalness: 0.9, roughness: 0.22 });
+  for (let l = 0; l < 5; l++) for (let i = 0; i < 6 - l; i++) for (let j = 0; j < 2; j++) put(g, rb(0.46, 0.17, 0.22, 0.03, gold), -0.2 + (i - (5 - l) / 2) * 0.5 + 1.2, 0.09 + l * 0.18, -2.8 + j * 0.25 - l * 0.0).rotation.y = (i % 2 ? 0.05 : -0.04);
+  // laser beams across the room: thin emissive boxes
+  const red = glow(0xff2a40); glowMats.neon.push(red);
+  for (const [y, z] of [[0.45, 1.0], [0.9, 1.0], [1.35, 1.0], [0.3, 2.4], [1.2, 2.4]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.012, 0.012), red); b.position.set(0, y, z); g.add(b); }
+  const alarm = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8), red); alarm.position.set(2.8, 2.9, -3.7); g.add(alarm);
+  const L = new THREE.PointLight(0xfff0d0, 0, 16, 1.4); L.userData.base = 9; L.position.set(0, 2.8, -0.5); g.add(L); pointLights.push(L);
+  const R = new THREE.PointLight(0xff3040, 0, 9, 1.6); R.userData.base = 4; R.position.set(2.8, 2.6, -3.0); g.add(R); pointLights.push(R);
+  const G = new THREE.PointLight(0xffc450, 0, 7, 1.7); G.userData.base = 5; G.position.set(1.2, 1.0, -2.2); g.add(G); pointLights.push(G);
+}
 function buildWall(g, era, v) {
   const F = era === 'future';
   buildStreet(g, era, v);                                 // a street that ends at a wall: a memorial plaza
@@ -805,7 +830,7 @@ function buildPark(g, era, v) {
   flushCtx(g, bc);
 }
 function buildVoid(g, era, v) { ground(g, 200, 200, era === 'future' ? 0x1b2236 : 0xc9c2b8, 0, 0.6); }
-const BUILDERS = { street: buildStreet, room: buildRoom, wall: buildWall, park: buildPark, void: buildVoid };
+const BUILDERS = { street: buildStreet, room: buildRoom, vault: buildVault, wall: buildWall, park: buildPark, void: buildVoid };
 
 const setCache = {}; let setCount = 0;
 function getSet(name, era, variant, props) {
