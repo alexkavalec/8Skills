@@ -22,7 +22,7 @@ def act(who, steps, path=None, mv=None, at=None, **kw):
     else: d['at'] = list(at)
     return d
 
-BANK = (8.75, -2.5, -90); HOUSE = (8.75, -2.5, -90); GATE = (0.0, -3.0, 0); RD = (3.38, -1.2, -90)   # bank and house on the east side: no trees or cafe tables there
+BANK = (8.35, -2.5, -90); HOUSE = (8.35, -2.5, -90); GATE = (0.0, -3.0, 0); RD = (3.38, -1.2, -90)   # bank and house on the east side: no trees or cafe tables there
 lockB, standB, rotB, nB = door(*BANK); lockG, standG, rotG, nG = door(*GATE); lockR, standR, rotR, nR = door(*RD)
 STEEL, GREEN, HOMEC, IRON = 0x7a828e, 0x1f4a34, 0x5a3a52, 0x20242c
 cast = {
@@ -57,7 +57,7 @@ street(**B, dur=5.2, text='Click. A very big lock gives up.', cam=cam([2.6, 1.6,
        chars=[act('you', [(0, 'reach', 'worry', 'key', LK(lockB)), (1.0, 'reach', 'worry', ''), (2.8, 'stand', 'surprise', '', [9.6, 1.2, -2.2]), (4.2, 'stand', 'smile', '', [9.6, 1.2, -2.2])], at=list(standB), rot=rotB)],
        sfx=[dict(t=1.1, name='impact', gain=-6), dict(t=1.6, name='impact', gain=-8), dict(t=2.8, name='sparkle', gain=-6)])
 street(**B, dur=2.6, cam=cam([2.6, 1.6, 0.6], [2.2, 1.6, 0.0], [8.3, 1.8, -2.2], fov=50), props=bank(open=1),
-       chars=[act('you', [(0, 'stand', 'smile', ''), (0.2, 'walk', 'smile', ''), (2.0, 'stand', 'smile', '')], path=[list(standB), [8.75, -2.15], [9.9, -2.15]], mv=(0.2, 1.8), hideAt=2.1)])
+       chars=[act('you', [(0, 'stand', 'smile', ''), (0.2, 'walk', 'smile', ''), (2.0, 'stand', 'smile', '')], path=[list(standB), [8.35, -2.15], [9.5, -2.15]], mv=(0.2, 1.8), hideAt=2.1)])
 
 # the vault, inside
 def vault(**k):
@@ -81,14 +81,14 @@ def house(**k): return [dict(type='door', at=[HOUSE[0], HOUSE[1]], rot=HOUSE[2],
 H = dict(time='8:50 AM', place='YOUR STREET, NUMBER 12')
 street(**H, dur=5.4, text='Her. You have never said a word to her.', cam=cam([2.4, 1.6, 3.8], [3.0, 1.6, 3.0], [7.2, 1.4, -3.4], fov=54),
        props=house(openAt=0.6, openDur=1.0, closeAt=2.8, closeDur=0.8),
-       chars=[act('crush', [(0, 'stand', 'smile', 'coffee_mug'), (0.9, 'walk', 'smile', 'coffee_mug'), (4.6, 'walk', 'happy', 'coffee_mug')], path=[[9.4, -2.15], [7.8, -2.15], [5.9, 0.0], [5.7, 8.0]], mv=(0.9, 4.5), hideAt=5.3),
+       chars=[act('crush', [(0, 'stand', 'smile', 'coffee_mug'), (0.9, 'walk', 'smile', 'coffee_mug'), (4.6, 'walk', 'happy', 'coffee_mug')], path=[[9.0, -2.15], [7.4, -2.15], [5.9, 0.0], [5.7, 8.0]], mv=(0.9, 4.5), hideAt=5.3),
               act('you', [(0, 'stand', 'worry', 'key', [7.6, 1.5, -2.5]), (2.6, 'stand', 'happy', 'key', [6.0, 1.5, 0.0]), (3.9, 'stand', 'sad', 'key', [5.7, 1.5, 4.0])], at=[5.4, -7.2], rot=0)],
        sfx=[dict(t=0.5, name='click', gain=-6), dict(t=2.8, name='thud', gain=-8)])
 street(**H, dur=5.0, text='Door two: her front door. She is out. The key does not care.', cam=cam([2.6, 1.6, 0.6], [2.2, 1.6, 0.0], [8.3, 1.6, -2.2], fov=52), props=house(keyAt=1.0, openAt=2.6, openDur=1.2),
        chars=[act('you', [(0, 'reach', 'worry', 'key', LK(lockB)), (1.0, 'reach', 'worry', ''), (2.8, 'stand', 'worry', '', [9.6, 1.2, -2.2]), (4.0, 'stand', 'serious', '', [9.6, 1.2, -2.2])], at=list(standB), rot=rotB)],
        sfx=[dict(t=1.1, name='impact', gain=-6), dict(t=1.6, name='impact', gain=-8), dict(t=2.8, name='sparkle', gain=-6)])
 street(**H, dur=2.6, cam=cam([2.6, 1.6, 0.6], [2.2, 1.6, 0.0], [8.3, 1.6, -2.2], fov=52), props=house(open=1),
-       chars=[act('you', [(0, 'stand', 'worry', ''), (0.2, 'walk', 'worry', ''), (2.0, 'stand', 'worry', '')], path=[list(standB), [8.75, -2.15], [9.9, -2.15]], mv=(0.2, 1.8), hideAt=2.1)])
+       chars=[act('you', [(0, 'stand', 'worry', ''), (0.2, 'walk', 'worry', ''), (2.0, 'stand', 'worry', '')], path=[list(standB), [8.35, -2.15], [9.5, -2.15]], mv=(0.2, 1.8), hideAt=2.1)])
 DIARY = [0.1, 0.56, -3.55]
 def room(**k):
     k.setdefault('props', [dict(type='door', at=[RD[0], RD[1]], rot=RD[2], color=HOMEC, open=1, glow=0xffc77a, glowK=0.8), dict(type='poster', at=[-2.9, -3.88, 1.8], rot=0, lines=['LOVE', dict(text='MAYBE', color='#ff7ab8')])])
