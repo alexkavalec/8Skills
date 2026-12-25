@@ -133,21 +133,6 @@
    "bodyColor": 10491928,
    "hold": "spear",
    "scale": 1.0
-  },
-  "s8": {
-   "skin": 14262386,
-   "hair": 4860954,
-   "hairStyle": "short",
-   "top": 14262386,
-   "bottom": 10099740,
-   "shoes": 6965802,
-   "hat": "knight",
-   "hatColor": 12159546,
-   "accent": 10491928,
-   "body": "cape",
-   "bodyColor": 10491928,
-   "hold": "shield",
-   "scale": 1.0
   }
  },
  "shots": [
@@ -223,7 +208,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -261,7 +247,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -376,7 +363,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -464,7 +452,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -582,7 +571,58 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
+  },
+  {
+   "set": "land",
+   "variant": "laconia",
+   "label": "DAY ONE",
+   "time": "7:30 AM",
+   "dur": 5.6,
+   "text": "Sparta, in the valley of the Eurotas River.",
+   "cam": {
+    "from": [
+     150,
+     7,
+     70
+    ],
+    "to": [
+     60,
+     34,
+     -20
+    ],
+    "look": [
+     -70,
+     22,
+     -260
+    ],
+    "lookTo": [
+     -90,
+     30,
+     -280
+    ],
+    "fov": 56
+   },
+   "shadowR": 160,
+   "dof": 0.002,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "town",
+     "at": [
+      -90,
+      -270
+     ],
+     "r": 75,
+     "n": 130
+    }
+   ],
+   "place": "THE EUROTAS VALLEY",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -811,7 +851,8 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -888,7 +929,8 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -975,223 +1017,72 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
-   "set": "sparta",
-   "variant": "",
+   "set": "land",
+   "variant": "laconia",
    "label": "DAY ONE",
-   "time": "3:30 PM",
-   "dur": 5.0,
+   "time": "4:10 PM",
+   "dur": 5.4,
    "text": "In the afternoon, the army marches. You march too.",
    "cam": {
     "from": [
-     1.6,
-     1.0,
-     11.0
+     -6,
+     2.1,
+     -36
     ],
     "to": [
-     0.4,
-     1.2,
-     10.0
+     -3,
+     2.3,
+     -24
     ],
     "look": [
-     0.0,
-     1.4,
-     0.0
+     0,
+     1.6,
+     10
     ],
     "lookTo": [
-     0.0,
-     1.4,
-     0.0
+     0,
+     1.6,
+     12
     ],
-    "fov": 54
+    "fov": 58
    },
+   "shadowR": 90,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "town",
+     "at": [
+      -90,
+      -270
+     ],
+     "r": 75,
+     "n": 130
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      0,
+      0
+     ],
+     "dir": 180,
+     "shape": "column",
+     "cols": 12,
+     "n": 300,
+     "speed": 1.7,
+     "gap": [
+      1.25,
+      1.6
+     ],
+     "banners": 4
+    }
+   ],
    "chars": [
-    {
-     "who": "s1",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       -3.0,
-       -14
-      ],
-      [
-       -3.0,
-       6.399999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s2",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       -1.5,
-       -14
-      ],
-      [
-       -1.5,
-       6.399999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s3",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       1.5,
-       -14
-      ],
-      [
-       1.5,
-       6.399999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s4",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       3.0,
-       -14
-      ],
-      [
-       3.0,
-       6.399999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s5",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       -3.0,
-       -16.2
-      ],
-      [
-       -3.0,
-       4.199999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s6",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       -1.5,
-       -16.2
-      ],
-      [
-       -1.5,
-       4.199999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s7",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       1.5,
-       -16.2
-      ],
-      [
-       1.5,
-       4.199999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
-    {
-     "who": "s8",
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "serious"
-      }
-     ],
-     "path": [
-      [
-       3.0,
-       -16.2
-      ],
-      [
-       3.0,
-       4.199999999999999
-      ]
-     ],
-     "moveFrom": 0,
-     "moveDur": 4.8,
-     "ease": "smooth"
-    },
     {
      "who": "you",
      "seq": [
@@ -1203,16 +1094,39 @@
      ],
      "path": [
       [
+       -3.0,
+       -6.0
+      ],
+      [
+       -3.0,
+       -14.8
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 5.2,
+     "ease": "smooth"
+    },
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
        0.0,
-       -15.1
+       -6.8
       ],
       [
        0.0,
-       5.3
+       -15.6
       ]
      ],
-     "moveFrom": 0.0,
-     "moveDur": 4.8,
+     "moveFrom": 0,
+     "moveDur": 5.2,
      "ease": "smooth"
     }
    ],
@@ -1233,10 +1147,80 @@
      "gain": -6
     }
    ],
-   "place": "SPARTA",
+   "place": "THE EUROTAS VALLEY",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
+  },
+  {
+   "set": "land",
+   "variant": "laconia",
+   "label": "DAY ONE",
+   "time": "4:30 PM",
+   "dur": 5.6,
+   "text": "Three hundred men, one road, one purpose.",
+   "cam": {
+    "from": [
+     -30,
+     14,
+     100
+    ],
+    "to": [
+     30,
+     60,
+     60
+    ],
+    "look": [
+     10,
+     4,
+     -40
+    ],
+    "lookTo": [
+     0,
+     6,
+     -90
+    ],
+    "fov": 58
+   },
+   "shadowR": 140,
+   "dof": 0.002,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "town",
+     "at": [
+      -90,
+      -270
+     ],
+     "r": 75,
+     "n": 130
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      0,
+      20
+     ],
+     "dir": 180,
+     "shape": "column",
+     "cols": 12,
+     "n": 300,
+     "speed": 1.7,
+     "gap": [
+      1.25,
+      1.6
+     ],
+     "banners": 5
+    }
+   ],
+   "place": "THE EUROTAS VALLEY",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -1244,7 +1228,7 @@
    "label": "DAY ONE",
    "time": "9:30 PM",
    "dur": 4.6,
-   "text": "At night they tell you about the pass.",
+   "text": "At night they tell you about Thermopylae.",
    "cam": {
     "from": [
      0.8,
@@ -1356,7 +1340,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -1431,39 +1416,94 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
-   "set": "sparta",
-   "variant": "pass",
+   "set": "land",
+   "variant": "coast",
    "label": "DAY EIGHT",
    "time": "5:40 AM",
-   "dur": 5.0,
+   "dur": 7.0,
    "text": "Eight days later. Three hundred Spartans. A whole army ahead.",
+   "shadowR": 160,
+   "dof": 0.002,
+   "noViewCheck": true,
    "cam": {
     "from": [
-     0.0,
-     2.2,
-     5.5
+     1.2,
+     2.0,
+     -1.8
     ],
     "to": [
-     0.0,
-     2.0,
-     3.5
+     6,
+     46,
+     80
     ],
     "look": [
-     0.0,
-     1.8,
-     -16.0
+     4,
+     2.2,
+     -60
     ],
     "lookTo": [
-     0.0,
-     1.8,
-     -16.0
+     4,
+     8,
+     -120
     ],
     "fov": 58
    },
-   "noViewCheck": true,
+   "props": [
+    {
+     "type": "camp",
+     "at": [
+      40,
+      -520
+     ],
+     "r": 140,
+     "n": 110
+    },
+    {
+     "type": "stonewall",
+     "from": [
+      -14,
+      -8.5
+     ],
+     "to": [
+      25,
+      -8.5
+     ]
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      5,
+      3.0
+     ],
+     "dir": 180,
+     "rows": 12,
+     "cols": 25,
+     "gap": [
+      1.2,
+      1.5
+     ],
+     "banners": 5
+    },
+    {
+     "kind": "persian",
+     "at": [
+      5,
+      -170
+     ],
+     "dir": 0,
+     "shape": "horde",
+     "n": 5000,
+     "w": 150,
+     "d": 300,
+     "banners": 40
+    }
+   ],
    "chars": [
     {
      "who": "s1",
@@ -1477,7 +1517,7 @@
      "rot": 180,
      "at": [
       -2.7,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1492,7 +1532,7 @@
      "rot": 180,
      "at": [
       -1.8,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1507,7 +1547,7 @@
      "rot": 180,
      "at": [
       -0.9,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1522,7 +1562,7 @@
      "rot": 180,
      "at": [
       0.9,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1537,7 +1577,7 @@
      "rot": 180,
      "at": [
       1.8,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1552,7 +1592,7 @@
      "rot": 180,
      "at": [
       2.7,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1567,7 +1607,7 @@
      "rot": 180,
      "at": [
       3.6,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1582,7 +1622,7 @@
      "rot": 180,
      "at": [
       0.0,
-      -4.6
+      -4.4
      ]
     }
    ],
@@ -1591,30 +1631,36 @@
      "t": 0.0,
      "name": "wind",
      "gain": -8
+    },
+    {
+     "t": 3.0,
+     "name": "riser",
+     "gain": -10
     }
    ],
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
-   "set": "sparta",
-   "variant": "pass",
+   "set": "land",
+   "variant": "coast",
    "label": "DAY EIGHT",
    "time": "5:50 AM",
    "dur": 4.6,
    "text": "The captain turns to you. \"You can still leave.\"",
    "cam": {
     "from": [
-     -1.4,
+     -1.8,
      1.7,
-     1.2
+     0.2
     ],
     "to": [
-     -1.0,
+     -1.3,
      1.7,
-     0.8
+     -0.2
     ],
     "look": [
      0.0,
@@ -1628,6 +1674,45 @@
     ],
     "fov": 50
    },
+   "props": [
+    {
+     "type": "camp",
+     "at": [
+      40,
+      -520
+     ],
+     "r": 140,
+     "n": 110
+    },
+    {
+     "type": "stonewall",
+     "from": [
+      -14,
+      -8.5
+     ],
+     "to": [
+      25,
+      -8.5
+     ]
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      5,
+      3.0
+     ],
+     "dir": 180,
+     "rows": 12,
+     "cols": 25,
+     "gap": [
+      1.2,
+      1.5
+     ],
+     "banners": 5
+    }
+   ],
    "chars": [
     {
      "who": "cap",
@@ -1683,39 +1768,78 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
-   "set": "sparta",
-   "variant": "pass",
+   "set": "land",
+   "variant": "coast",
    "label": "DAY EIGHT",
    "time": "5:55 AM",
-   "dur": 4.6,
-   "text": "Beyond the rocks, a thousand fires burn.",
+   "dur": 5.0,
+   "text": "Beyond the narrow gate, a thousand fires burn.",
    "cam": {
     "from": [
      0.2,
-     2.8,
-     -2.0
+     2.1,
+     -1.5
     ],
     "to": [
      0.2,
-     3.0,
+     2.6,
      -3.0
     ],
     "look": [
-     0.0,
-     0.8,
-     -40.0
+     4.0,
+     5.0,
+     -260.0
     ],
     "lookTo": [
-     0.0,
-     0.8,
-     -40.0
+     4.0,
+     5.0,
+     -260.0
     ],
-    "fov": 60
+    "fov": 56
    },
+   "shadowR": 120,
    "noViewCheck": true,
+   "props": [
+    {
+     "type": "camp",
+     "at": [
+      40,
+      -520
+     ],
+     "r": 140,
+     "n": 110
+    },
+    {
+     "type": "stonewall",
+     "from": [
+      -14,
+      -8.5
+     ],
+     "to": [
+      25,
+      -8.5
+     ]
+    }
+   ],
+   "armies": [
+    {
+     "kind": "persian",
+     "at": [
+      5,
+      -170
+     ],
+     "dir": 0,
+     "shape": "horde",
+     "n": 5000,
+     "w": 150,
+     "d": 300,
+     "banners": 40
+    }
+   ],
    "chars": [
     {
      "who": "you",
@@ -1725,27 +1849,28 @@
        "pose": "stand",
        "face": "worry",
        "look": [
-        0.0,
-        1.2,
-        -20.0
+        4.0,
+        4.0,
+        -260.0
        ]
       }
      ],
      "rot": 180,
      "at": [
       0.0,
-      -3.4
+      -4.4
      ]
     }
    ],
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
-   "set": "sparta",
-   "variant": "pass",
+   "set": "land",
+   "variant": "coast",
    "label": "DAY EIGHT",
    "time": "6:00 AM",
    "dur": 4.8,
@@ -1754,25 +1879,64 @@
     "from": [
      2.8,
      1.5,
-     0.2
+     -1.3
     ],
     "to": [
      2.4,
      1.5,
-     -0.2
+     -1.7
     ],
     "look": [
      -0.4,
      1.4,
-     -4.6
+     -5.2
     ],
     "lookTo": [
      -0.4,
      1.4,
-     -4.6
+     -5.2
     ],
     "fov": 50
    },
+   "props": [
+    {
+     "type": "camp",
+     "at": [
+      40,
+      -520
+     ],
+     "r": 140,
+     "n": 110
+    },
+    {
+     "type": "stonewall",
+     "from": [
+      -14,
+      -8.5
+     ],
+     "to": [
+      25,
+      -8.5
+     ]
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      5,
+      3.0
+     ],
+     "dir": 180,
+     "rows": 12,
+     "cols": 25,
+     "gap": [
+      1.2,
+      1.5
+     ],
+     "banners": 5
+    }
+   ],
    "chars": [
     {
      "who": "you",
@@ -1808,7 +1972,7 @@
      "rot": 180,
      "at": [
       -0.4,
-      -3.6
+      -4.6
      ]
     },
     {
@@ -1824,7 +1988,7 @@
      "rot": 180,
      "at": [
       -1.6,
-      -4.2
+      -5.2
      ]
     },
     {
@@ -1840,7 +2004,7 @@
      "rot": 180,
      "at": [
       0.8,
-      -4.2
+      -5.2
      ]
     }
    ],
@@ -1854,37 +2018,93 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
-   "set": "sparta",
-   "variant": "pass",
+   "set": "land",
+   "variant": "coast",
    "label": "DAY EIGHT",
    "time": "6:10 AM",
-   "dur": 5.6,
+   "dur": 7.0,
    "text": "Would you have stayed?",
+   "shadowR": 180,
+   "dof": 0.002,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "camp",
+     "at": [
+      40,
+      -520
+     ],
+     "r": 140,
+     "n": 110
+    },
+    {
+     "type": "stonewall",
+     "from": [
+      -14,
+      -8.5
+     ],
+     "to": [
+      25,
+      -8.5
+     ]
+    }
+   ],
+   "armies": [
+    {
+     "kind": "hoplite",
+     "at": [
+      5,
+      3.0
+     ],
+     "dir": 180,
+     "rows": 12,
+     "cols": 25,
+     "gap": [
+      1.2,
+      1.5
+     ],
+     "banners": 5
+    },
+    {
+     "kind": "persian",
+     "at": [
+      5,
+      -170
+     ],
+     "dir": 0,
+     "shape": "horde",
+     "n": 5000,
+     "w": 150,
+     "d": 300,
+     "banners": 40
+    }
+   ],
    "cam": {
     "from": [
      0.0,
-     1.2,
+     3.0,
      4.0
     ],
     "to": [
      0.0,
-     1.9,
-     6.5
+     95,
+     150
     ],
     "look": [
-     0.0,
-     1.6,
-     -8.0
+     4,
+     3,
+     -70
     ],
     "lookTo": [
-     0.0,
-     1.6,
-     -8.0
+     4,
+     2,
+     -200
     ],
-    "fov": 56
+    "fov": 60
    },
    "chars": [
     {
@@ -1899,7 +2119,7 @@
      "rot": 180,
      "at": [
       -2.7,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1914,7 +2134,7 @@
      "rot": 180,
      "at": [
       -1.8,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1929,7 +2149,7 @@
      "rot": 180,
      "at": [
       -0.9,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1944,7 +2164,7 @@
      "rot": 180,
      "at": [
       0.9,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1959,7 +2179,7 @@
      "rot": 180,
      "at": [
       1.8,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1974,7 +2194,7 @@
      "rot": 180,
      "at": [
       2.7,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -1989,7 +2209,7 @@
      "rot": 180,
      "at": [
       3.6,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -2005,7 +2225,7 @@
      "rot": 180,
      "at": [
       0.0,
-      -6.0
+      -5.5
      ]
     },
     {
@@ -2020,16 +2240,18 @@
      "rot": 180,
      "at": [
       0.0,
-      -4.6
+      -4.0
      ]
     }
    ],
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   }
  ],
  "godrays": 0.8,
- "clouds": 0.4
+ "clouds": 0.5,
+ "sunBack": -0.3
 }

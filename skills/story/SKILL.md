@@ -103,3 +103,46 @@ Procedural noise, normal maps and roughness maps on road, pavement, plaster, woo
 `python3 skills/story/build.py <spec> --check` loads the built page and samples every shot every 0.45 s: the camera inside a solid or blocked within 0.4 m, the view of the subject blocked (set `"noViewCheck": true` on a shot that deliberately looks past a wall), a body (legs, hips, chest, shoulders, head) inside furniture, walls or trees, and characters overlapping each other. Fix every line it prints. Walking into a door prop is allowed. It cannot judge style, so also look at close frames of sitting, door and contact shots.
 
 Sitting: `seat` is the hip height in the character's own units, so world height = seat x scale. Adult on a bench 0.57, on a school chair 0.48, on a bed edge 0.82; a 0.62-scale kid on a school chair 0.78, on a bench 0.92, on the bed edge 1.38. A bench faces its local +z (the back is behind); sit with the same `rot`, place the camera in front of it, and sit two people 0.9 apart along the bench. Walls have no doorways unless the set builds one (the school has one at the right wall, z about 3).
+
+## Landscapes and massed armies (`set: "land"`)
+
+Use `set: "land"` with `variant` = a biome whenever a story has a real place: `laconia` (Eurotas valley: Taygetus west, Parnon east, olive groves, cypress, fields, river), `coast` (narrow pass, cliff west, sea east: Thermopylae), `steppe`, `desert`, `alpine`, `forest`, `wasteland` (scorched battlefield, craters, dead trees). Add a biome with one line in `BIOMES` in `template.html`. The terrain is a heightfield out to 2 km with mountains, rivers or sea, thousands of instanced trees, bushes, rocks and meadow grass; the camera far plane, fog, haze and shadow range switch automatically (`shadowR` per shot sets the shadow reach: 70 for ground level, 140 to 180 for crane shots).
+
+- Landmarks (props, placed on the terrain): `town {at,r,n,temple}`, `fortress {at,s,style:'dome'|'keep',rot,flag}` (domes and minarets for Ottoman or Persian looks), `camp {at,r,n}` (tents and fires), `debris {at,w,d,n}` (broken spears, swords, shields), `stonewall {from,to}`.
+- Armies: per-shot `armies: [{kind, at:[x,z], dir:deg, shape, rows, cols, n, gap, speed, banners, mounted, dust, colors}]`. `kind`: `hoplite persian knight turkic militia`; `shape`: `phalanx` (rows x cols), `wedge`, `column` (cols wide, n men), `horde` (random crowd in w x d). `mounted: true` puts every soldier on a horse. `speed` marches them (with dust). `dir` is the facing in degrees (180 faces -z). Hundreds to thousands are single draws, so use real numbers: 300 for the 300, 2,000 to 5,000 for a horde.
+- Camera: a "big army" needs a crane or pan-out shot: start low behind the front rank and rise 40 to 100 m while the look point stays on the far end, so the whole mass shows. Add `noViewCheck` on those shots.
+- Heights: `gAt` follows the terrain, so characters stand on the ground at any slope; keep characters on the flat core (within about 60 m of the origin).
+
+## Pre-flight (do this before the first render, so the user never has to ask twice)
+
+1. Write a one-line setting brief: real place, season, time of day, biome, landmarks, who is there and how many. Pick the set and biome from it; never use a generic square or street for a real place.
+2. Every number in the script must be on screen: "an army" means hundreds or thousands of instances and one pan-out or crane shot that shows the whole mass.
+3. Run `build.py <spec> --check`, then `--snap` a contact sheet at `res: 0.5` and look at every shot: subject visible, nothing floating or sunk, background matches the place, text readable.
+4. Only then render on the PC, with a unique `out` name for tests.
+
+## Requirements for every story video (checked by `preflight.py`, which `build.py` runs on every build)
+
+**Look.** A real place gets a setting brief (place, season, time, biome, landmarks) and the matching `land` or period set, never a generic backdrop. Every number in the script is on screen (an army is 300+ instances, a horde thousands) and one wide shot shows the whole mass. Wide shots have foreground, midground and hazy background. Costumes, props and buildings fit the era; characters age across time jumps. Sun direction and sky agree across the shots of a scene.
+
+**Story craft.** 60 to 85 s, 18 to 26 shots of 2.5 to 5 s. A hook in the first shot, one idea per caption (max about 3 words per second, at least 2.5 s on screen), a twist near the end, a still emotional last beat, and a closing question as the final caption. Facts are checked; legends are framed as legends.
+
+**Staging.** Vary wide, medium and close (never three in a row at one size). Every shot has a camera move with a purpose (push-in, crane, reveal); no dead static frames. The subject is visible and identifiable in every shot, eyelines carry over a cut, and shots dissolve, never through black.
+
+**Physics.** `--check` passes: nothing passes through anything, feet stand on the real ground height at any slope, characters sit on furniture, walk clear lanes, armies stay out of props. A prop held in a hand stays in the hand across a cut; doors open when the key turns.
+
+**Process.** 1) setting brief and beat sheet, read back for sense. 2) build, fix every `pre-flight` line. 3) `--check`. 4) half-resolution contact sheet, look at every shot (subject visible, background matches the place, scale right, text readable, nothing clipping). 5) full render on the PC, then look at one frame per shot of the finished video before reporting it done. 6) give the YouTube title, description and hashtags.
+
+## Animation clips (181 poses)
+
+`pose` (and `seq` steps) accept the 20 base poses plus 160+ named clips defined as data in `CLIPS` in `src/14-animation-clips.js` (add one line to add a clip; the pre-flight rejects a pose name that does not exist). Families: idle and attitude (`hands_on_hips arms_crossed hands_behind at_ease attention proud_chest weight_left look_around shiver yawn ...`), gestures (`wave_small wave_big salute point_left point_up beckon stop_palm clap_slow fist_pump hand_on_heart thinking facepalm plead bow_deep curtsy ...`), emotions (`laugh angry furious scared_cower terrified surprised sad_head_down smug nervous tired_slump exhausted joy_jump awe ...`), gaits (`walk_tired walk_proud walk_sneak walk_march walk_limp walk_drunk walk_carry walk_scared run_sprint run_flee run_jog run_charge ...`), actions (`spear_thrust spear_ready shield_block sword_swing punch kick throw catch push pull lift climb jump_up fall_back duck crouch_hide peek drink eat write read dig hammer chop row sweep`), dance (`dance_sway dance_bounce dance_arms_up dance_spin march_in_place jumping_jacks victory_pose`), sitting (`sit_relaxed sit_lean_back sit_elbows_knees sit_hands_lap sit_attentive sit_slump sit_eat sit_write sit_laugh sit_cry sit_listen sit_talk`, use `seat` as for `sit`), kneeling and low (`kneel_pray kneel_plead kneel_look_up kneel_grieve crouch_low squat_inspect lunge`). A character that just stands gets its own idle automatically (`"still": true` keeps it frozen). Bending clips keep the feet planted.
+
+## On-screen text rules
+
+- The clock and place show only where they matter (a scene change, a time jump), never on every shot: set `time` for the light, and `clock: true` plus `place` on the shot where the viewer should read it (`storykit.hud_once` does this for generated stories).
+- If another number is the point of the video, show that instead: `stat: {label, value, sub}` (for example `{label: "Spartans", value: "300", sub: "against 5,000"}`), highlighted in the HUD slot.
+- Captions must match what is on screen and use the right word. Re-read every caption against the picture; `preflight.py` flags easily confused words (pass/past, its/it's, their/there, and more) so each is read for sense. Prefer an unambiguous word ("the narrow gate", "Thermopylae") to a homophone.
+- The solidity check also fails a character standing inside a soldier of a massed army.
+
+## Source layout (read only the part you need)
+
+`template.html` is generated: edit the parts in `skills/story/src/` (joined in file-name order by `assemble.py`, which `build.py` runs automatically). `00-head.html` page and CSS, `01-imports.js`, `02-renderer-bloom.js`, `03-materials.js`, `04-graphics-stack.js` (noise, surfaces, foliage, water), `05-time-of-day.js`, `06-canvas-textures.js`, `07-props.js` (PROPS), `08-sets.js`, `09-procedural-architecture-stre.js` (street/room/doors), `10-the-classroom.js`, `11-ancient-sparta.js`, `12-landscapes.js` (BIOMES, terrain, landmarks, armies, BUILDERS), `13-characters-a.js`, `13b-library.generated.js` (generated by `library/embed.py`, never edit), `13c-characters-b.js` (character rig, poses, `solvePose`), `14-animation-clips.js` (CLIPS), `15-first-person-hands-and-phone.js`, `16-the-timeline.js` (shots, HUD, `__chkAll` solidity check), `99-tail.html`. Search with grep before reading.

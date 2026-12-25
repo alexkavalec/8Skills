@@ -111,7 +111,8 @@
     }
    ],
    "crowd": 1,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -162,7 +163,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -265,7 +267,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -275,6 +278,7 @@
    "time": "11:40 PM",
    "dur": 3.8,
    "text": "Door one: the city bank. Closed for the night.",
+   "noViewCheck": true,
    "cam": {
     "from": [
      1.4,
@@ -354,7 +358,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -366,14 +371,14 @@
    "text": "Click. A very big lock gives up.",
    "cam": {
     "from": [
-     2.6,
-     1.6,
-     0.6
+     -3.1,
+     1.4,
+     3.4
     ],
     "to": [
-     2.2,
-     1.6,
-     0.0
+     -3.9,
+     1.4,
+     2.2
     ],
     "look": [
      8.3,
@@ -473,7 +478,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -484,14 +490,14 @@
    "dur": 2.6,
    "cam": {
     "from": [
-     2.6,
-     1.6,
-     0.6
+     4.88,
+     1.68,
+     -0.52
     ],
     "to": [
-     2.2,
-     1.6,
-     0.0
+     4.64,
+     1.68,
+     -0.88
     ],
     "look": [
      8.3,
@@ -564,7 +570,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "vault",
@@ -659,7 +666,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "vault",
@@ -671,14 +679,14 @@
    "text": "You take a little. Just a little.",
    "cam": {
     "from": [
-     -1.8,
-     1.5,
-     2.4
+     -0.54,
+     1.185,
+     0.33
     ],
     "to": [
-     -1.3,
-     1.5,
-     2.0
+     -0.265,
+     1.185,
+     0.11
     ],
     "look": [
      1.0,
@@ -771,7 +779,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "vault",
@@ -783,14 +792,14 @@
    "text": "ALARM!",
    "cam": {
     "from": [
-     -2.2,
-     1.7,
-     4.0
+     -5.3,
+     2.4,
+     8.8
     ],
     "to": [
-     -1.8,
-     1.7,
-     3.6
+     -4.5,
+     2.4,
+     8.0
     ],
     "look": [
      0.9,
@@ -951,7 +960,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -1106,7 +1116,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -1118,14 +1129,14 @@
    "text": "Door two: her front door. She is out. The key does not care.",
    "cam": {
     "from": [
-     2.6,
+     4.88,
      1.6,
-     0.6
+     -0.52
     ],
     "to": [
-     2.2,
+     4.64,
      1.6,
-     0.0
+     -0.88
     ],
     "look": [
      8.3,
@@ -1226,7 +1237,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -1237,14 +1249,14 @@
    "dur": 2.6,
    "cam": {
     "from": [
-     2.6,
+     -3.1,
      1.6,
-     0.6
+     3.4
     ],
     "to": [
-     2.2,
+     -3.9,
      1.6,
-     0.0
+     2.2
     ],
     "look": [
      8.3,
@@ -1318,7 +1330,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "room",
@@ -1457,7 +1470,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "room",
@@ -1579,7 +1593,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "room",
@@ -1732,7 +1747,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -1819,7 +1835,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "park",
@@ -1831,14 +1848,14 @@
    "text": "The gate swings open. Whatever is in there, you will meet it.",
    "cam": {
     "from": [
-     2.2,
-     1.6,
-     2.8
+     1.21,
+     1.465,
+     0.19
     ],
     "to": [
-     1.6,
-     1.6,
-     2.0
+     0.88,
+     1.465,
+     -0.25
     ],
     "look": [
      0.0,
@@ -1936,7 +1953,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -1948,14 +1966,14 @@
    "text": "SURPRISE!",
    "cam": {
     "from": [
-     0.1,
-     1.6,
-     0.8
+     0.2,
+     1.9,
+     7.6
     ],
     "to": [
-     0.1,
-     1.6,
-     0.3
+     0.2,
+     1.9,
+     6.6
     ],
     "look": [
      0.0,
@@ -2169,7 +2187,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -2181,14 +2200,14 @@
    "text": "Wrong house. Free cake. Best door yet.",
    "cam": {
     "from": [
-     0.9,
-     1.7,
-     0.6
+     0.54,
+     1.5,
+     -1.72
     ],
     "to": [
-     0.5,
-     1.7,
-     0.2
+     0.3,
+     1.5,
+     -1.96
     ],
     "look": [
      0.0,
@@ -2342,7 +2361,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -2448,7 +2468,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -2460,14 +2481,14 @@
    "text": "Which door would you open first?",
    "cam": {
     "from": [
-     -1.4,
-     1.5,
-     5.2
+     2.2,
+     2.3,
+     10.9
     ],
     "to": [
-     -2.2,
-     1.4,
-     4.6
+     0.6,
+     2.1,
+     10.2
     ],
     "look": [
      -5.0,
@@ -2587,7 +2608,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   }
  ]
 }

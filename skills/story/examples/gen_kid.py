@@ -99,4 +99,5 @@ park(time='7:15 PM', dur=5.4, text='Some things are not in any book. What would 
      chars=[act('you', [(0, 'sit', 'happy', None, [2.4, 1.4, -3.5])], at=[2.4, BZ - 0.45], rot=-90, seat=0.92), act('max', [(0, 'sit', 'happy', None, [2.4, 1.4, -4.5])], at=[2.4, BZ + 0.45], rot=-90, seat=0.92)])
 
 spec = dict(title='What if you woke up as a kid knowing everything?', mood='hopeful', res=1, out='kidknows.mp4', cast=cast, shots=shots, godrays=0.7, clouds=0.5)
+reframe(shots, {17: 0.55, 19: 2.2})
 write('kid-knows-everything.story.json', spec, shots)

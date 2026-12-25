@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 DEFAULTS = {'title': 'Story', 'mood': 'cold', 'place': '', 'cast': {}, 'shots': [], 'res': 1, 'bloom': 0.5, 'ambience': True, 'dof': None, 'clouds': None, 'godrays': None, 'grain': None, 'vignette': None, 'fog': None, 'ao': None, 'wet': None, 'exposure': None, 'gi': None, 'sunBack': None, 'seed': None}
-SETS = {'street', 'room', 'wall', 'park', 'void', 'vault', 'school', 'sparta'}
+SETS = {'street', 'room', 'wall', 'park', 'void', 'vault', 'school', 'sparta', 'land'}
 
 
 def check(spec):
@@ -29,6 +29,15 @@ def check(spec):
                 sys.exit(f'spec: shot {i} uses "{c.get("who")}", which is not in "cast"')
         if len(s.get('text', '')) > 70:
             print(f'note: shot {i} caption is long ({len(s["text"])} chars); one short sentence reads best')
+    try:
+        sys.path.insert(0, str(HERE))
+        import preflight
+        r = preflight.run(spec)
+        print('pre-flight: ' + (f'{len(r)} issue(s) to fix before rendering' if r else 'all requirements met'))
+        for x in r:
+            print('  - ' + x)
+    except ImportError:
+        pass
     if spec['res'] not in (1, 0.5, 0.75, 1.0):
         print('note: "res" is a draft setting (0.5 = fast preview); leave it at 1 for the real thing')
 
@@ -67,7 +76,7 @@ def beats(spec):
                 ev.append(E(t0, 'hum', -9, dur=d + 0.6))
             elif s.get('set', 'street') in ('street', 'wall', 'park'):
                 ev.append(E(t0, 'wind', -12, dur=d + 0.6))
-        if any(c.get('pose') == 'walk' or c.get('to') for c in s.get('chars', [])):
+        if any(str(c.get('pose', '')).startswith(('walk', 'run', 'march')) or c.get('to') or c.get('path') for c in s.get('chars', [])):
             ev.append(E(t0 + 0.2, 'steps', -9, dur=min(d - 0.2, 2.4)))
         if s.get('flash'):
             ev.append(E(t0, 'impact', -8))
@@ -78,4 +87,6 @@ def beats(spec):
 
 
 if __name__ == '__main__':
+    import assemble
+    assemble.assemble()
     anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: total(s) + 0.4, three=True, check=check, beats=beats)
