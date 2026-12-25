@@ -19,6 +19,7 @@ function addAccessories(c, d, fill, skin) {
     else if (H === 'headband') { hb(head, 0.6, 0.08, 0.56, 0.03, hc, 0, 0.46, 0); hb(head, 0.1, 0.1, 0.06, 0.03, hc, -0.3, 0.46, -0.25); }
     else if (H === 'hardhat') { hb(head, 0.62, 0.22, 0.58, 0.1, 0xf2c230, 0, 0.6, 0); hb(head, 0.66, 0.04, 0.72, 0.02, 0xf2c230, 0, 0.52, 0.04); hb(head, 0.08, 0.1, 0.5, 0.03, 0xf2c230, 0, 0.72, 0); }
     else if (H === 'santa') { hb(head, 0.62, 0.34, 0.58, 0.1, 0xd83a3a, 0, 0.64, -0.02); hb(head, 0.66, 0.1, 0.62, 0.04, 0xf2f0ea, 0, 0.5, 0); const p = ball(0.07, C(0xf2f0ea)); p.position.set(0.18, 0.86, -0.08); head.add(p); }
+    else if (H === 'pillow') { hb(head, 0.8, 0.17, 0.7, 0.08, hc, 0, 0.62, 0); for (const s of [-1, 1]) hb(head, 0.02, 0.62, 0.06, 0.008, 0xc8a878, s * 0.312, 0.25, 0.08); hb(head, 0.62, 0.02, 0.06, 0.008, 0xc8a878, 0, -0.065, 0.08); }
     else if (H === 'bowler') { hb(head, 0.7, 0.04, 0.64, 0.02, hc, 0, 0.56, 0); hb(head, 0.5, 0.24, 0.46, 0.12, hc, 0, 0.7, 0); }
     else if (H === 'beret') { const b = cyl(0.34, 0.3, 0.1, 20, C(hc)); b.position.set(0.04, 0.59, 0); b.rotation.z = 0.12; b.castShadow = true; head.add(b); hb(head, 0.04, 0.06, 0.04, 0.01, hc, 0.06, 0.66, 0); }
     else if (H === 'turban') { hb(head, 0.66, 0.3, 0.62, 0.14, 0xf0e0c0, 0, 0.58, 0); const j = ball(0.04, C(0xd83a3a)); j.position.set(0, 0.6, 0.32); head.add(j); }

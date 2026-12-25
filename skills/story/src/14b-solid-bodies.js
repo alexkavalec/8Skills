@@ -112,7 +112,7 @@ function solidify(c, touch, near) {
     solveArm(c, i, obst.concat(other), tgt, tg ? 1.5 : 0); c.arms[i].ar.updateMatrixWorld(true); }
 }
 // a wrist: food, drinks, letters and notes are kept level in front of the hand, whatever the forearm does; cases hang straight down
-const CARRY = new Set(['briefcase', 'suitcase', 'bag', 'bucket', 'toolbox']), LEVEL_EXTRA = new Set(['letter', 'banknote', 'ticket', 'envelope_stamp', 'candle', 'lantern']), TIP_IN = new Set(['pizza_slice', 'gold_fork']);
+const CARRY = new Set(['briefcase', 'suitcase', 'bag', 'bucket', 'toolbox']), LEVEL_EXTRA = new Set(['pumice_stone', 'letter', 'banknote', 'ticket', 'envelope_stamp', 'candle', 'lantern']), TIP_IN = new Set(['pizza_slice', 'gold_fork']);
 const isLevel = (k) => CARRY.has(k) || LEVEL_EXTRA.has(k) || !!ITEMS[k] && /food|drink/.test(ITEMS[k].cat);
 // a violin: the neck lies in the left hand, the body under the chin, and the right hand draws the bow over the strings
 function bowing(c, tch, t) { c.root.updateMatrixWorld(true); const S = c.S, q = c.root.getWorldQuaternion(new THREE.Quaternion()), o = c.arms[1].ar.getWorldPosition(new THREE.Vector3()).lerp(c.arms[0].ar.getWorldPosition(new THREE.Vector3()), 0.5), P = (x, y, z) => new THREE.Vector3(x, y, z).multiplyScalar(S).applyQuaternion(q).add(o);

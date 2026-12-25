@@ -215,6 +215,9 @@ D('misc', 'gold_bar', [['b', GOLD, [0.26, 0.08, 0.12], [0, 0.04, 0], { m: 'metal
 D('food', 'steak_plate', [['c', WHITE, [0.15, 0.1, 0.02], [0, 0.01, 0], { m: 'gloss' }], ['e', 0x7a3a22, [0.075, 0.02, 0.05], [0, 0.036, 0], { m: 'food' }], ['o', GREEN, [0.022], [0.09, 0.03, 0.02]], ['o', GREEN, [0.022], [0.085, 0.03, -0.03]], ['b', GOLD, [0.05, 0.004, 0.04], [0, 0.058, 0], { m: 'metal' }]]);
 D('misc', 'gold_fork', [['b', GOLD, [0.014, 0.16, 0.008], [0, 0, 0], { m: 'metal' }], ['b', GOLD, [0.045, 0.03, 0.008], [0, 0.09, 0], { m: 'metal' }], ...[-0.017, 0, 0.017].map((x) => ['b', GOLD, [0.008, 0.06, 0.008], [x, 0.13, 0], { m: 'metal' }])], { y: 0.02, z: 0.03 });
 D('misc', 'ice_block', [['b', 0xcfe8f6, [0.26, 0.2, 0.24], [0, 0.1, 0], { m: 'gloss' }], ['b', 0xe6f4fc, [0.17, 0.12, 0.16], [0.05, 0.2, -0.03], { m: 'gloss', r: [0, 0.5, 0] }]]);
+D('food', 'roman_loaf', [['c', 0xb8752e, [0.15, 0.17, 0.09], [0, 0.045, 0], { m: 'food' }], ['e', 0xd8a050, [0.13, 0.05, 0.13], [0, 0.09, 0], { m: 'food' }], ['b', 0x8a5220, [0.25, 0.012, 0.014], [0, 0.135, 0]], ['b', 0x8a5220, [0.014, 0.012, 0.25], [0, 0.135, 0]]]);
+D('drink', 'clay_cup', [['c', 0xb8683c, [0.07, 0.05, 0.12], [0, 0.06, 0]], ['c', 0x8a4a28, [0.055, 0.055, 0.01], [0, 0.118, 0]]]);
+D('misc', 'pumice_stone', [['o', 0xa8a09a, [0.085], [0, 0.07, 0], { m: 'matte' }], ['o', 0x8a827c, [0.06], [0.055, 0.08, 0.02], { m: 'matte' }], ['o', 0xb8b0a8, [0.055], [-0.05, 0.06, 0.03], { m: 'matte' }], ['o', 0x6a625c, [0.014], [0.01, 0.1, 0.075]], ['o', 0x6a625c, [0.012], [-0.04, 0.075, 0.08]]]);
 
 // ---- item builder: turns an ITEMS entry into a THREE.Group; materials by kind
 function itemMat(col, kind) {
@@ -401,6 +404,12 @@ P('ship_officer', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x171d33,
 P('lookout_1912', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0x232b3c, bottom: 0x1c212c, shoes: 0x101014, hat: 'beanie', hatColor: 0x2a3550, scarf: 0x8a3a30 });
 P('wireless_operator', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0xeee8da, bottom: 0x23262f, shoes: 0x101014, hat: 'headphones', body: 'vest', bodyColor: 0x23262f });
 P('emigrant_1912', { skin: SK.c, hair: HR.dbr, hairStyle: 'cap', top: 0x6a5a44, bottom: 0x3a342c, shoes: 0x1c1612, body: 'vest', bodyColor: 0x43382c });
+// ancient Rome, 1st century
+P('roman_man', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0xe8dcc0, bottom: 0xe8dcc0, shoes: 0x6a4226, style: 'dress', body: 'sash', bodyColor: 0xa8322a });
+P('roman_senator', { skin: SK.b, hair: HR.gry, hairStyle: 'short', top: 0xf2ece0, bottom: 0xf2ece0, shoes: 0x6a2a20, style: 'dress', hat: 'laurel', body: 'sash', bodyColor: 0x7a2a6a });
+P('roman_woman', { skin: SK.b, hair: HR.dbr, hairStyle: 'bun', top: 0x3f7a8a, bottom: 0x3f7a8a, shoes: 0x8a5a34, style: 'dress', body: 'sash', bodyColor: 0xe2b33c });
+P('roman_baker', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xc88a4a, bottom: 0xc88a4a, shoes: 0x5a3a24, style: 'dress', body: 'apron', faceGear: 'mustache', faceColor: 0x1c1410 });
+P('roman_boy', { skin: SK.c, hair: HR.brn, hairStyle: 'curly', top: 0xd86a3a, bottom: 0xd86a3a, shoes: 0x6a4226, style: 'dress', scale: 0.66 });
 
 // ---- character accessories (hats, face, body). Called from makeChar with the character's description.
 function addAccessories(c, d, fill, skin) {
@@ -423,6 +432,7 @@ function addAccessories(c, d, fill, skin) {
     else if (H === 'headband') { hb(head, 0.6, 0.08, 0.56, 0.03, hc, 0, 0.46, 0); hb(head, 0.1, 0.1, 0.06, 0.03, hc, -0.3, 0.46, -0.25); }
     else if (H === 'hardhat') { hb(head, 0.62, 0.22, 0.58, 0.1, 0xf2c230, 0, 0.6, 0); hb(head, 0.66, 0.04, 0.72, 0.02, 0xf2c230, 0, 0.52, 0.04); hb(head, 0.08, 0.1, 0.5, 0.03, 0xf2c230, 0, 0.72, 0); }
     else if (H === 'santa') { hb(head, 0.62, 0.34, 0.58, 0.1, 0xd83a3a, 0, 0.64, -0.02); hb(head, 0.66, 0.1, 0.62, 0.04, 0xf2f0ea, 0, 0.5, 0); const p = ball(0.07, C(0xf2f0ea)); p.position.set(0.18, 0.86, -0.08); head.add(p); }
+    else if (H === 'pillow') { hb(head, 0.8, 0.17, 0.7, 0.08, hc, 0, 0.62, 0); for (const s of [-1, 1]) hb(head, 0.02, 0.62, 0.06, 0.008, 0xc8a878, s * 0.312, 0.25, 0.08); hb(head, 0.62, 0.02, 0.06, 0.008, 0xc8a878, 0, -0.065, 0.08); }
     else if (H === 'bowler') { hb(head, 0.7, 0.04, 0.64, 0.02, hc, 0, 0.56, 0); hb(head, 0.5, 0.24, 0.46, 0.12, hc, 0, 0.7, 0); }
     else if (H === 'beret') { const b = cyl(0.34, 0.3, 0.1, 20, C(hc)); b.position.set(0.04, 0.59, 0); b.rotation.z = 0.12; b.castShadow = true; head.add(b); hb(head, 0.04, 0.06, 0.04, 0.01, hc, 0.06, 0.66, 0); }
     else if (H === 'turban') { hb(head, 0.66, 0.3, 0.62, 0.14, 0xf0e0c0, 0, 0.58, 0); const j = ball(0.04, C(0xd83a3a)); j.position.set(0, 0.6, 0.32); head.add(j); }

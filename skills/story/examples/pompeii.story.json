@@ -1,0 +1,3456 @@
+{
+ "title": "What if you woke up in Pompeii?",
+ "mood": "tense",
+ "res": 1,
+ "clouds": 0.25,
+ "dof": 0.005,
+ "out": "pompeii.mp4",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3116959,
+   "bottom": 3422796,
+   "style": "hoodie"
+  },
+  "youP": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3116959,
+   "bottom": 3422796,
+   "style": "hoodie",
+   "hat": "pillow",
+   "hatColor": 15260864
+  },
+  "felix": {
+   "preset": "roman_boy"
+  },
+  "felixP": {
+   "preset": "roman_boy",
+   "hat": "pillow",
+   "hatColor": 14198880
+  },
+  "baker": {
+   "preset": "roman_baker",
+   "scale": 0.92
+  },
+  "sen": {
+   "preset": "roman_senator",
+   "scale": 0.92
+  },
+  "m1": {
+   "preset": "roman_man",
+   "scale": 0.92
+  },
+  "m2": {
+   "preset": "roman_man",
+   "scale": 0.92,
+   "skin": 12615760,
+   "hair": 1840144,
+   "bodyColor": 4155978,
+   "faceGear": "beard",
+   "faceColor": 1840144
+  },
+  "m3": {
+   "preset": "roman_man",
+   "scale": 0.92,
+   "skin": 15251855,
+   "hair": 10132130,
+   "top": 12094042,
+   "bottom": 12094042,
+   "bodyColor": 6963750
+  },
+  "w1": {
+   "preset": "roman_woman",
+   "scale": 0.88
+  },
+  "w2": {
+   "preset": "roman_woman",
+   "scale": 0.88,
+   "top": 12079210,
+   "bottom": 12079210,
+   "hair": 6961950,
+   "bodyColor": 15920352
+  },
+  "w3": {
+   "preset": "roman_woman",
+   "scale": 0.87,
+   "skin": 12615760,
+   "hair": 1840144,
+   "top": 14198842,
+   "bottom": 14198842,
+   "bodyColor": 8006176
+  },
+  "mP": {
+   "preset": "roman_man",
+   "scale": 0.92,
+   "hat": "pillow",
+   "hatColor": 15259824
+  },
+  "wP": {
+   "preset": "roman_woman",
+   "scale": 0.88,
+   "hat": "pillow",
+   "hatColor": 13135962
+  },
+  "m2P": {
+   "preset": "roman_man",
+   "scale": 0.92,
+   "skin": 12615760,
+   "hair": 1840144,
+   "bodyColor": 4155978,
+   "faceGear": "beard",
+   "faceColor": 1840144,
+   "hat": "pillow",
+   "hatColor": 12103840
+  },
+  "w3P": {
+   "preset": "roman_woman",
+   "scale": 0.87,
+   "skin": 12615760,
+   "hair": 1840144,
+   "top": 14198842,
+   "bottom": 14198842,
+   "bodyColor": 8006176,
+   "hat": "pillow",
+   "hatColor": 15260864
+  },
+  "t1": {
+   "preset": "tourist",
+   "scale": 0.9
+  },
+  "t2": {
+   "preset": "tourist_guide",
+   "scale": 0.92
+  },
+  "t3": {
+   "skin": 15780264,
+   "hair": 9067050,
+   "hairStyle": "long",
+   "top": 15262420,
+   "bottom": 4876954,
+   "scale": 0.88
+  }
+ },
+ "shots": [
+  {
+   "set": "campania",
+   "era": "past",
+   "shadowR": 400,
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      120,
+      -2300,
+      -45
+     ],
+     "h": 620,
+     "r": 1700
+    }
+   ],
+   "noViewCheck": true,
+   "time": "5:35 AM",
+   "timeTo": "5:55 AM",
+   "dur": 4.1,
+   "title": {
+    "text": "What if you woke up in Pompeii?",
+    "hl": "Pompeii"
+   },
+   "text": "The year 79. The last day.",
+   "cam": {
+    "from": [
+     7,
+     3,
+     20
+    ],
+    "to": [
+     4,
+     10,
+     12
+    ],
+    "look": [
+     0,
+     14,
+     -200
+    ],
+    "lookTo": [
+     0,
+     6,
+     -200
+    ],
+    "fov": 50
+   },
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "villa",
+   "era": "past",
+   "time": "7:30 AM",
+   "dur": 3.0,
+   "text": "You wake up in a painted room.",
+   "cam": {
+    "from": [
+     2.0,
+     2.2,
+     1.0
+    ],
+    "to": [
+     1.4,
+     2.0,
+     0.3
+    ],
+    "look": [
+     -1.5,
+     0.95,
+     -2.8
+    ],
+    "lookTo": [
+     -1.5,
+     0.95,
+     -2.8
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "lie",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.6,
+       "pose": "lie",
+       "face": "surprise"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.98,
+      -2.32
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    }
+   ],
+   "time": "8:30 AM",
+   "dur": 3.5,
+   "text": "Outside, the city is wide awake.",
+   "cam": {
+    "from": [
+     1.7,
+     2.9,
+     14.5
+    ],
+    "to": [
+     1.3,
+     2.5,
+     12.2
+    ],
+    "look": [
+     -0.5,
+     2.6,
+     -6
+    ],
+    "lookTo": [
+     -0.5,
+     2.6,
+     -6
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "surprise",
+       "look": [
+        0.4,
+        1.6,
+        9.0
+       ]
+      }
+     ],
+     "rot": 5,
+     "at": [
+      0.3,
+      5.6
+     ]
+    },
+    {
+     "who": "w1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "happy"
+      }
+     ],
+     "path": [
+      [
+       -1.6,
+       -3.5
+      ],
+      [
+       -1.6,
+       0.2
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "m1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_proud",
+       "face": "smile"
+      }
+     ],
+     "path": [
+      [
+       1.7,
+       1.5
+      ],
+      [
+       1.7,
+       -2.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "sen",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "talk",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        -1.4,
+        1.4,
+        4.0
+       ]
+      }
+     ],
+     "rot": 40,
+     "at": [
+      -2.0,
+      2.6
+     ]
+    },
+    {
+     "who": "m3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "nod_slow",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        4.0
+       ]
+      }
+     ],
+     "rot": -30,
+     "at": [
+      -0.8,
+      2.9
+     ]
+    },
+    {
+     "who": "w2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "happy",
+       "hold": ""
+      }
+     ],
+     "rot": -20,
+     "at": [
+      2.6,
+      -1.2
+     ]
+    },
+    {
+     "who": "w3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "smile"
+      }
+     ],
+     "path": [
+      [
+       0.3,
+       -8.5
+      ],
+      [
+       0.3,
+       -5.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_jog",
+       "face": "happy"
+      }
+     ],
+     "path": [
+      [
+       -0.5,
+       -2.8
+      ],
+      [
+       -0.5,
+       1.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    }
+   ],
+   "time": "8:40 AM",
+   "dur": 2.9,
+   "text": "The bread is still warm.",
+   "cam": {
+    "from": [
+     1.3,
+     1.75,
+     0.9
+    ],
+    "to": [
+     1.6,
+     1.65,
+     0.3
+    ],
+    "look": [
+     3.15,
+     1.1,
+     -2.6
+    ],
+    "lookTo": [
+     3.15,
+     1.1,
+     -2.6
+    ],
+    "fov": 52
+   },
+   "items": [
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.9,
+      0.92,
+      -2.95
+     ]
+    },
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.9,
+      0.92,
+      -2.5
+     ]
+    },
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.9,
+      0.92,
+      -2.05
+     ]
+    },
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.74,
+      0.92,
+      -2.72
+     ]
+    },
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.74,
+      0.92,
+      -2.27
+     ]
+    },
+    {
+     "type": "roman_loaf",
+     "pos": [
+      3.74,
+      0.92,
+      -1.82
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "who": "baker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.9,
+        1.4,
+        0.0
+       ]
+      },
+      {
+       "t": 1.5,
+       "pose": "hands_on_hips",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        2.4,
+        1.2,
+        0.0
+       ]
+      }
+     ],
+     "rot": -20,
+     "at": [
+      2.75,
+      -3.2
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    }
+   ],
+   "time": "9:00 AM",
+   "dur": 3.3,
+   "text": "But you know this mountain.",
+   "stat": {
+    "label": "Until it erupts",
+    "value": "4 hours",
+    "sub": "and only you know"
+   },
+   "cam": {
+    "from": [
+     0.3,
+     1.45,
+     4.3
+    ],
+    "to": [
+     0.25,
+     1.5,
+     3.6
+    ],
+    "look": [
+     0.0,
+     1.85,
+     0.6
+    ],
+    "lookTo": [
+     0.0,
+     1.85,
+     0.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        1.2,
+        1.3,
+        3.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "shocked_freeze",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.6,
+        1.3,
+        3.0
+       ]
+      }
+     ],
+     "rot": 15,
+     "at": [
+      -0.25,
+      0.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    }
+   ],
+   "time": "10:00 AM",
+   "dur": 3.2,
+   "text": "The ground shakes. Nobody cares.",
+   "cam": {
+    "from": [
+     0.7,
+     1.75,
+     10.0
+    ],
+    "to": [
+     0.8,
+     1.65,
+     9.2
+    ],
+    "look": [
+     1.45,
+     1.05,
+     4.0
+    ],
+    "lookTo": [
+     1.45,
+     1.05,
+     4.0
+    ],
+    "fov": 54,
+    "sway": 2.5
+   },
+   "items": [
+    {
+     "type": "clay_cup",
+     "pos": [
+      3.9,
+      0.92,
+      4.4
+     ]
+    },
+    {
+     "type": "clay_cup",
+     "pos": [
+      3.9,
+      0.92,
+      4.1
+     ]
+    },
+    {
+     "type": "clay_cup",
+     "pos": [
+      2.95,
+      0,
+      4.75
+     ],
+     "phases": [
+      {
+       "t": 0.9,
+       "dur": 0.5,
+       "fall": {
+        "from": [
+         3.3,
+         0.92,
+         4.75
+        ],
+        "to": [
+         2.95,
+         0,
+         4.75
+        ]
+       },
+       "bounce": 0,
+       "show": true
+      }
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "who": "m2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shrug",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        1.2,
+        1.3,
+        6.4
+       ]
+      }
+     ],
+     "rot": -15,
+     "at": [
+      2.55,
+      3.1
+     ]
+    },
+    {
+     "who": "w1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.2,
+        1.2,
+        6.0
+       ]
+      }
+     ],
+     "rot": 10,
+     "at": [
+      0.9,
+      3.0
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "recoil",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        2.4,
+        0.6,
+        5.2
+       ]
+      }
+     ],
+     "rot": 50,
+     "at": [
+      -0.2,
+      4.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "boom",
+     "gain": -8
+    },
+    {
+     "t": 1.4,
+     "name": "thud",
+     "gain": -5
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    }
+   ],
+   "time": "10:30 AM",
+   "dur": 3.2,
+   "text": "You tell them to run. They laugh.",
+   "cam": {
+    "from": [
+     0.8,
+     1.8,
+     8.6
+    ],
+    "to": [
+     0.5,
+     2.3,
+     9.8
+    ],
+    "look": [
+     0,
+     1.4,
+     1.0
+    ],
+    "lookTo": [
+     0,
+     1.8,
+     0.4
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "plead",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.6,
+        1.4,
+        5.5
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "sad_head_down",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "who": "m1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 19,
+     "phase": 0.0,
+     "at": [
+      -1.9,
+      0.0
+     ]
+    },
+    {
+     "who": "w3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 8,
+     "phase": 0.8,
+     "at": [
+      -0.8,
+      -1.0
+     ]
+    },
+    {
+     "who": "sen",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -4,
+     "phase": 1.6,
+     "at": [
+      0.4,
+      -0.6
+     ]
+    },
+    {
+     "who": "m2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -16,
+     "phase": 2.4000000000000004,
+     "at": [
+      1.6,
+      0.0
+     ]
+    },
+    {
+     "who": "w1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -25,
+     "phase": 3.2,
+     "at": [
+      2.5,
+      -1.1
+     ]
+    },
+    {
+     "who": "m3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": 24,
+     "phase": 4.0,
+     "at": [
+      -2.4,
+      -1.4
+     ]
+    },
+    {
+     "who": "baker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        2.6
+       ]
+      }
+     ],
+     "rot": -14,
+     "phase": 4.800000000000001,
+     "at": [
+      1.4,
+      -2.0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500
+    },
+    {
+     "type": "graffiti",
+     "at": [
+      -4.27,
+      0.6,
+      1.35
+     ],
+     "rot": 90,
+     "w": 1.5
+    }
+   ],
+   "time": "11:00 AM",
+   "dur": 3.3,
+   "text": "Only Felix stops drawing and listens.",
+   "cam": {
+    "from": [
+     -0.3,
+     1.5,
+     4.9
+    ],
+    "to": [
+     -0.6,
+     1.4,
+     4.2
+    ],
+    "look": [
+     -2.95,
+     0.95,
+     0.55
+    ],
+    "lookTo": [
+     -2.95,
+     0.95,
+     0.55
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "write",
+       "face": "neutral",
+       "hold": ""
+      },
+      {
+       "t": 1.2,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.0,
+        2.2
+       ]
+      }
+     ],
+     "rot": -35,
+     "at": [
+      -3.45,
+      1.15
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "kneel",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -2.4,
+        0.9,
+        1.8
+       ]
+      }
+     ],
+     "rot": -10,
+     "at": [
+      -2.35,
+      -0.05
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.4,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "erupt": 1,
+     "look": "green",
+     "grow": [
+      0.0,
+      0.62
+     ],
+     "t0": 0.5,
+     "over": 3.2,
+     "height": 1500
+    }
+   ],
+   "time": "1:00 PM",
+   "dur": 3.7,
+   "text": "At one o'clock, the mountain explodes.",
+   "clock": true,
+   "cam": {
+    "from": [
+     1.0,
+     1.5,
+     13
+    ],
+    "to": [
+     0.8,
+     1.7,
+     11.6
+    ],
+    "look": [
+     -0.5,
+     4.2,
+     -6
+    ],
+    "lookTo": [
+     -0.6,
+     7.4,
+     -6
+    ],
+    "fov": 58
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -0.8,
+        3.0,
+        -8
+       ]
+      },
+      {
+       "t": 0.7,
+       "pose": "recoil",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -0.8,
+        4,
+        -8
+       ]
+      }
+     ],
+     "rot": 170,
+     "at": [
+      1.2,
+      6.0
+     ]
+    },
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -0.8,
+        3.0,
+        -8
+       ]
+      },
+      {
+       "t": 0.7,
+       "pose": "terrified",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -0.8,
+        4.0,
+        -8
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.0,
+      6.2
+     ]
+    },
+    {
+     "who": "w1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy"
+      },
+      {
+       "t": 0.7,
+       "pose": "terrified",
+       "face": "surprise"
+      }
+     ],
+     "rot": 175,
+     "at": [
+      -2.0,
+      0.5
+     ]
+    },
+    {
+     "who": "m2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "neutral",
+       "hold": "",
+       "look": [
+        0,
+        3,
+        -9
+       ]
+      },
+      {
+       "t": 0.7,
+       "pose": "awe",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        0,
+        5,
+        -9
+       ]
+      }
+     ],
+     "rot": 185,
+     "at": [
+      2.4,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "boom",
+     "gain": 0
+    },
+    {
+     "t": 0.6,
+     "name": "impact",
+     "gain": -3
+    },
+    {
+     "t": 2.0,
+     "name": "boom",
+     "gain": -6
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "campania",
+   "era": "past",
+   "shadowR": 400,
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      120,
+      -2300,
+      -45
+     ],
+     "h": 620,
+     "r": 1700,
+     "erupt": 1,
+     "look": "green",
+     "grow": [
+      0.6,
+      1.0
+     ],
+     "over": 3.6
+    }
+   ],
+   "noViewCheck": true,
+   "time": "1:20 PM",
+   "dur": 3.4,
+   "text": "The cloud climbs thirty kilometers.",
+   "stat": {
+    "label": "Height of the cloud",
+    "value": "30 km",
+    "sub": "three times higher than a jet"
+   },
+   "cam": {
+    "from": [
+     5,
+     3,
+     17
+    ],
+    "to": [
+     6,
+     5,
+     22
+    ],
+    "look": [
+     20,
+     80,
+     -300
+    ],
+    "lookTo": [
+     20,
+     104,
+     -300
+    ],
+    "fov": 62
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "boom",
+     "gain": -5
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "erupt": 1,
+     "look": "green",
+     "grow": [
+      1,
+      1
+     ]
+    }
+   ],
+   "time": "1:40 PM",
+   "dur": 3.3,
+   "text": "Day turns into night.",
+   "gloom": [
+    0.1,
+    0.95
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.3,
+     6.4
+    ],
+    "to": [
+     0.2,
+     1.2,
+     5.4
+    ],
+    "look": [
+     0,
+     2.1,
+     0.6
+    ],
+    "lookTo": [
+     0,
+     2.1,
+     0.6
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "m1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "awe",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -0.57,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": 15,
+     "phase": 0,
+     "at": [
+      -1.9,
+      1.0
+     ]
+    },
+    {
+     "who": "w2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.27,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": -7,
+     "phase": 1,
+     "at": [
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "who": "sen",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        0.69,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": -18,
+     "phase": 2,
+     "at": [
+      2.3,
+      1.4
+     ]
+    },
+    {
+     "who": "w3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "awe",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -0.18,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": 5,
+     "phase": 3,
+     "at": [
+      -0.6,
+      -0.6
+     ]
+    },
+    {
+     "who": "baker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        0.57,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": -15,
+     "phase": 4,
+     "at": [
+      1.9,
+      -1.6
+     ]
+    },
+    {
+     "who": "m3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -0.69,
+        3.2,
+        7.0
+       ]
+      }
+     ],
+     "rot": 18,
+     "phase": 5,
+     "at": [
+      -2.3,
+      -1.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "boom",
+     "gain": -7
+    },
+    {
+     "t": 2.2,
+     "name": "riser",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "erupt": 1,
+     "look": "ash"
+    },
+    {
+     "type": "pumice",
+     "at": [
+      0,
+      3
+     ],
+     "n": 620,
+     "w": 9,
+     "d": 18
+    }
+   ],
+   "variant": "ash",
+   "time": "2:00 PM",
+   "dur": 3.3,
+   "text": "Then stones fall from the sky.",
+   "gloom": [
+    0.9,
+    0.9
+   ],
+   "cam": {
+    "from": [
+     -1.4,
+     1.5,
+     10.5
+    ],
+    "to": [
+     -1.1,
+     1.6,
+     9.2
+    ],
+    "look": [
+     0.2,
+     1.9,
+     0
+    ],
+    "lookTo": [
+     0.2,
+     1.9,
+     0
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "w1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_flee",
+       "face": "surprise"
+      }
+     ],
+     "path": [
+      [
+       -1.0,
+       -3.0
+      ],
+      [
+       -1.7,
+       4.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "m1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_flee",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       1.6,
+       -1.5
+      ],
+      [
+       2.0,
+       5.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "m3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "scared_cower",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 10,
+     "at": [
+      0.4,
+      1.6
+     ]
+    },
+    {
+     "who": "w2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_flee",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       0.6,
+       -9.0
+      ],
+      [
+       0.5,
+       -2.2
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 0.55,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 0.7,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.05,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.3,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.45,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.8,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 2.1,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 2.3,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 2.6,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 0.2,
+     "name": "boom",
+     "gain": -9
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "erupt": 1,
+     "look": "ash"
+    },
+    {
+     "type": "pumice",
+     "at": [
+      0,
+      1
+     ],
+     "n": 520,
+     "w": 7,
+     "d": 12
+    }
+   ],
+   "variant": "ash",
+   "time": "3:00 PM",
+   "dur": 3.1,
+   "text": "People tie pillows to their heads.",
+   "gloom": [
+    0.85,
+    0.85
+   ],
+   "cam": {
+    "from": [
+     0.2,
+     1.6,
+     4.3
+    ],
+    "to": [
+     0.15,
+     1.55,
+     3.7
+    ],
+    "look": [
+     0,
+     1.3,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.3,
+     0
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "mP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "nervous",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -0.3,
+        1.5,
+        3.0
+       ]
+      }
+     ],
+     "rot": 10,
+     "at": [
+      -0.62,
+      0.1
+     ]
+    },
+    {
+     "who": "wP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shiver",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        0.4,
+        1.3,
+        3.0
+       ]
+      }
+     ],
+     "rot": -10,
+     "at": [
+      0.62,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 0.9,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.2,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 1.7,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 2.2,
+     "name": "tick",
+     "gain": -8
+    },
+    {
+     "t": 2.5,
+     "name": "tick",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "villa",
+   "variant": "bakery",
+   "era": "past",
+   "time": "7:40 PM",
+   "dur": 2.9,
+   "text": "Felix hides in the bakery.",
+   "cam": {
+    "from": [
+     1.0,
+     1.75,
+     3.6
+    ],
+    "to": [
+     0.8,
+     1.6,
+     2.8
+    ],
+    "look": [
+     -0.2,
+     0.85,
+     -1.8
+    ],
+    "lookTo": [
+     -0.2,
+     0.85,
+     -1.8
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "scared_cower",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.5,
+        0.9,
+        1.4
+       ]
+      }
+     ],
+     "rot": 10,
+     "at": [
+      -0.35,
+      -2.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "boom",
+     "gain": -9
+    },
+    {
+     "t": 1.9,
+     "name": "thud",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "villa",
+   "variant": "bakery",
+   "era": "past",
+   "time": "7:40 PM",
+   "dur": 3.3,
+   "text": "You tell him the truth. Staying means dying.",
+   "cam": {
+    "from": [
+     0.5,
+     1.2,
+     1.9
+    ],
+    "to": [
+     0.35,
+     1.15,
+     1.35
+    ],
+    "look": [
+     -0.12,
+     0.85,
+     -1.7
+    ],
+    "lookTo": [
+     -0.12,
+     0.85,
+     -1.7
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.2,
+        1.0,
+        -0.2
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "nod_slow",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        0.2,
+        1.0,
+        -0.2
+       ]
+      }
+     ],
+     "rot": 35,
+     "at": [
+      -0.75,
+      -1.8
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "kneel",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        0.0,
+        0.9,
+        -0.2
+       ]
+      }
+     ],
+     "rot": -40,
+     "at": [
+      0.5,
+      -1.75
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "erupt": 1,
+     "look": "ash"
+    },
+    {
+     "type": "pumice",
+     "at": [
+      0,
+      34
+     ],
+     "n": 620,
+     "w": 9,
+     "d": 16
+    }
+   ],
+   "variant": "ash",
+   "time": "5:00 PM",
+   "dur": 3.3,
+   "text": "So you run for the sea gate.",
+   "gloom": [
+    0.85,
+    0.85
+   ],
+   "cam": {
+    "from": [
+     0.9,
+     1.7,
+     39.5
+    ],
+    "to": [
+     0.7,
+     1.6,
+     43.0
+    ],
+    "look": [
+     0,
+     2.3,
+     28
+    ],
+    "lookTo": [
+     0,
+     1.9,
+     32
+    ],
+    "fov": 56,
+    "linear": true
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "youP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_jog",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       0.5,
+       29.0
+      ],
+      [
+       0.5,
+       36.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "felixP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_sprint",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       -0.55,
+       29.0
+      ],
+      [
+       -0.55,
+       36.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "w3P",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_flee",
+       "face": "surprise"
+      }
+     ],
+     "path": [
+      [
+       1.5,
+       25.6
+      ],
+      [
+       1.5,
+       32.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "m2P",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "run_flee",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       -1.6,
+       24.8
+      ],
+      [
+       -1.6,
+       32.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "boom",
+     "gain": -5
+    },
+    {
+     "t": 1.8,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "campania",
+   "era": "past",
+   "shadowR": 26,
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      120,
+      -2300,
+      -45
+     ],
+     "h": 620,
+     "r": 1700,
+     "erupt": 1,
+     "look": "ash"
+    },
+    {
+     "type": "pumice",
+     "at": [
+      0,
+      0
+     ],
+     "n": 420,
+     "w": 12,
+     "d": 20
+    }
+   ],
+   "noViewCheck": true,
+   "variant": "ash",
+   "time": "11:30 PM",
+   "dur": 3.5,
+   "text": "You walk all night without stopping.",
+   "gloom": [
+    0.88,
+    0.88
+   ],
+   "cam": {
+    "from": [
+     2.6,
+     2.5,
+     6.8
+    ],
+    "to": [
+     2.8,
+     2.9,
+     10.0
+    ],
+    "look": [
+     0.35,
+     1.35,
+     0.2
+    ],
+    "lookTo": [
+     0.35,
+     1.45,
+     2.2
+    ],
+    "fov": 54,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "youP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       0.45,
+       -0.6
+      ],
+      [
+       0.45,
+       2.4
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "felixP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "sleepy",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       -0.4,
+       -0.7
+      ],
+      [
+       -0.4,
+       2.3
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "wP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       0.75,
+       -2.6
+      ],
+      [
+       0.75,
+       0.3999999999999999
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "mP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "worry",
+       "hold": "torch"
+      }
+     ],
+     "path": [
+      [
+       -0.75,
+       -2.9
+      ],
+      [
+       -0.75,
+       0.10000000000000009
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "w3P",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       0.6,
+       -4.8
+      ],
+      [
+       0.6,
+       -1.8000000000000003
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "m2P",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "sleepy",
+       "hold": "torch"
+      }
+     ],
+     "path": [
+      [
+       -0.6,
+       -5.1
+      ],
+      [
+       -0.6,
+       -2.1
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "m3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       0.7,
+       -7.0
+      ],
+      [
+       0.7,
+       -4.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "w2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "path": [
+      [
+       -0.65,
+       -7.3999999999999995
+      ],
+      [
+       -0.65,
+       -4.4
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "baker",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "serious",
+       "hold": "torch"
+      }
+     ],
+     "path": [
+      [
+       0.5,
+       -9.2
+      ],
+      [
+       0.5,
+       -6.199999999999999
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "campania",
+   "era": "past",
+   "shadowR": 400,
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      120,
+      -2300,
+      -45
+     ],
+     "h": 620,
+     "r": 1700,
+     "erupt": 1,
+     "look": "ash"
+    },
+    {
+     "type": "surge",
+     "at": [
+      100,
+      -1500,
+      -45
+     ],
+     "to": [
+      0,
+      -290
+     ],
+     "t0": 0.0,
+     "over": 4.4,
+     "w": 300,
+     "h": 50,
+     "y0": 60
+    }
+   ],
+   "noViewCheck": true,
+   "variant": "ash",
+   "time": "6:50 AM",
+   "dur": 3.7,
+   "text": "At sunrise, the last cloud comes down.",
+   "gloom": [
+    0.45,
+    0.4
+   ],
+   "cam": {
+    "from": [
+     1.0,
+     2.5,
+     8.5
+    ],
+    "to": [
+     0.8,
+     2.8,
+     9.6
+    ],
+    "look": [
+     0,
+     -1.6,
+     -30
+    ],
+    "lookTo": [
+     0,
+     -1.6,
+     -30
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "youP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        0,
+        0,
+        -40
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.6,
+      2.0
+     ]
+    },
+    {
+     "who": "felixP",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        0,
+        0,
+        -40
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.5,
+      2.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "boom",
+     "gain": -2
+    },
+    {
+     "t": 1.6,
+     "name": "riser",
+     "gain": -8
+    },
+    {
+     "t": 2.8,
+     "name": "impact",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "campania",
+   "era": "gone",
+   "shadowR": 26,
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      120,
+      -2300,
+      -45
+     ],
+     "h": 620,
+     "r": 1700,
+     "look": "ash"
+    }
+   ],
+   "noViewCheck": true,
+   "variant": "ash",
+   "time": "7:30 AM",
+   "dur": 3.3,
+   "text": "The city is gone. Felix is not.",
+   "gloom": [
+    0.3,
+    0.22
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.45,
+     5.7
+    ],
+    "to": [
+     0.3,
+     1.4,
+     4.95
+    ],
+    "look": [
+     0.05,
+     1.05,
+     1.6
+    ],
+    "lookTo": [
+     0.05,
+     1.05,
+     1.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        0.0,
+        0.8,
+        3.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        0.0,
+        0.8,
+        3.0
+       ]
+      }
+     ],
+     "rot": -15,
+     "at": [
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "who": "felix",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sad_head_down",
+       "face": "sad",
+       "hold": ""
+      },
+      {
+       "t": 1.7,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        0.5,
+        1.4,
+        3.4
+       ]
+      }
+     ],
+     "rot": 15,
+     "at": [
+      -0.5,
+      1.7
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.7,
+     "name": "chime",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:00 AM",
+   "dur": 2.8,
+   "text": "Then you wake up at home.",
+   "cam": {
+    "from": [
+     1.9,
+     2.2,
+     0.9
+    ],
+    "to": [
+     1.3,
+     2.0,
+     0.2
+    ],
+    "look": [
+     -1.75,
+     0.6,
+     -2.55
+    ],
+    "lookTo": [
+     -1.75,
+     0.6,
+     -2.55
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "lie",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.3,
+       "pose": "lie",
+       "face": "surprise"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.98,
+      -2.32
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:02 AM",
+   "dur": 3.1,
+   "text": "There is a gray stone in your hand.",
+   "cam": {
+    "from": [
+     -0.7,
+     1.4,
+     1.5
+    ],
+    "to": [
+     -0.9,
+     1.35,
+     1.0
+    ],
+    "look": [
+     -1.45,
+     0.95,
+     -1.6
+    ],
+    "lookTo": [
+     -1.45,
+     0.95,
+     -1.6
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "surprise",
+       "hold": "pumice_stone",
+       "look": [
+        -1.25,
+        0.85,
+        -0.7
+       ],
+       "touch": [
+        {
+         "hand": 1,
+         "at": [
+          -1.3,
+          0.8,
+          -1.02
+         ]
+        }
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "sparkle",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "look": "today"
+    }
+   ],
+   "time": "10:30 AM",
+   "dur": 3.3,
+   "text": "So you go back to Pompeii.",
+   "cam": {
+    "from": [
+     2.0,
+     3.4,
+     15.0
+    ],
+    "to": [
+     1.6,
+     2.7,
+     12.4
+    ],
+    "look": [
+     -0.5,
+     2.5,
+     -6
+    ],
+    "lookTo": [
+     -0.5,
+     2.5,
+     -6
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       0.6,
+       8.6
+      ],
+      [
+       0.4,
+       5.4
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
+    },
+    {
+     "who": "t2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "point_left",
+       "face": "happy",
+       "hold": ""
+      }
+     ],
+     "rot": -30,
+     "at": [
+      2.0,
+      -1.0
+     ]
+    },
+    {
+     "who": "t1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "smile",
+       "hold": ""
+      }
+     ],
+     "rot": 30,
+     "at": [
+      0.8,
+      -2.4
+     ]
+    },
+    {
+     "who": "t3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        2.0,
+        1.5,
+        0
+       ]
+      }
+     ],
+     "rot": 40,
+     "at": [
+      -0.7,
+      -0.8
+     ]
+    }
+   ],
+   "variant": "ruins",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "look": "today"
+    },
+    {
+     "type": "graffiti",
+     "at": [
+      -4.27,
+      0.6,
+      1.5
+     ],
+     "rot": 90,
+     "w": 2.0,
+     "kind": "friend"
+    }
+   ],
+   "time": "10:40 AM",
+   "dur": 3.1,
+   "text": "On one wall, someone drew you.",
+   "cam": {
+    "from": [
+     0.9,
+     1.7,
+     3.9
+    ],
+    "to": [
+     0.55,
+     1.65,
+     3.6
+    ],
+    "look": [
+     -4.0,
+     1.4,
+     -0.35
+    ],
+    "lookTo": [
+     -4.0,
+     1.4,
+     -0.35
+    ],
+    "fov": 62
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shocked_freeze",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        -4.2,
+        1.5,
+        0.5
+       ]
+      }
+     ],
+     "rot": -25,
+     "at": [
+      -3.0,
+      -1.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "variant": "ruins",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "look": "today"
+    },
+    {
+     "type": "graffiti",
+     "at": [
+      -4.27,
+      0.6,
+      1.5
+     ],
+     "rot": 90,
+     "w": 2.0,
+     "kind": "friend"
+    }
+   ],
+   "time": "10:41 AM",
+   "dur": 3.3,
+   "text": "Below, he wrote: \"Felix lives.\"",
+   "cam": {
+    "from": [
+     -0.9,
+     1.5,
+     1.1
+    ],
+    "to": [
+     -1.35,
+     1.42,
+     0.95
+    ],
+    "look": [
+     -4.25,
+     1.4,
+     0.6
+    ],
+    "lookTo": [
+     -4.25,
+     1.4,
+     0.6
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "chime",
+     "gain": -6
+    },
+    {
+     "t": 1.6,
+     "name": "sparkle",
+     "gain": -12
+    }
+   ],
+   "variant": "ruins",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "look": "today"
+    },
+    {
+     "type": "graffiti",
+     "at": [
+      -4.27,
+      0.6,
+      1.5
+     ],
+     "rot": 90,
+     "w": 2.0,
+     "kind": "friend"
+    }
+   ],
+   "dur": 3.1,
+   "cam": {
+    "from": [
+     -0.7,
+     1.55,
+     3.4
+    ],
+    "to": [
+     -0.1,
+     2.0,
+     5.6
+    ],
+    "look": [
+     -2.7,
+     1.3,
+     -0.4
+    ],
+    "lookTo": [
+     -2.2,
+     1.6,
+     -0.9
+    ],
+    "fov": 52,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hand_on_heart",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -1.9,
+        1.3,
+        2.6
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -2.4,
+      -0.5
+     ]
+    }
+   ],
+   "time": "6:15 PM",
+   "noViewCheck": true,
+   "variant": "ruins",
+   "text": "Who would you have saved?",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "pompeii",
+   "era": "past",
+   "props": [
+    {
+     "type": "volcano",
+     "at": [
+      -60,
+      -1900,
+      0
+     ],
+     "h": 560,
+     "r": 1500,
+     "look": "today"
+    },
+    {
+     "type": "graffiti",
+     "at": [
+      -4.27,
+      0.6,
+      1.5
+     ],
+     "rot": 90,
+     "w": 2.0,
+     "kind": "friend"
+    }
+   ],
+   "dur": 2.9,
+   "cam": {
+    "from": [
+     -0.1,
+     2.0,
+     5.6
+    ],
+    "to": [
+     0.9,
+     3.8,
+     10.4
+    ],
+    "look": [
+     -2.2,
+     1.6,
+     -0.9
+    ],
+    "lookTo": [
+     -1.2,
+     3.0,
+     -3.0
+    ],
+    "fov": 52,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hand_on_heart",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        -1.9,
+        1.3,
+        2.6
+       ]
+      }
+     ],
+     "rot": 20,
+     "at": [
+      -2.4,
+      -0.5
+     ]
+    }
+   ],
+   "time": "6:15 PM",
+   "noViewCheck": true,
+   "variant": "ruins",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  }
+ ]
+}

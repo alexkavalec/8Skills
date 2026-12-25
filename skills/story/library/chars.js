@@ -156,3 +156,9 @@ P('ship_officer', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x171d33,
 P('lookout_1912', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0x232b3c, bottom: 0x1c212c, shoes: 0x101014, hat: 'beanie', hatColor: 0x2a3550, scarf: 0x8a3a30 });
 P('wireless_operator', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0xeee8da, bottom: 0x23262f, shoes: 0x101014, hat: 'headphones', body: 'vest', bodyColor: 0x23262f });
 P('emigrant_1912', { skin: SK.c, hair: HR.dbr, hairStyle: 'cap', top: 0x6a5a44, bottom: 0x3a342c, shoes: 0x1c1612, body: 'vest', bodyColor: 0x43382c });
+// ancient Rome, 1st century
+P('roman_man', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0xe8dcc0, bottom: 0xe8dcc0, shoes: 0x6a4226, style: 'dress', body: 'sash', bodyColor: 0xa8322a });
+P('roman_senator', { skin: SK.b, hair: HR.gry, hairStyle: 'short', top: 0xf2ece0, bottom: 0xf2ece0, shoes: 0x6a2a20, style: 'dress', hat: 'laurel', body: 'sash', bodyColor: 0x7a2a6a });
+P('roman_woman', { skin: SK.b, hair: HR.dbr, hairStyle: 'bun', top: 0x3f7a8a, bottom: 0x3f7a8a, shoes: 0x8a5a34, style: 'dress', body: 'sash', bodyColor: 0xe2b33c });
+P('roman_baker', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xc88a4a, bottom: 0xc88a4a, shoes: 0x5a3a24, style: 'dress', body: 'apron', faceGear: 'mustache', faceColor: 0x1c1410 });
+P('roman_boy', { skin: SK.c, hair: HR.brn, hairStyle: 'curly', top: 0xd86a3a, bottom: 0xd86a3a, shoes: 0x6a4226, style: 'dress', scale: 0.66 });

@@ -72,15 +72,18 @@ const night = { v: 0 };                                   // 0 day .. 1 night, r
 const glowMats = { windows: [], lamps: [], neon: [] };    // materials whose emissive follows the night
 const sunDirW = new THREE.Vector3(0, 1, 0);
 const INDOOR = new Set(['mansion', 'cabin']);
+// the darkness under an ash cloud, mixed in by a shot's gloom: [from, to]
+const GLOOM = { top: new THREE.Color(0x0e0a0a), hor: new THREE.Color(0x4a261c), sun: new THREE.Color(0xff9a6a), hemiS: new THREE.Color(0x8a7068), hemiG: new THREE.Color(0x40302a), fog: new THREE.Color(0x2e201c) };
 function applyTod(h, focus) {
-  const T = todAt(h); night.v = T.night; FXU.night.value = T.night;
+  const T = todAt(h); if (curGloom > 0) { const k = Math.min(1, curGloom * 1.12), A = GLOOM; for (const n of ['top', 'hor', 'sun', 'hemiS', 'hemiG', 'fog']) T[n].lerp(A[n], k); T.sunInt = lerp(T.sunInt, 0.5, k); T.hemiInt = lerp(T.hemiInt, 0.85, k); T.night = lerp(T.night, 0.92, k); } sky.material.uniforms.cover.value = lerp(SPEC.clouds ?? 0.55, -0.5, curGloom);
+  night.v = T.night; FXU.night.value = T.night;
   sky.material.uniforms.top.value.copy(T.top); sky.material.uniforms.hor.value.copy(T.hor);
   scene.fog.color.copy(T.fog); scene.fog.near = lerp(50, 30, T.night); scene.fog.far = lerp(170, 120, T.night);
   hemi.color.copy(T.hemiS); hemi.groundColor.copy(T.hemiG); hemi.intensity = T.hemiInt * (SPEC.light || 1) * 0.62;
   const dayT = clamp((h - 6) / 13, 0, 1), el = Math.sin(dayT * Math.PI);
   const moon = T.night > .6;
   const ang = (moon ? ((h + 12) % 24 - 6) / 13 : (h - 6) / 13) * Math.PI;
-  const dir = new THREE.Vector3(Math.cos(ang) * 0.9, Math.max(0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || curSetName === 'deck' || curSetName === 'nest' ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
+  const dir = new THREE.Vector3(Math.cos(ang) * 0.9, Math.max(0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || ['deck', 'nest', 'pompeii', 'campania'].includes(curSetName) ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
   sun.color.copy(T.sun); sun.intensity = T.sunInt * (SPEC.light || 1); sunDirW.copy(dir);
   updateEnv(T, dir); scene.environmentIntensity = (SPEC.gi ?? 1) * 0.62 * (1 - T.night * 0.35);
   bounce.color.copy(T.hemiG).lerp(T.sun, 0.35); bounce.intensity = (SPEC.gi ?? 1) * 0.3 * T.sunInt * (1 - T.night); bounce.target.position.copy(focus); bounce.position.copy(focus).add(new THREE.Vector3(0.2, -10, 0.4));
@@ -92,7 +95,7 @@ function applyTod(h, focus) {
   if (INDOOR.has(curSetName)) {                           // indoors the light is the chandeliers' warm white at every hour, with a little daylight through the windows
     const dl = 1 - T.night, ev = clamp((h - 16) / 3, 0, 1); hemi.color.set(0xfff1dc); hemi.groundColor.set(0x9c8674); hemi.intensity = 0.85; scene.environmentIntensity = 0.32; sun.color.copy(T.sun).lerp(new THREE.Color(0xfff0d8), 0.35 + 0.6 * ev); sun.intensity = lerp(0.9, 1.15 * dl + 0.35, 1 - ev); bounce.intensity = 0.1; FXU.sunC.value.set(0xfff0dc).multiplyScalar(0.35); FXU.rimC.value.set(0xffe6c4); fogPass.uniforms.dens.value *= 0.25; scene.fog.color.set(0x5a4a40); }
   else if (curSetName === 'estate') { sun.intensity *= 0.78; hemi.intensity *= 0.8; fogPass.uniforms.dens.value *= lerp(0.6, 0.35, T.night); }
-  stars.material.opacity = clamp((T.night - .3) * 1.4, 0, 1);
+  stars.material.opacity = clamp((T.night - .3) * 1.4, 0, 1) * (1 - curGloom);
   for (const m of glowMats.windows) m.emissiveIntensity = lerp(0.04, 1.3, T.night);
   for (const m of glowMats.lamps) m.emissiveIntensity = lerp(0.1, 4.0, T.night);
   for (const m of glowMats.neon) m.emissiveIntensity = lerp(1.1, 3.2, T.night);
