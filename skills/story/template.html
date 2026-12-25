@@ -909,17 +909,19 @@ function makeKey(sc = 1) {
 function door(p, x, z, ry, d = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
   const wood = mat(d.color || 0x6a3b24, { roughness: 0.6 }), trim = mat(0xd9d2c4, { roughness: 0.7 });
-  const W = 1.1, H = 2.2, openK = Math.max(0, Math.min(1, d.open || 0));
+  const W = 1.1, H = 2.2;
   put(g, rb(0.14, H + 0.14, 0.34, 0.03, trim), -W / 2 - 0.07, H / 2, 0); put(g, rb(0.14, H + 0.14, 0.34, 0.03, trim), W / 2 + 0.07, H / 2, 0); put(g, rb(W + 0.28, 0.14, 0.34, 0.03, trim), 0, H + 0.07, 0);
   put(g, rb(W + 0.5, 0.08, 0.6, 0.02, trim), 0, 0.04, 0.12);
-  const lc = new THREE.Color(d.glow || 0xffd9a0), lm = new THREE.MeshBasicMaterial({ color: lc, toneMapped: false }); lm.color.multiplyScalar(d.glowK ?? 1.6);
-  const lightPlane = new THREE.Mesh(new THREE.PlaneGeometry(W, H), lm); lightPlane.position.set(0, H / 2, -0.05); lightPlane.visible = openK > 0.02; g.add(lightPlane);
-  if (openK > 0.02) { const spill = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.8, 3.4), new THREE.MeshBasicMaterial({ color: lc, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.02, 1.7); g.add(spill); }
-  const hinge = new THREE.Group(); hinge.position.set(-W / 2, 0, 0.08); hinge.rotation.y = -openK * 1.75; g.add(hinge);
+  const lc = new THREE.Color(d.glow || 0xffd9a0), lm = new THREE.MeshBasicMaterial({ color: lc.clone().multiplyScalar(d.glowK ?? 1.6), toneMapped: false });
+  const lightPlane = new THREE.Mesh(new THREE.PlaneGeometry(W, H), lm); lightPlane.position.set(0, H / 2, -0.05); g.add(lightPlane);
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.8, 3.4), new THREE.MeshBasicMaterial({ color: lc, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.02, 1.7); g.add(spill);
+  const hinge = new THREE.Group(); hinge.position.set(-W / 2, 0, 0.08); g.add(hinge);
   put(hinge, rb(W, H, 0.09, 0.03, wood), W / 2, H / 2, 0);
   for (const [px, py, pw, ph] of [[0.28, 1.6, 0.4, 0.7], [0.82, 1.6, 0.4, 0.7], [0.28, 0.65, 0.4, 0.8], [0.82, 0.65, 0.4, 0.8]]) put(hinge, rb(pw, ph, 0.03, 0.02, mat(tint(d.color || 0x6a3b24, 0.82), { roughness: 0.7 })), px, py, 0.05);
-  const knob = ball(0.045, mat(0xd9a93a, { metalness: 0.8, roughness: 0.3 })); knob.position.set(W - 0.12, 1.05, 0.1); hinge.add(knob);
-  return g;
+  const knob = ball(0.045, mat(0xd9a93a, { metalness: 0.8, roughness: 0.3 })); knob.position.set(W - 0.12, 1.12, 0.1); hinge.add(knob);
+  put(hinge, rb(0.07, 0.16, 0.02, 0.01, mat(0x2a2a30, { metalness: 0.6, roughness: 0.4 })), W - 0.12, 0.95, 0.07);   // lock plate
+  const key = makeKey(0.9); key.position.set(W - 0.12, 0.93, 0.11); key.rotation.x = Math.PI / 2; key.rotation.z = 0; key.visible = false; hinge.add(key);
+  g.userData.door = { hinge, key, lightPlane, spill, d }; return g;
 }
 function makeBag() {
   const g = new THREE.Group(); const b = rb(0.32, 0.36, 0.16, 0.05, mat(0xa06a42, { roughness: 0.75 })); b.castShadow = true; b.position.y = -0.2; g.add(b);
@@ -997,6 +999,12 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   let hp = S.hp, hyaw = S.hyaw, gaze = o.gaze || 0;
   if (o.nod) hp += Math.sin(t * 5 + pr) * 0.1 * smooth(0, 0.1, k);
   if (o.head) { hyaw = (o.head[0] || 0) * Math.PI / 180; hp += (o.head[1] || 0) * Math.PI / 180; }
+  { // look: a world point [x,y,z] the head turns to (per char or per sequence step), eased over 0.35 s
+    const lk = (e) => { const tg = e.look !== undefined ? e.look : o.look; if (!tg) return null; const dx = tg[0] - c.root.position.x, dz = tg[2] - c.root.position.z, dist = Math.hypot(dx, dz) + 0.001;
+      let yw = Math.atan2(dx, dz) - c.root.rotation.y; yw = Math.atan2(Math.sin(yw), Math.cos(yw)); const pt = Math.atan2(1.5 * c.S - tg[1], dist);
+      return [clamp(yw, -1.25, 1.25), clamp(pt, -0.5, 0.5)]; };
+    const L1 = lk(cur), L0 = si > 0 ? lk(seq[si - 1]) : null;
+    if (L1 || L0) { const a0 = L0 || [0, 0], a1 = L1 || [0, 0], u = si > 0 && since < 0.35 ? smooth(0, 0.35, since) : 1; const ease = smooth(0, 0.3, lt); hyaw = lerp(hyaw, lerp(a0[0], a1[0], u), ease); hp = lerp(hp, hp + lerp(a0[1], a1[1], u), ease); } }
   if (Math.abs(hyaw) > 0.18) gaze = Math.sign(hyaw);
   A.forEach((a, i) => { a.ar.rotation.set(S.A[i].ar.x, S.A[i].ar.y, S.A[i].ar.z); a.fo.rotation.set(S.A[i].fo.x, S.A[i].fo.y, S.A[i].fo.z); });
   L.forEach((l, i) => { l.th.rotation.set(S.L[i].th.x, S.L[i].th.y, S.L[i].th.z); l.sh.rotation.set(S.L[i].sh.x, S.L[i].sh.y, S.L[i].sh.z); });
@@ -1123,6 +1131,10 @@ function drawShot(i, t) {
     const du = dofPass.uniforms; du.focus.value = cp.distanceTo(ct); du.amount.value = sh.dof ?? (SPEC.dof ?? 0.012) * (sh.fp ? 0.0 : 1); du.near.value = camera.near; du.far.value = camera.far; }
   // animated bits of the set
   set.traverse((o) => { const u = o.userData; if (u.drone) { o.position.y = u.y0 + Math.sin(t * 1.3 + (u.ph || 0)) * 0.25; o.rotation.y = t * 0.5; } if (u.flame !== undefined) o.scale.set(1, 1.5 + Math.sin(t * 9 + u.flame * 2) * 0.25, 1); });
+  set.traverse((o) => { const u = o.userData.door; if (!u) return; const dd = u.d, sm = (a, b, x) => { const q = clamp((x - a) / (b - a), 0, 1); return q * q * (3 - 2 * q); };
+    let openK = dd.open ?? 0; if (dd.openAt !== undefined) openK = sm(dd.openAt, dd.openAt + (dd.openDur ?? 1.3), lt) * (dd.open ?? 1); if (dd.closeAt !== undefined) openK *= 1 - sm(dd.closeAt, dd.closeAt + (dd.closeDur ?? 0.5), lt);
+    u.hinge.rotation.y = -openK * 1.75; u.lightPlane.visible = u.spill.visible = openK > 0.02; u.spill.material.opacity = 0.22 * openK;
+    u.key.visible = dd.keyAt !== undefined && lt >= dd.keyAt && !(dd.keyOut !== undefined && lt >= dd.keyOut); u.key.rotation.z = sm(dd.keyAt ?? 0, (dd.keyAt ?? 0) + 0.7, lt - 0.3) * (dd.stuck ? 0.25 : 1.4) * (dd.keyOut !== undefined ? 1 : 1); });
   if (set.userData.pods) set.userData.pods.forEach((p, j) => { const dir = j % 2 ? 1 : -1; p.position.z = ((p.position.z - dir * 0.0 + (j * 37) % 100 - 50 + dir * t * (3 + j)) % 140) - 70 + 0; });
   if (set.userData.cars) for (const q of set.userData.cars) q.obj.visible = sh.traffic !== false, q.obj.position.z = ((q.z0 + q.dir * q.sp * t + 90) % 130 + 130) % 130 - 90;
   // characters (and the passers-by who keep the street alive)
