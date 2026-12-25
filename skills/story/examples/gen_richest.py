@@ -78,7 +78,7 @@ def friends(steps, n=10):
 hall(time='7:00 PM', dur=3.8, text='By dinner, you have ten new best friends.', cam=cam([0.5, 2.0, 6.6], [0.2, 3.2, 8.2], [0, 1.2, -0.6], fov=52),
      chars=[act('rich', [(0, 'wave_small', 'happy')], at=[0, 1.9], rot=0)] + friends([(0, ['clap'], 'happy', '', [0, 1.4, 1.9]), (1.4, ['cheer', 'clap', 'fist_pump', 'clap_high'], 'happy', '', [0, 1.4, 1.9])]), sfx=[dict(t=0.3, name='chime', gain=-8), dict(t=1.4, name='sparkle', gain=-8)])
 hall(time='7:20 PM', dur=3.8, text='They laugh at all your jokes. You have not told any.', cam=cam([0.5, 1.5, 4.9], [0.25, 1.5, 4.5], [0, 1.3, 1.9], fov=46),
-     chars=[act('rich', [(0, 'shocked_freeze', 'neutral'), (1.8, 'shocked_freeze', 'worry', None, [-1.75, 1.4, 0.6])], at=[0, 1.9], rot=0)] + friends([(0, ['laugh', 'clap_slow', 'laugh'], 'happy', '', [0, 1.4, 1.9])]), sfx=[dict(t=0.3, name='pop', gain=-10)])
+     chars=[act('rich', [(0, 'shocked_freeze', 'neutral'), (1.8, 'shocked_freeze', 'worry', None, [-1.6, 1.3, 3.6])], at=[0, 1.9], rot=0)] + friends([(0, ['laugh', 'clap_slow', 'laugh'], 'happy', '', [0, 1.4, 1.9])]), sfx=[dict(t=0.3, name='pop', gain=-10)])
 hall(time='7:40 PM', dur=3.4, text='Then each of them needs a small favor.', cam=cam([3.4, 2.2, 5.2], [2.9, 2.1, 4.9], [-0.3, 1.1, 0.9], fov=54),
      chars=[act('rich', [(0, 'stop_palm', 'worry', None, [0.6, 1.4, 0]), (1.6, 'nervous', 'worry', None, [-1.2, 1.4, 0.5])], at=[0, 2.6], rot=180)] + friends([(0, ['stand'], 'smile', 'letter', [0, 1.4, 2.6]), (0.5, ['offer', 'offer'] + ['plead'] * 8, 'smile', 'letter', [0, 1.4, 2.6])]), sfx=[dict(t=0.6, name='tick', gain=-8), dict(t=0.9, name='tick', gain=-8), dict(t=1.2, name='tick', gain=-8)])
 
@@ -94,7 +94,7 @@ hall(variant='dining', time='9:10 PM', dur=3.8, text='The steak costs nine thous
 
 # ---- across town
 park(time='9:30 PM', dur=3.6, text='Across town, someone is saving you a seat.', cam=cam([1.5, 1.4, -5.6], [1.2, 1.35, -5.2], [-2.4, 0.85, -3.7], fov=46), items=[dict(PIZZA, type='pizza_box')],
-     chars=[act('sam', [(0, 'sit_elbows_knees', 'neutral', ''), (1.6, 'sit_attentive', 'sad', '', [-0.5, 1.4, 3.0])], at=SAM, rot=90)])
+     chars=[act('sam', [(0, 'sit_elbows_knees', 'neutral', ''), (1.6, 'sit_attentive', 'sad', '', [0.6, 1.2, -3.6])], at=SAM, rot=90)])
 estate(time='9:40 PM', dur=3.6, text='So the richest man on Earth sneaks out.', cam=cam([-1.9, 1.65, 13.2], [-2.0, 1.6, 13.8], [-1.5, 1.05, 5.6], fov=50),
        chars=[act('you', [(0, 'walk_sneak', 'worry')], path=[[-3.0, 4.6], [-3.0, 8.4]], mv=(0, 3.6)), act('guard1', [(0, 'guard_duty', 'serious', 'flashlight')], at=[0.0, 3.2], rot=165)], sfx=[dict(t=1.6, name='tick', gain=-10)])
 street(time='9:50 PM', dur=3.2, text='No car. No guards. Just you.', cam=dict(cam([-4.55, 1.5, -0.9], [-4.65, 1.5, 7.9], [-4.95, 1.15, -5.6], [-4.95, 1.15, 3.8], 50), linear=True), chars=[act('you', [(0, 'run_jog', 'happy')], path=[[-4.95, -5.6], [-4.95, 3.8]], mv=(0, 3.2))])
