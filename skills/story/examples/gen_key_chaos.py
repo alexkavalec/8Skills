@@ -134,6 +134,7 @@ street(time='7:34 PM', label='SATURDAY', dur=4.4, text='Which door would you ope
        items=[dict(type='key', pos=[-5.15, 0, -0.2])], sfx=[dict(t=3.2, name='sparkle', gain=-6)])
 
 import storykit
+storykit.hud_once(shots)
 storykit.reframe(shots, {4: 2.0, 5: 0.6, 7: 0.55, 8: 2.0, 10: 0.6, 11: 2.0, 16: 0.55, 17: 2.0, 18: 0.6, 20: 2.0})
 spec = dict(title='What if you found a key that opens any door?', mood='warm', res=1, out='keyopens.mp4', cast=cast, shots=shots)
 out = Path(__file__).with_name('key-opens-everything.story.json'); out.write_text(json.dumps(spec, indent=1))

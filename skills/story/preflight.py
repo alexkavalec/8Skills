@@ -5,6 +5,18 @@ import math
 import re
 import sys
 
+HOMOPHONES = {'pass': 'past', 'past': 'pass', 'their': 'there', 'there': 'their/they\'re', 'too': 'to', 'its': "it's", "it's": 'its', 'were': 'where', 'where': 'were', 'brake': 'break', 'break': 'brake', 'weight': 'wait', 'wait': 'weight',
+              'lose': 'loose', 'loose': 'lose', 'than': 'then', 'then': 'than', 'affect': 'effect', 'effect': 'affect', 'whose': "who's", 'your': "you're", "you're": 'your', 'passed': 'past', 'peace': 'piece', 'piece': 'peace',
+              'whole': 'hole', 'hole': 'whole', 'right': 'write', 'write': 'right', 'sight': 'site', 'site': 'sight', 'wear': 'where', 'knew': 'new', 'new': 'knew', 'no': 'know', 'know': 'no', 'one': 'won', 'won': 'one'}
+BASE_POSES = {'stand', 'walk', 'run', 'wave', 'talk', 'shrug', 'cry', 'clap', 'cheer', 'sit', 'kneel', 'handsup', 'hold', 'phone', 'slump', 'point', 'lie', 'pickup', 'reach', 'recoil'}
+
+
+def clip_names():
+    import pathlib
+    t = (pathlib.Path(__file__).with_name('template.html')).read_text()
+    return set(re.findall(r"add\('(\w+)'", t))
+
+
 NUM = {'hundred': 100, 'thousand': 1000, 'army': 300, 'horde': 1000, 'crowd': 100, 'thousands': 2000, 'hundreds': 300}
 
 
@@ -75,6 +87,19 @@ def run(spec):
     for i, s in enumerate(sh):
         if s.get('set') == 'land' and not s.get('variant'):
             out.append(f'shot {i}: land set without a biome variant')
+    known = BASE_POSES | clip_names()
+    for i, s in enumerate(sh):
+        for c in s.get('chars', []):
+            for p in [c.get('pose')] + [q.get('pose') for q in c.get('seq', [])]:
+                if p and p not in known:
+                    out.append(f'shot {i}: pose "{p}" does not exist (it would silently stand): use one of the {len(known)} poses in SKILL.md')
+        txt = s.get('text', '') + ' ' + (s.get('title') or {}).get('text', '') if isinstance(s.get('title'), dict) else s.get('text', '')
+        for w in re.findall(r"[\w']+", txt.lower()):
+            if w in ('pass', 'past', 'passed'):
+                out.append(f'shot {i}: caption uses "{w}" (easy to confuse with "{HOMOPHONES[w]}"): re-read "{s.get("text", "")[:50]}" for sense')
+        stat = s.get('stat')
+        if stat and not str(stat.get('value', '')).strip():
+            out.append(f'shot {i}: stat without a value')
     cast = spec.get('cast', {})
     used = {c['who'] for s in sh for c in s.get('chars', [])}
     for u in sorted(set(cast) - used):

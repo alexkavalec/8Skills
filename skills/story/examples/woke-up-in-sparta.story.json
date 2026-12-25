@@ -208,7 +208,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -246,7 +247,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -361,7 +363,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -449,7 +452,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -567,7 +571,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -616,7 +621,8 @@
    "place": "THE EUROTAS VALLEY",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -845,7 +851,8 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -922,7 +929,8 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -1009,7 +1017,8 @@
    "place": "THE TRAINING YARD",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -1021,22 +1030,22 @@
    "cam": {
     "from": [
      -6,
-     1.4,
+     2.1,
      -36
     ],
     "to": [
      -3,
-     1.8,
+     2.3,
      -24
     ],
     "look": [
      0,
-     1.8,
+     1.6,
      10
     ],
     "lookTo": [
      0,
-     1.8,
+     1.6,
      12
     ],
     "fov": 58
@@ -1086,11 +1095,11 @@
      "path": [
       [
        -3.0,
-       -3.0
+       -6.0
       ],
       [
        -3.0,
-       -11.8
+       -14.8
       ]
      ],
      "moveFrom": 0,
@@ -1109,11 +1118,11 @@
      "path": [
       [
        0.0,
-       -3.6
+       -6.8
       ],
       [
        0.0,
-       -12.4
+       -15.6
       ]
      ],
      "moveFrom": 0,
@@ -1141,7 +1150,8 @@
    "place": "THE EUROTAS VALLEY",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "land",
@@ -1209,7 +1219,8 @@
    "place": "THE EUROTAS VALLEY",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "sparta",
@@ -1217,7 +1228,7 @@
    "label": "DAY ONE",
    "time": "9:30 PM",
    "dur": 4.6,
-   "text": "At night they tell you about the pass.",
+   "text": "At night they tell you about Thermopylae.",
    "cam": {
     "from": [
      0.8,
@@ -1329,7 +1340,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "sparta",
@@ -1404,7 +1416,8 @@
    "place": "THE BARRACKS",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -1628,7 +1641,8 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "clock": true
   },
   {
    "set": "land",
@@ -1754,7 +1768,8 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -1762,7 +1777,7 @@
    "label": "DAY EIGHT",
    "time": "5:55 AM",
    "dur": 5.0,
-   "text": "Beyond the pass, a thousand fires burn.",
+   "text": "Beyond the narrow gate, a thousand fires burn.",
    "cam": {
     "from": [
      0.2,
@@ -1850,7 +1865,8 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -2002,7 +2018,8 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   },
   {
    "set": "land",
@@ -2230,7 +2247,8 @@
    "place": "THERMOPYLAE",
    "crowd": 0,
    "traffic": false,
-   "era": "sparta"
+   "era": "sparta",
+   "hud": false
   }
  ],
  "godrays": 0.8,

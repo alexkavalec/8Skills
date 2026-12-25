@@ -76,7 +76,7 @@ def beats(spec):
                 ev.append(E(t0, 'hum', -9, dur=d + 0.6))
             elif s.get('set', 'street') in ('street', 'wall', 'park'):
                 ev.append(E(t0, 'wind', -12, dur=d + 0.6))
-        if any(c.get('pose') == 'walk' or c.get('to') for c in s.get('chars', [])):
+        if any(str(c.get('pose', '')).startswith(('walk', 'run', 'march')) or c.get('to') or c.get('path') for c in s.get('chars', [])):
             ev.append(E(t0 + 0.2, 'steps', -9, dur=min(d - 0.2, 2.4)))
         if s.get('flash'):
             ev.append(E(t0, 'impact', -8))

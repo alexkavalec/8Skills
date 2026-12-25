@@ -30,7 +30,23 @@ def reframe(shots, factors):
             c[a] = [round(l[j] + (p[j] - l[j]) * k, 3) for j in range(3)]
 
 
+def hud_once(shots):
+    """show the place and clock only where the scene changes (the clock only when the time matters), never on every shot"""
+    last = None
+    for s in shots:
+        key = (s.get('set'), s.get('place'), s.get('label'))
+        if s.get('stat'):
+            continue
+        if key == last or not (s.get('place') or s.get('label')):
+            s['hud'] = False
+        elif s.get('time') and s.get('clock') is None:
+            s['clock'] = True
+        if s.get('place') or s.get('label'):
+            last = key
+
+
 def write(name, spec, shots):
+    hud_once(shots)
     out = Path(__file__).with_name(name); out.write_text(json.dumps(spec, indent=1))
     t = 0; starts = []
     for s in shots: starts.append(round(t, 1)); t += s['dur']

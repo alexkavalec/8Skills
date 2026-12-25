@@ -40,14 +40,14 @@ yard(time='9:30 AM', dur=4.4, text='Your shield weighs more than you do.', cam=c
      chars=[act('you', [(0, 'stand', 'serious', 'shield', [0.0, 0.2, 0.0]), (1.4, 'slump', 'sad', 'shield'), (3.0, 'slump', 'sleepy', 'shield')], at=[0.0, 0.8], rot=90)], sfx=[dict(t=1.4, name='thud', gain=-8)])
 yard(time='10:10 AM', dur=4.2, text='"Spartans do not complain," says the captain.', cam=cam([-1.8, 1.6, 6.0], [-2.2, 1.6, 5.6], [1.2, 1.3, 0.8], fov=50),
      chars=[act('cap', [(0, 'talk', 'serious', None, [3.2, 1.4, 0.8]), (2.2, 'stand', 'serious')], at=[0.6, 0.8], rot=90), act('you', [(0, 'stand', 'worry', None, [0.6, 1.5, 0.8]), (2.0, 'shrug', 'worry')], at=[2.2, 0.8], rot=-90)])
-valley(time='4:10 PM', dur=5.4, text='In the afternoon, the army marches. You march too.', cam=cam([-6, 1.4, -36], [-3, 1.8, -24], [0, 1.8, 10], [0, 1.8, 12], fov=58), shadowR=90, noViewCheck=True,
+valley(time='4:10 PM', dur=5.4, text='In the afternoon, the army marches. You march too.', cam=cam([-6, 2.1, -36], [-3, 2.3, -24], [0, 1.6, 10], [0, 1.6, 12], fov=58), shadowR=90, noViewCheck=True,
        props=[dict(type='town', at=[-90, -270], r=75, n=130)],
        armies=[dict(kind='hoplite', at=[0, 0], dir=180, shape='column', cols=12, n=300, speed=1.7, gap=[1.25, 1.6], banners=4)],
-       chars=[act('you', [(0, 'walk', 'worry')], path=[[-3.0, -3.0], [-3.0, -11.8]], mv=(0, 5.2)), act('cap', [(0, 'walk', 'serious')], path=[[0.0, -3.6], [0.0, -12.4]], mv=(0, 5.2))], sfx=[dict(t=0.0, name='steps', gain=-6), dict(t=1.0, name='steps', gain=-6), dict(t=2.0, name='steps', gain=-6)])
+       chars=[act('you', [(0, 'walk', 'worry')], path=[[-3.0, -6.0], [-3.0, -14.8]], mv=(0, 5.2)), act('cap', [(0, 'walk', 'serious')], path=[[0.0, -6.8], [0.0, -15.6]], mv=(0, 5.2))], sfx=[dict(t=0.0, name='steps', gain=-6), dict(t=1.0, name='steps', gain=-6), dict(t=2.0, name='steps', gain=-6)])
 valley(time='4:30 PM', dur=5.6, text='Three hundred men, one road, one purpose.', cam=cam([-30, 14, 100], [30, 60, 60], [10, 4, -40], [0, 6, -90], fov=58), shadowR=140, dof=0.002, noViewCheck=True,
        props=[dict(type='town', at=[-90, -270], r=75, n=130)],
        armies=[dict(kind='hoplite', at=[0, 20], dir=180, shape='column', cols=12, n=300, speed=1.7, gap=[1.25, 1.6], banners=5)])
-hall(time='9:30 PM', dur=4.6, text='At night they tell you about the pass.', cam=cam([0.8, 1.6, 4.2], [0.3, 1.6, 3.6], [0.0, 1.4, -0.6], fov=56),
+hall(time='9:30 PM', dur=4.6, text='At night they tell you about Thermopylae.', cam=cam([0.8, 1.6, 4.2], [0.3, 1.6, 3.6], [0.0, 1.4, -0.6], fov=56),
      chars=[act('cap', [(0, 'talk', 'serious', None, [-3.0, 1.2, 0.8]), (2.4, 'point', 'serious')], at=[0.0, -3.4], rot=0), act('s1', [(0, 'sit', 'serious')], at=[3.55, 0.8], rot=-90, seat=0.45), act('s2', [(0, 'sit', 'serious')], at=[3.55, -1.4], rot=-90, seat=0.45),
             act('you', [(0, 'sit', 'worry', None, [0.0, 1.4, -3.4]), (2.6, 'sit', 'sad')], at=YB, rot=90, seat=0.45)])
 hall(time='10:00 PM', dur=4.8, text='You know how this story ends.', cam=cam([0.2, 1.4, 2.8], [-0.2, 1.4, 2.6], [-3.5, 1.2, 0.8], fov=46),
@@ -61,7 +61,7 @@ gate(time='5:40 AM', dur=7.0, text='Eight days later. Three hundred Spartans. A 
      chars=[act(f's{i}', [(0, 'stand', 'serious')], at=[LX[i - 1], -5.5], rot=180) for i in range(1, 8)] + [act('cap', [(0, 'stand', 'serious')], at=[0.0, -4.4], rot=180)], sfx=[dict(t=0.0, name='wind', gain=-8), dict(t=3.0, name='riser', gain=-10)])
 gate(time='5:50 AM', dur=4.6, text='The captain turns to you. "You can still leave."', cam=cam([-1.8, 1.7, 0.2], [-1.3, 1.7, -0.2], [0.0, 1.5, -4.0], fov=50), props=CAMP, armies=[SPAR],
      chars=[act('cap', [(0, 'stand', 'serious', None, [-3.0, 1.5, -2.6]), (2.0, 'talk', 'serious'), (3.4, 'stand', 'smile')], at=[0.8, -4.6], rot=-110), act('you', [(0, 'stand', 'worry', None, [0.8, 1.7, -4.6])], at=[-0.6, -3.6], rot=65)])
-gate(time='5:55 AM', dur=5.0, text='Beyond the pass, a thousand fires burn.', cam=cam([0.2, 2.1, -1.5], [0.2, 2.6, -3.0], [4.0, 5.0, -260.0], fov=56), shadowR=120, noViewCheck=True, props=CAMP, armies=[PERS],
+gate(time='5:55 AM', dur=5.0, text='Beyond the narrow gate, a thousand fires burn.', cam=cam([0.2, 2.1, -1.5], [0.2, 2.6, -3.0], [4.0, 5.0, -260.0], fov=56), shadowR=120, noViewCheck=True, props=CAMP, armies=[PERS],
      chars=[act('you', [(0, 'stand', 'worry', None, [4.0, 4.0, -260.0])], at=[0.0, -4.4], rot=180)])
 gate(time='6:00 AM', dur=4.8, text='You pick up a spear. Your hands are shaking. You stay.', cam=cam([2.8, 1.5, -1.3], [2.4, 1.5, -1.7], [-0.4, 1.4, -5.2], fov=50), props=CAMP, armies=[SPAR],
      chars=[act('you', [(0, 'stand', 'serious', None, [-1.0, 0.8, -4.0]), (1.4, 'reach', 'serious'), (2.4, 'stand', 'serious', 'spear'), (3.6, 'stand', 'serious', 'spear')], at=[-0.4, -4.6], rot=180),

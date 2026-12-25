@@ -111,7 +111,8 @@
     }
    ],
    "crowd": 1,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -162,7 +163,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -265,7 +267,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -355,7 +358,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -474,7 +478,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -565,7 +570,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "vault",
@@ -660,7 +666,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "vault",
@@ -772,7 +779,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "vault",
@@ -952,7 +960,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -1107,7 +1116,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -1227,7 +1237,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -1319,7 +1330,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "room",
@@ -1458,7 +1470,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "room",
@@ -1580,7 +1593,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "room",
@@ -1733,7 +1747,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -1820,7 +1835,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "park",
@@ -1937,7 +1953,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -2170,7 +2187,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "park",
@@ -2343,7 +2361,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   },
   {
    "set": "street",
@@ -2449,7 +2468,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "clock": true
   },
   {
    "set": "street",
@@ -2588,7 +2608,8 @@
     }
    ],
    "crowd": 0,
-   "traffic": false
+   "traffic": false,
+   "hud": false
   }
  ]
 }
