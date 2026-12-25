@@ -55,8 +55,8 @@
    "era": "past",
    "place": "YOUR STREET",
    "label": "FRIDAY",
-   "time": "6:31 PM",
-   "dur": 4.2,
+   "time": "6:30 PM",
+   "dur": 4.0,
    "title": {
     "text": "What if you found a key that opens ANY door?",
     "hl": "opens ANY door"
@@ -82,11 +82,19 @@
      -4.9,
      1.3,
      0.5
-    ]
+    ],
+    "fov": 46
    },
    "chars": [
     {
      "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "neutral"
+      }
+     ],
      "path": [
       [
        -4.85,
@@ -97,7 +105,9 @@
        2.4
       ]
      ],
-     "face": "neutral"
+     "moveFrom": 0,
+     "moveDur": 4.0,
+     "ease": "smooth"
     }
    ],
    "crowd": 1,
@@ -108,7 +118,7 @@
    "era": "past",
    "place": "YOUR STREET",
    "label": "FRIDAY",
-   "time": "6:32 PM",
+   "time": "6:31 PM",
    "dur": 3.0,
    "text": "Something small shines in the gutter.",
    "cam": {
@@ -159,8 +169,8 @@
    "era": "past",
    "place": "YOUR STREET",
    "label": "FRIDAY",
-   "time": "6:33 PM",
-   "dur": 4.8,
+   "time": "6:32 PM",
+   "dur": 4.4,
    "text": "An old brass key. The tag says: opens any door.",
    "cam": {
     "from": [
@@ -188,21 +198,16 @@
    "chars": [
     {
      "who": "you",
-     "at": [
-      -4.85,
-      1.6
-     ],
-     "rot": 180,
-     "look": [
-      -4.85,
-      0.1,
-      0.6
-     ],
      "seq": [
       {
        "t": 0,
        "pose": "stand",
-       "face": "surprise"
+       "face": "surprise",
+       "look": [
+        -4.85,
+        0.1,
+        0.6
+       ]
       },
       {
        "t": 0.5,
@@ -212,8 +217,8 @@
       {
        "t": 2.2,
        "pose": "stand",
-       "hold": "key",
        "face": "surprise",
+       "hold": "key",
        "look": [
         -4.85,
         1.1,
@@ -221,16 +226,21 @@
        ]
       },
       {
-       "t": 3.5,
+       "t": 3.4,
        "pose": "stand",
-       "hold": "key",
        "face": "smile",
+       "hold": "key",
        "look": [
         -5.6,
         1.3,
         0.0
        ]
       }
+     ],
+     "rot": 180,
+     "at": [
+      -4.85,
+      1.6
      ]
     }
    ],
@@ -260,91 +270,87 @@
   {
    "set": "street",
    "era": "past",
-   "place": "YOUR STREET",
-   "label": "FRIDAY",
-   "time": "6:34 PM",
-   "dur": 3.4,
-   "text": "Door one. Think big: the city bank vault.",
-   "flash": true,
+   "place": "CITY BANK, HIGH STREET",
+   "label": "FRIDAY NIGHT",
+   "time": "11:40 PM",
+   "dur": 3.8,
+   "text": "Door one: the city bank. Closed for the night.",
    "cam": {
     "from": [
-     -1.0,
+     1.4,
      1.6,
-     8.5
+     3.4
     ],
     "to": [
-     -2.0,
-     1.55,
-     7.6
+     2.0,
+     1.6,
+     1.6
     ],
     "look": [
-     -8.0,
-     1.2,
-     3.2
+     8.3,
+     1.7,
+     -2.2
     ],
     "lookTo": [
-     -8.0,
-     1.2,
-     3.2
+     8.3,
+     1.7,
+     -2.2
     ],
-    "fov": 44
+    "fov": 52
    },
    "props": [
     {
      "type": "door",
      "at": [
-      -8.75,
-      3.0
+      8.75,
+      -2.5
      ],
-     "rot": 90,
-     "color": 8028814
+     "rot": -90,
+     "color": 2050612,
+     "kind": "bank",
+     "glow": 16760928,
+     "glowK": 0.9
     }
    ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -5.9,
-      3.6
-     ],
-     "rot": -30,
-     "rotTo": -100,
-     "look": [
-      -8.75,
-      1.2,
-      3.0
-     ],
      "seq": [
       {
        "t": 0,
-       "pose": "stand",
-       "hold": "key",
-       "face": "worry",
-       "look": [
-        -4.85,
-        0.9,
-        1.5
-       ]
+       "pose": "walk",
+       "face": "smile",
+       "hold": "key"
       },
       {
-       "t": 1.0,
+       "t": 3.0,
        "pose": "stand",
+       "face": "serious",
        "hold": "key",
-       "face": "surprise",
        "look": [
-        -8.75,
-        1.4,
-        3.0
+        8.75,
+        1.2,
+        -2.07
        ]
       }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 0.2,
-     "name": "impact",
-     "gain": -10
+     ],
+     "path": [
+      [
+       5.2,
+       5.0
+      ],
+      [
+       6.6,
+       0.4
+      ],
+      [
+       7.83,
+       -2.07
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.4,
+     "ease": "smooth"
     }
    ],
    "crowd": 0,
@@ -353,113 +359,115 @@
   {
    "set": "street",
    "era": "past",
-   "place": "YOUR STREET",
-   "label": "FRIDAY",
-   "time": "6:35 PM",
-   "dur": 5.6,
-   "text": "Click. Somewhere, a very large lock gives up.",
+   "place": "CITY BANK, HIGH STREET",
+   "label": "FRIDAY NIGHT",
+   "time": "11:40 PM",
+   "dur": 5.2,
+   "text": "Click. A very big lock gives up.",
    "cam": {
     "from": [
-     -3.6,
-     1.5,
-     6.4
+     2.6,
+     1.6,
+     0.6
     ],
     "to": [
-     -4.6,
-     1.45,
-     5.6
+     2.2,
+     1.6,
+     0.0
     ],
     "look": [
-     -8.3,
-     1.2,
-     2.9
+     8.3,
+     1.8,
+     -2.2
     ],
     "lookTo": [
-     -8.3,
-     1.2,
-     2.9
+     8.3,
+     1.8,
+     -2.2
     ],
-    "fov": 44
+    "fov": 50
    },
    "props": [
     {
      "type": "door",
      "at": [
-      -8.75,
-      3.0
+      8.75,
+      -2.5
      ],
-     "rot": 90,
-     "color": 8028814,
-     "keyAt": 1.6,
-     "openAt": 3.2,
-     "openDur": 1.4,
-     "glow": 16765040
+     "rot": -90,
+     "color": 2050612,
+     "kind": "bank",
+     "glow": 16760928,
+     "glowK": 0.9,
+     "keyAt": 1.0,
+     "openAt": 2.6,
+     "openDur": 1.4
     }
    ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -7.83,
-      2.57
-     ],
-     "rot": -90,
-     "look": [
-      -8.85,
-      1.0,
-      2.57
-     ],
      "seq": [
       {
        "t": 0,
        "pose": "reach",
+       "face": "worry",
        "hold": "key",
-       "face": "worry"
-      },
-      {
-       "t": 1.6,
-       "pose": "reach",
-       "hold": "",
-       "face": "worry"
-      },
-      {
-       "t": 3.3,
-       "pose": "stand",
-       "hold": "",
-       "face": "surprise",
        "look": [
-        -9.6,
-        1.2,
-        2.9
+        8.75,
+        1.0,
+        -2.07
        ]
       },
       {
-       "t": 4.6,
+       "t": 1.0,
+       "pose": "reach",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 2.8,
        "pose": "stand",
+       "face": "surprise",
        "hold": "",
-       "face": "smile",
        "look": [
-        -9.6,
+        9.6,
         1.2,
-        2.9
+        -2.2
+       ]
+      },
+      {
+       "t": 4.2,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        9.6,
+        1.2,
+        -2.2
        ]
       }
+     ],
+     "rot": 90,
+     "at": [
+      7.83,
+      -2.07
      ]
     }
    ],
    "sfx": [
     {
-     "t": 1.7,
+     "t": 1.1,
      "name": "impact",
      "gain": -6
     },
     {
-     "t": 2.2,
+     "t": 1.6,
      "name": "impact",
      "gain": -8
     },
     {
-     "t": 3.3,
+     "t": 2.8,
      "name": "sparkle",
      "gain": -6
     }
@@ -470,63 +478,89 @@
   {
    "set": "street",
    "era": "past",
-   "place": "YOUR STREET",
-   "label": "FRIDAY",
-   "time": "6:36 PM",
+   "place": "CITY BANK, HIGH STREET",
+   "label": "FRIDAY NIGHT",
+   "time": "11:40 PM",
    "dur": 2.6,
-   "flash": true,
    "cam": {
     "from": [
-     -5.0,
-     1.4,
-     6.0
+     2.6,
+     1.6,
+     0.6
     ],
     "to": [
-     -5.6,
-     1.4,
-     5.0
+     2.2,
+     1.6,
+     0.0
     ],
     "look": [
-     -8.7,
-     1.15,
-     3.0
+     8.3,
+     1.8,
+     -2.2
     ],
     "lookTo": [
-     -8.7,
-     1.15,
-     3.0
+     8.3,
+     1.8,
+     -2.2
     ],
-    "fov": 46
+    "fov": 50
    },
    "props": [
     {
      "type": "door",
      "at": [
-      -8.75,
-      3.0
+      8.75,
+      -2.5
      ],
-     "rot": 90,
-     "color": 8028814,
-     "open": 1,
-     "glow": 16765040
+     "rot": -90,
+     "color": 2050612,
+     "kind": "bank",
+     "glow": 16760928,
+     "glowK": 0.9,
+     "open": 1
     }
    ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -7.83,
-      2.57
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": ""
+      },
+      {
+       "t": 0.2,
+       "pose": "walk",
+       "face": "smile",
+       "hold": ""
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": ""
+      }
      ],
-     "to": [
-      -9.2,
-      2.95
+     "hideAt": 2.1,
+     "path": [
+      [
+       7.83,
+       -2.07
+      ],
+      [
+       8.75,
+       -2.15
+      ],
+      [
+       9.9,
+       -2.15
+      ]
      ],
-     "moveDur": 1.6,
      "moveFrom": 0.2,
-     "hideAt": 2.0,
-     "rot": -90,
-     "face": "smile"
+     "moveDur": 1.8,
+     "ease": "smooth"
     }
    ],
    "crowd": 0,
@@ -535,11 +569,11 @@
   {
    "set": "vault",
    "era": "past",
-   "place": "THE CITY BANK",
-   "label": "DOOR ONE",
+   "place": "THE CITY BANK, VAULT",
+   "label": "FRIDAY NIGHT",
    "time": "11:48 PM",
-   "dur": 4.4,
-   "text": "Gold. A frankly rude amount of gold.",
+   "dur": 4.0,
+   "text": "The vault. Gold. A frankly rude amount of gold.",
    "cam": {
     "from": [
      -1.6,
@@ -566,27 +600,46 @@
    "chars": [
     {
      "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        1.0,
+        0.7,
+        -2.7
+       ]
+      },
+      {
+       "t": 0.3,
+       "pose": "walk",
+       "face": "surprise"
+      },
+      {
+       "t": 2.4,
+       "pose": "stand",
+       "face": "surprise"
+      }
+     ],
      "path": [
       [
-       3.05,
+       3.1,
        -1.2
       ],
       [
-       1.9,
+       1.8,
        -0.7
       ]
      ],
-     "face": "surprise",
-     "look": [
-      1.0,
-      0.7,
-      -2.7
-     ]
+     "moveFrom": 0.3,
+     "moveDur": 2.1,
+     "ease": "smooth"
     }
    ],
    "sfx": [
     {
-     "t": 1.8,
+     "t": 1.6,
      "name": "sparkle",
      "gain": -6
     }
@@ -601,7 +654,8 @@
      "rot": -90,
      "color": 8028814,
      "open": 1,
-     "glow": 16765040
+     "glow": 16765040,
+     "glowK": 0.9
     }
    ],
    "crowd": 0,
@@ -610,10 +664,10 @@
   {
    "set": "vault",
    "era": "past",
-   "place": "THE CITY BANK",
-   "label": "DOOR ONE",
+   "place": "THE CITY BANK, VAULT",
+   "label": "FRIDAY NIGHT",
    "time": "11:48 PM",
-   "dur": 4.4,
+   "dur": 4.2,
    "text": "You take a little. Just a little.",
    "cam": {
     "from": [
@@ -641,32 +695,27 @@
    "chars": [
     {
      "who": "you",
-     "at": [
-      1.0,
-      -1.9
-     ],
-     "rot": 180,
      "seq": [
       {
        "t": 0,
-       "pose": "stand",
+       "pose": "walk",
        "face": "smile",
        "look": [
         1.0,
-        0.4,
+        0.5,
         -2.7
        ]
       },
       {
-       "t": 0.6,
+       "t": 1.3,
        "pose": "pickup",
        "face": "happy"
       },
       {
-       "t": 2.0,
+       "t": 2.6,
        "pose": "stand",
-       "hold": "gold_coins",
        "face": "happy",
+       "hold": "gold_coins",
        "look": [
         1.0,
         1.0,
@@ -674,22 +723,35 @@
        ]
       },
       {
-       "t": 3.2,
+       "t": 3.5,
        "pose": "stand",
-       "hold": "gold_coins",
        "face": "smile",
+       "hold": "gold_coins",
        "look": [
         0.0,
         1.2,
         1.0
        ]
       }
-     ]
+     ],
+     "path": [
+      [
+       1.8,
+       -0.7
+      ],
+      [
+       1.0,
+       -1.9
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.2,
+     "ease": "smooth"
     }
    ],
    "sfx": [
     {
-     "t": 1.2,
+     "t": 2.2,
      "name": "tick",
      "gain": -6
     }
@@ -704,7 +766,8 @@
      "rot": -90,
      "color": 8028814,
      "open": 1,
-     "glow": 16765040
+     "glow": 16765040,
+     "glowK": 0.9
     }
    ],
    "crowd": 0,
@@ -713,147 +776,33 @@
   {
    "set": "vault",
    "era": "past",
-   "place": "THE CITY BANK",
-   "label": "DOOR ONE",
+   "place": "THE CITY BANK, VAULT",
+   "label": "FRIDAY NIGHT",
    "time": "11:48 PM",
-   "dur": 3.8,
+   "dur": 6.0,
    "text": "ALARM!",
    "cam": {
     "from": [
-     -2.4,
+     -2.2,
      1.7,
-     3.2
+     4.0
     ],
     "to": [
-     -2.0,
+     -1.8,
      1.7,
-     2.8
+     3.6
     ],
     "look": [
-     0.5,
+     0.9,
      1.0,
      -0.8
     ],
     "lookTo": [
-     0.5,
+     0.9,
      1.0,
      -0.8
     ],
-    "fov": 58
-   },
-   "chars": [
-    {
-     "who": "you",
-     "at": [
-      1.0,
-      -1.9
-     ],
-     "rot": 180,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "stand",
-       "hold": "gold_coins",
-       "face": "smile"
-      },
-      {
-       "t": 0.4,
-       "pose": "recoil",
-       "hold": "gold_coins",
-       "face": "surprise",
-       "look": [
-        -1.5,
-        1.5,
-        1.5
-       ]
-      }
-     ]
-    },
-    {
-     "who": "guard",
-     "path": [
-      [
-       -3.0,
-       1.0
-      ],
-      [
-       -0.3,
-       -0.5
-      ]
-     ],
-     "moveDur": 2.6,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "run",
-       "face": "serious"
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 0.1,
-     "name": "buzz",
-     "gain": -4
-    },
-    {
-     "t": 1.4,
-     "name": "buzz",
-     "gain": -4
-    },
-    {
-     "t": 2.4,
-     "name": "steps",
-     "gain": -8
-    }
-   ],
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      3.38,
-      -1.2
-     ],
-     "rot": -90,
-     "color": 8028814,
-     "open": 1,
-     "glow": 16765040
-    }
-   ],
-   "crowd": 0,
-   "traffic": false
-  },
-  {
-   "set": "vault",
-   "era": "past",
-   "place": "THE CITY BANK",
-   "label": "DOOR ONE",
-   "time": "11:48 PM",
-   "dur": 4.8,
-   "text": "The key only opens. The gold vanishes at the door.",
-   "cam": {
-    "from": [
-     -0.8,
-     1.7,
-     3.8
-    ],
-    "to": [
-     -0.3,
-     1.7,
-     3.4
-    ],
-    "look": [
-     2.0,
-     1.0,
-     -0.8
-    ],
-    "lookTo": [
-     2.2,
-     1.0,
-     -1.0
-    ],
-    "fov": 58
+    "fov": 60
    },
    "props": [
     {
@@ -866,66 +815,95 @@
      "color": 8028814,
      "open": 1,
      "glow": 16765040,
-     "closeAt": 2.4,
-     "closeDur": 0.5
+     "glowK": 0.9,
+     "closeAt": 3.4,
+     "closeDur": 0.4
     }
    ],
    "chars": [
     {
      "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "gold_coins",
+       "look": [
+        0.0,
+        1.2,
+        1.0
+       ]
+      },
+      {
+       "t": 0.9,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": "gold_coins",
+       "look": [
+        -2.0,
+        1.4,
+        1.5
+       ]
+      },
+      {
+       "t": 1.3,
+       "pose": "run",
+       "face": "worry",
+       "hold": "gold_coins"
+      },
+      {
+       "t": 2.9,
+       "pose": "run",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 3.0,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "hideAt": 3.1,
      "path": [
       [
        1.0,
        -1.9
       ],
       [
-       3.0,
+       2.9,
        -1.2
       ],
       [
-       3.7,
+       3.8,
        -1.2
       ]
      ],
-     "moveDur": 1.8,
-     "hideAt": 2.0,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "run",
-       "hold": "gold_coins",
-       "face": "worry"
-      },
-      {
-       "t": 1.5,
-       "pose": "run",
-       "hold": "",
-       "face": "surprise"
-      }
-     ]
+     "moveFrom": 1.3,
+     "moveDur": 1.7,
+     "ease": "smooth"
     },
     {
      "who": "guard",
-     "path": [
-      [
-       -0.3,
-       -0.5
-      ],
-      [
-       1.7,
-       -0.9
-      ]
-     ],
-     "moveFrom": 0.4,
-     "moveDur": 2.2,
      "seq": [
       {
        "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 0.7,
        "pose": "run",
        "face": "serious"
       },
       {
-       "t": 2.7,
+       "t": 3.5,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 4.4,
        "pose": "shrug",
        "face": "worry",
        "look": [
@@ -934,17 +912,40 @@
         -1.2
        ]
       }
-     ]
+     ],
+     "path": [
+      [
+       -3.0,
+       1.6
+      ],
+      [
+       1.5,
+       -0.9
+      ]
+     ],
+     "moveFrom": 0.7,
+     "moveDur": 2.8,
+     "ease": "smooth"
     }
    ],
    "sfx": [
     {
-     "t": 1.6,
+     "t": 0.3,
+     "name": "buzz",
+     "gain": -4
+    },
+    {
+     "t": 1.8,
+     "name": "buzz",
+     "gain": -4
+    },
+    {
+     "t": 2.6,
      "name": "sparkle",
      "gain": -4
     },
     {
-     "t": 2.4,
+     "t": 3.4,
      "name": "thud",
      "gain": -6
     }
@@ -955,335 +956,271 @@
   {
    "set": "street",
    "era": "past",
-   "place": "YOUR STREET",
+   "place": "YOUR STREET, NUMBER 12",
    "label": "SATURDAY",
-   "time": "6:12 PM",
-   "dur": 4.8,
+   "time": "8:50 AM",
+   "dur": 5.4,
    "text": "Her. You have never said a word to her.",
    "cam": {
     "from": [
-     -2.2,
-     1.5,
-     3.6
+     2.4,
+     1.6,
+     3.8
     ],
     "to": [
-     -2.8,
-     1.5,
-     3.2
+     3.0,
+     1.6,
+     3.0
     ],
     "look": [
-     -5.2,
-     1.3,
-     -1.6
+     7.2,
+     1.4,
+     -3.4
     ],
     "lookTo": [
-     -5.2,
-     1.3,
-     -0.6
+     7.2,
+     1.4,
+     -3.4
     ],
-    "fov": 50
+    "fov": 54
    },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      8.75,
+      -2.5
+     ],
+     "rot": -90,
+     "color": 5913170,
+     "kind": "house",
+     "number": "12",
+     "glow": 16762746,
+     "glowK": 0.8,
+     "openAt": 0.6,
+     "openDur": 1.0,
+     "closeAt": 2.8,
+     "closeDur": 0.8
+    }
+   ],
    "chars": [
     {
-     "who": "you",
-     "at": [
-      -4.55,
-      1.0
-     ],
-     "rot": 180,
+     "who": "crush",
      "seq": [
       {
        "t": 0,
        "pose": "stand",
-       "hold": "key",
        "face": "smile",
-       "look": [
-        -5.7,
-        1.5,
-        -3.0
-       ]
+       "hold": "coffee_mug"
       },
       {
-       "t": 1.4,
-       "pose": "stand",
-       "hold": "key",
-       "face": "worry",
-       "look": [
-        -5.7,
-        1.5,
-        -1.0
-       ]
+       "t": 0.9,
+       "pose": "walk",
+       "face": "smile",
+       "hold": "coffee_mug"
       },
       {
-       "t": 2.9,
-       "pose": "wave",
-       "hold": "key",
+       "t": 4.6,
+       "pose": "walk",
        "face": "happy",
+       "hold": "coffee_mug"
+      }
+     ],
+     "hideAt": 5.3,
+     "path": [
+      [
+       9.4,
+       -2.15
+      ],
+      [
+       7.8,
+       -2.15
+      ],
+      [
+       5.9,
+       0.0
+      ],
+      [
+       5.7,
+       8.0
+      ]
+     ],
+     "moveFrom": 0.9,
+     "moveDur": 4.5,
+     "ease": "smooth"
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "key",
        "look": [
-        -5.7,
+        7.6,
         1.5,
-        0.6
+        -2.5
+       ]
+      },
+      {
+       "t": 2.6,
+       "pose": "stand",
+       "face": "happy",
+       "hold": "key",
+       "look": [
+        6.0,
+        1.5,
+        0.0
+       ]
+      },
+      {
+       "t": 3.9,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "key",
+       "look": [
+        5.7,
+        1.5,
+        4.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.4,
+      -7.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "click",
+     "gain": -6
+    },
+    {
+     "t": 2.8,
+     "name": "thud",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET, NUMBER 12",
+   "label": "SATURDAY",
+   "time": "8:50 AM",
+   "dur": 5.0,
+   "text": "Door two: her front door. She is out. The key does not care.",
+   "cam": {
+    "from": [
+     2.6,
+     1.6,
+     0.6
+    ],
+    "to": [
+     2.2,
+     1.6,
+     0.0
+    ],
+    "look": [
+     8.3,
+     1.6,
+     -2.2
+    ],
+    "lookTo": [
+     8.3,
+     1.6,
+     -2.2
+    ],
+    "fov": 52
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      8.75,
+      -2.5
+     ],
+     "rot": -90,
+     "color": 5913170,
+     "kind": "house",
+     "number": "12",
+     "glow": 16762746,
+     "glowK": 0.8,
+     "keyAt": 1.0,
+     "openAt": 2.6,
+     "openDur": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "reach",
+       "face": "worry",
+       "hold": "key",
+       "look": [
+        8.75,
+        1.0,
+        -2.07
+       ]
+      },
+      {
+       "t": 1.0,
+       "pose": "reach",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 2.8,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        9.6,
+        1.2,
+        -2.2
        ]
       },
       {
        "t": 4.0,
        "pose": "stand",
-       "hold": "key",
-       "face": "sad",
+       "face": "serious",
+       "hold": "",
        "look": [
-        -5.7,
-        1.5,
-        3.0
+        9.6,
+        1.2,
+        -2.2
        ]
       }
-     ]
-    },
-    {
-     "who": "crush",
-     "path": [
-      [
-       -5.75,
-       -6.0
-      ],
-      [
-       -5.75,
-       5.0
-      ]
-     ],
-     "moveDur": 4.8,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "neutral",
-       "hold": "coffee_mug"
-      },
-      {
-       "t": 2.2,
-       "pose": "wave",
-       "face": "happy",
-       "hold": "coffee_mug",
-       "look": [
-        -4.55,
-        1.5,
-        1.0
-       ]
-      },
-      {
-       "t": 3.2,
-       "pose": "walk",
-       "face": "smile",
-       "hold": "coffee_mug"
-      }
-     ]
-    }
-   ],
-   "crowd": 0,
-   "traffic": false
-  },
-  {
-   "set": "street",
-   "era": "past",
-   "place": "YOUR STREET",
-   "label": "SATURDAY",
-   "time": "6:14 PM",
-   "dur": 3.4,
-   "text": "Door two: something smaller, and much worse.",
-   "flash": true,
-   "cam": {
-    "from": [
-     -1.0,
-     1.6,
-     8.5
-    ],
-    "to": [
-     -2.0,
-     1.55,
-     7.6
-    ],
-    "look": [
-     -8.0,
-     1.2,
-     3.2
-    ],
-    "lookTo": [
-     -8.0,
-     1.2,
-     3.2
-    ],
-    "fov": 44
-   },
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      -8.75,
-      3.0
      ],
      "rot": 90,
-     "color": 14183066
-    }
-   ],
-   "chars": [
-    {
-     "who": "you",
      "at": [
-      -5.9,
-      3.6
-     ],
-     "rot": -30,
-     "rotTo": -100,
-     "look": [
-      -8.75,
-      1.2,
-      3.0
-     ],
-     "seq": [
-      {
-       "t": 0,
-       "pose": "stand",
-       "hold": "key",
-       "face": "worry",
-       "look": [
-        -4.85,
-        0.9,
-        1.5
-       ]
-      },
-      {
-       "t": 1.0,
-       "pose": "stand",
-       "hold": "key",
-       "face": "surprise",
-       "look": [
-        -8.75,
-        1.4,
-        3.0
-       ]
-      }
+      7.83,
+      -2.07
      ]
     }
    ],
    "sfx": [
     {
-     "t": 0.2,
-     "name": "impact",
-     "gain": -10
-    }
-   ],
-   "crowd": 0,
-   "traffic": false
-  },
-  {
-   "set": "street",
-   "era": "past",
-   "place": "YOUR STREET",
-   "label": "SATURDAY",
-   "time": "6:15 PM",
-   "dur": 5.0,
-   "text": "The key does not care whose it is.",
-   "cam": {
-    "from": [
-     -3.6,
-     1.5,
-     6.4
-    ],
-    "to": [
-     -4.6,
-     1.45,
-     5.6
-    ],
-    "look": [
-     -8.3,
-     1.2,
-     2.9
-    ],
-    "lookTo": [
-     -8.3,
-     1.2,
-     2.9
-    ],
-    "fov": 44
-   },
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      -8.75,
-      3.0
-     ],
-     "rot": 90,
-     "color": 14183066,
-     "keyAt": 1.6,
-     "openAt": 3.2,
-     "openDur": 1.4,
-     "glow": 16761056
-    }
-   ],
-   "chars": [
-    {
-     "who": "you",
-     "at": [
-      -7.83,
-      2.57
-     ],
-     "rot": -90,
-     "look": [
-      -8.85,
-      1.0,
-      2.57
-     ],
-     "seq": [
-      {
-       "t": 0,
-       "pose": "reach",
-       "hold": "key",
-       "face": "worry"
-      },
-      {
-       "t": 1.6,
-       "pose": "reach",
-       "hold": "",
-       "face": "worry"
-      },
-      {
-       "t": 3.3,
-       "pose": "stand",
-       "hold": "",
-       "face": "surprise",
-       "look": [
-        -9.6,
-        1.2,
-        2.9
-       ]
-      },
-      {
-       "t": 4.6,
-       "pose": "stand",
-       "hold": "",
-       "face": "worry",
-       "look": [
-        -9.6,
-        1.2,
-        2.9
-       ]
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 1.7,
+     "t": 1.1,
      "name": "impact",
      "gain": -6
     },
     {
-     "t": 2.2,
+     "t": 1.6,
      "name": "impact",
      "gain": -8
     },
     {
-     "t": 3.3,
+     "t": 2.8,
      "name": "sparkle",
      "gain": -6
     }
@@ -1294,63 +1231,90 @@
   {
    "set": "street",
    "era": "past",
-   "place": "YOUR STREET",
+   "place": "YOUR STREET, NUMBER 12",
    "label": "SATURDAY",
-   "time": "6:16 PM",
+   "time": "8:50 AM",
    "dur": 2.6,
-   "flash": true,
    "cam": {
     "from": [
-     -5.0,
-     1.4,
-     6.0
+     2.6,
+     1.6,
+     0.6
     ],
     "to": [
-     -5.6,
-     1.4,
-     5.0
+     2.2,
+     1.6,
+     0.0
     ],
     "look": [
-     -8.7,
-     1.15,
-     3.0
+     8.3,
+     1.6,
+     -2.2
     ],
     "lookTo": [
-     -8.7,
-     1.15,
-     3.0
+     8.3,
+     1.6,
+     -2.2
     ],
-    "fov": 46
+    "fov": 52
    },
    "props": [
     {
      "type": "door",
      "at": [
-      -8.75,
-      3.0
+      8.75,
+      -2.5
      ],
-     "rot": 90,
-     "color": 14183066,
-     "open": 1,
-     "glow": 16761056
+     "rot": -90,
+     "color": 5913170,
+     "kind": "house",
+     "number": "12",
+     "glow": 16762746,
+     "glowK": 0.8,
+     "open": 1
     }
    ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -7.83,
-      2.57
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 0.2,
+       "pose": "walk",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": ""
+      }
      ],
-     "to": [
-      -9.2,
-      2.95
+     "hideAt": 2.1,
+     "path": [
+      [
+       7.83,
+       -2.07
+      ],
+      [
+       8.75,
+       -2.15
+      ],
+      [
+       9.9,
+       -2.15
+      ]
      ],
-     "moveDur": 1.6,
      "moveFrom": 0.2,
-     "hideAt": 2.0,
-     "rot": -90,
-     "face": "smile"
+     "moveDur": 1.8,
+     "ease": "smooth"
     }
    ],
    "crowd": 0,
@@ -1360,9 +1324,9 @@
    "set": "room",
    "era": "past",
    "place": "HER ROOM",
-   "label": "DOOR TWO",
-   "time": "9:41 PM",
-   "dur": 4.4,
+   "label": "SATURDAY",
+   "time": "8:52 AM",
+   "dur": 4.6,
    "text": "Her room. Her diary. A tiny lock is no match for the key.",
    "cam": {
     "from": [
@@ -1390,39 +1354,45 @@
    "chars": [
     {
      "who": "you",
-     "path": [
-      [
-       3.0,
-       -1.2
-      ],
-      [
-       1.3,
-       -0.8
-      ],
-      [
-       0.1,
-       -2.75
-      ]
-     ],
-     "moveDur": 3.4,
-     "face": "worry",
      "seq": [
       {
        "t": 0,
        "pose": "walk",
-       "face": "worry"
-      },
-      {
-       "t": 3.4,
-       "pose": "pickup",
        "face": "worry",
        "look": [
         0.1,
         0.6,
         -3.55
        ]
+      },
+      {
+       "t": 3.3,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 3.6,
+       "pose": "reach",
+       "face": "worry"
       }
-     ]
+     ],
+     "path": [
+      [
+       3.1,
+       -1.2
+      ],
+      [
+       1.3,
+       -0.9
+      ],
+      [
+       0.1,
+       -2.75
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.3,
+     "ease": "smooth"
     }
    ],
    "items": [
@@ -1436,7 +1406,7 @@
      "phases": [
       {
        "t": 4.1,
-       "dur": 0.5,
+       "dur": 0.4,
        "move": {
         "to": "hand:you:1"
        }
@@ -1451,7 +1421,7 @@
      "gain": -8
     },
     {
-     "t": 4.2,
+     "t": 4.1,
      "name": "click",
      "gain": -4
     }
@@ -1464,9 +1434,10 @@
       -1.2
      ],
      "rot": -90,
-     "color": 14183066,
+     "color": 5913170,
      "open": 1,
-     "glow": 16761056
+     "glow": 16762746,
+     "glowK": 0.8
     },
     {
      "type": "poster",
@@ -1492,9 +1463,9 @@
    "set": "room",
    "era": "past",
    "place": "HER ROOM",
-   "label": "DOOR TWO",
-   "time": "9:41 PM",
-   "dur": 5.6,
+   "label": "SATURDAY",
+   "time": "8:52 AM",
+   "dur": 5.0,
    "text": "Page 212: \"The guy in the yellow hoodie waved AGAIN.\"",
    "cam": {
     "from": [
@@ -1522,11 +1493,6 @@
    "chars": [
     {
      "who": "you",
-     "at": [
-      0.1,
-      -2.75
-     ],
-     "rot": 180,
      "seq": [
       {
        "t": 0,
@@ -1541,23 +1507,18 @@
       {
        "t": 2.6,
        "pose": "hold",
-       "face": "surprise",
-       "look": [
-        0.1,
-        1.2,
-        -2.6
-       ]
+       "face": "surprise"
       },
       {
-       "t": 4.2,
+       "t": 3.9,
        "pose": "hold",
-       "face": "happy",
-       "look": [
-        0.1,
-        1.2,
-        -2.6
-       ]
+       "face": "happy"
       }
+     ],
+     "rot": 180,
+     "at": [
+      0.1,
+      -2.75
      ]
     }
    ],
@@ -1595,9 +1556,10 @@
       -1.2
      ],
      "rot": -90,
-     "color": 14183066,
+     "color": 5913170,
      "open": 1,
-     "glow": 16761056
+     "glow": 16762746,
+     "glowK": 0.8
     },
     {
      "type": "poster",
@@ -1623,9 +1585,9 @@
    "set": "room",
    "era": "past",
    "place": "HER ROOM",
-   "label": "DOOR TWO",
-   "time": "9:41 PM",
-   "dur": 4.0,
+   "label": "SATURDAY",
+   "time": "8:52 AM",
+   "dur": 4.4,
    "text": "You close it. Some pages are not yours to read.",
    "cam": {
     "from": [
@@ -1653,40 +1615,60 @@
    "chars": [
     {
      "who": "you",
-     "at": [
-      0.1,
-      -2.75
-     ],
-     "to": [
-      3.5,
-      -1.2
-     ],
-     "moveFrom": 2.6,
-     "moveDur": 1.8,
-     "hideAt": 4.6,
-     "rot": 180,
      "seq": [
       {
        "t": 0,
        "pose": "hold",
-       "face": "happy"
-      },
-      {
-       "t": 1.4,
-       "pose": "pickup",
-       "face": "smile",
+       "face": "happy",
        "look": [
         0.1,
-        0.5,
-        -3.55
+        0.8,
+        -3.2
        ]
       },
       {
-       "t": 2.6,
+       "t": 1.3,
+       "pose": "reach",
+       "face": "smile"
+      },
+      {
+       "t": 2.5,
        "pose": "walk",
+       "face": "smile",
+       "look": [
+        3.5,
+        1.4,
+        -1.2
+       ]
+      },
+      {
+       "t": 4.2,
+       "pose": "stand",
        "face": "smile"
       }
-     ]
+     ],
+     "hideAt": 4.3,
+     "path": [
+      [
+       0.1,
+       -2.75
+      ],
+      [
+       0.1,
+       -2.75
+      ],
+      [
+       1.6,
+       -1.0
+      ],
+      [
+       3.6,
+       -1.2
+      ]
+     ],
+     "moveFrom": 2.5,
+     "moveDur": 1.9,
+     "ease": "smooth"
     }
    ],
    "items": [
@@ -1727,9 +1709,10 @@
       -1.2
      ],
      "rot": -90,
-     "color": 14183066,
+     "color": 5913170,
      "open": 1,
-     "glow": 16761056
+     "glow": 16762746,
+     "glowK": 0.8
     },
     {
      "type": "poster",
@@ -1752,329 +1735,87 @@
    "traffic": false
   },
   {
-   "set": "street",
+   "set": "park",
    "era": "past",
-   "place": "YOUR STREET",
+   "place": "THE BIG HOUSE",
    "label": "SATURDAY",
    "time": "6:40 PM",
    "dur": 3.6,
    "text": "Door three: the gate nobody dares to open.",
-   "flash": true,
    "cam": {
     "from": [
-     -1.0,
+     3.0,
      1.6,
-     8.5
+     6.6
     ],
     "to": [
-     -2.0,
-     1.55,
-     7.6
-    ],
-    "look": [
-     -8.0,
-     1.2,
-     3.2
-    ],
-    "lookTo": [
-     -8.0,
-     1.2,
-     3.2
-    ],
-    "fov": 44
-   },
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      -8.75,
-      3.0
-     ],
-     "rot": 90,
-     "color": 2106412
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      5.6
-     ],
-     "rot": 90,
-     "len": 3.8
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      0.9
-     ],
-     "rot": 90,
-     "len": 2.8
-    }
-   ],
-   "chars": [
-    {
-     "who": "you",
-     "at": [
-      -5.9,
-      3.6
-     ],
-     "rot": -30,
-     "rotTo": -100,
-     "look": [
-      -8.75,
-      1.2,
-      3.0
-     ],
-     "seq": [
-      {
-       "t": 0,
-       "pose": "stand",
-       "hold": "key",
-       "face": "worry",
-       "look": [
-        -4.85,
-        0.9,
-        1.5
-       ]
-      },
-      {
-       "t": 1.0,
-       "pose": "stand",
-       "hold": "key",
-       "face": "serious",
-       "look": [
-        -8.75,
-        1.4,
-        3.0
-       ]
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 0.2,
-     "name": "impact",
-     "gain": -10
-    }
-   ],
-   "crowd": 0,
-   "traffic": false
-  },
-  {
-   "set": "street",
-   "era": "past",
-   "place": "YOUR STREET",
-   "label": "SATURDAY",
-   "time": "6:17 PM",
-   "dur": 5.2,
-   "text": "The gate creaks open. Whatever is in there, you are about to meet it.",
-   "cam": {
-    "from": [
-     -3.6,
-     1.5,
-     6.4
-    ],
-    "to": [
-     -4.6,
-     1.45,
-     5.6
-    ],
-    "look": [
-     -8.3,
-     1.2,
-     2.9
-    ],
-    "lookTo": [
-     -8.3,
-     1.2,
-     2.9
-    ],
-    "fov": 44
-   },
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      -8.75,
-      3.0
-     ],
-     "rot": 90,
-     "color": 2106412,
-     "keyAt": 1.6,
-     "openAt": 3.2,
-     "openDur": 1.4,
-     "glow": 12124088
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      5.6
-     ],
-     "rot": 90,
-     "len": 3.8
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      0.9
-     ],
-     "rot": 90,
-     "len": 2.8
-    }
-   ],
-   "chars": [
-    {
-     "who": "you",
-     "at": [
-      -7.83,
-      2.57
-     ],
-     "rot": -90,
-     "look": [
-      -8.85,
-      1.0,
-      2.57
-     ],
-     "seq": [
-      {
-       "t": 0,
-       "pose": "reach",
-       "hold": "key",
-       "face": "serious"
-      },
-      {
-       "t": 1.6,
-       "pose": "reach",
-       "hold": "",
-       "face": "serious"
-      },
-      {
-       "t": 3.3,
-       "pose": "stand",
-       "hold": "",
-       "face": "surprise",
-       "look": [
-        -9.6,
-        1.2,
-        2.9
-       ]
-      },
-      {
-       "t": 4.6,
-       "pose": "stand",
-       "hold": "",
-       "face": "worry",
-       "look": [
-        -9.6,
-        1.2,
-        2.9
-       ]
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "t": 1.7,
-     "name": "impact",
-     "gain": -6
-    },
-    {
-     "t": 2.2,
-     "name": "impact",
-     "gain": -8
-    },
-    {
-     "t": 3.3,
-     "name": "sparkle",
-     "gain": -6
-    }
-   ],
-   "crowd": 0,
-   "traffic": false
-  },
-  {
-   "set": "street",
-   "era": "past",
-   "place": "YOUR STREET",
-   "label": "SATURDAY",
-   "time": "6:18 PM",
-   "dur": 2.6,
-   "flash": true,
-   "cam": {
-    "from": [
-     -5.0,
-     1.4,
-     6.0
-    ],
-    "to": [
-     -5.6,
-     1.4,
+     2.2,
+     1.6,
      5.0
     ],
     "look": [
-     -8.7,
-     1.15,
-     3.0
+     0.0,
+     1.4,
+     -3.0
     ],
     "lookTo": [
-     -8.7,
-     1.15,
-     3.0
+     0.0,
+     1.4,
+     -3.0
     ],
-    "fov": 46
+    "fov": 50
    },
    "props": [
     {
      "type": "door",
      "at": [
-      -8.75,
-      3.0
+      0.0,
+      -3.0
      ],
-     "rot": 90,
+     "rot": 0,
      "color": 2106412,
-     "open": 1,
-     "glow": 12124088
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      5.6
-     ],
-     "rot": 90,
-     "len": 3.8
-    },
-    {
-     "type": "fence",
-     "at": [
-      -8.8,
-      0.9
-     ],
-     "rot": 90,
-     "len": 2.8
+     "kind": "gate"
     }
    ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -7.83,
-      2.57
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "worry",
+       "hold": "key"
+      },
+      {
+       "t": 3.0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "key",
+       "look": [
+        0.43,
+        1.2,
+        -3.0
+       ]
+      }
      ],
-     "to": [
-      -9.2,
-      2.95
+     "path": [
+      [
+       3.6,
+       7.5
+      ],
+      [
+       1.8,
+       2.4
+      ],
+      [
+       0.43,
+       -2.08
+      ]
      ],
-     "moveDur": 1.6,
-     "moveFrom": 0.2,
-     "hideAt": 2.0,
-     "rot": -90,
-     "face": "smile"
+     "moveFrom": 0,
+     "moveDur": 3.3,
+     "ease": "smooth"
     }
    ],
    "crowd": 0,
@@ -2083,61 +1824,167 @@
   {
    "set": "park",
    "era": "past",
-   "place": "THAT HOUSE",
-   "label": "DOOR THREE",
-   "time": "7:15 PM",
+   "place": "THE BIG HOUSE",
+   "label": "SATURDAY",
+   "time": "6:40 PM",
+   "dur": 5.0,
+   "text": "The gate swings open. Whatever is in there, you will meet it.",
+   "cam": {
+    "from": [
+     2.2,
+     1.6,
+     2.8
+    ],
+    "to": [
+     1.6,
+     1.6,
+     2.0
+    ],
+    "look": [
+     0.0,
+     1.3,
+     -3.0
+    ],
+    "lookTo": [
+     0.0,
+     1.3,
+     -3.0
+    ],
+    "fov": 50
+   },
    "props": [
     {
      "type": "door",
      "at": [
-      -1.0,
-      -1.0
+      0.0,
+      -3.0
      ],
      "rot": 0,
      "color": 2106412,
-     "open": 1,
-     "glow": 12124088
+     "kind": "gate",
+     "keyAt": 1.0,
+     "openAt": 2.6,
+     "openDur": 1.4
     }
    ],
-   "dur": 4.6,
-   "text": "SURPRISE!",
-   "cam": {
-    "from": [
-     -0.6,
-     1.7,
-     6.0
-    ],
-    "to": [
-     -0.2,
-     1.7,
-     5.6
-    ],
-    "look": [
-     1.5,
-     1.1,
-     0.6
-    ],
-    "lookTo": [
-     1.5,
-     1.1,
-     0.6
-    ],
-    "fov": 58
-   },
    "chars": [
     {
      "who": "you",
-     "path": [
-      [
-       -1.0,
-       -0.6
-      ],
-      [
-       -0.3,
-       0.9
-      ]
+     "seq": [
+      {
+       "t": 0,
+       "pose": "reach",
+       "face": "worry",
+       "hold": "key",
+       "look": [
+        0.43,
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "t": 1.0,
+       "pose": "reach",
+       "face": "worry",
+       "hold": ""
+      },
+      {
+       "t": 2.8,
+       "pose": "stand",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        0.0,
+        1.4,
+        -6.0
+       ]
+      },
+      {
+       "t": 4.0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        0.0,
+        1.4,
+        -6.0
+       ]
+      }
      ],
-     "moveDur": 1.4,
+     "rot": -180,
+     "at": [
+      0.43,
+      -2.08
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.1,
+     "name": "impact",
+     "gain": -6
+    },
+    {
+     "t": 1.6,
+     "name": "impact",
+     "gain": -8
+    },
+    {
+     "t": 2.8,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "THE BIG HOUSE",
+   "label": "SATURDAY",
+   "time": "6:40 PM",
+   "dur": 4.4,
+   "text": "SURPRISE!",
+   "cam": {
+    "from": [
+     0.1,
+     1.6,
+     0.8
+    ],
+    "to": [
+     0.1,
+     1.6,
+     0.3
+    ],
+    "look": [
+     0.0,
+     1.3,
+     -6.0
+    ],
+    "lookTo": [
+     0.0,
+     1.3,
+     -6.0
+    ],
+    "fov": 56
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      0.0,
+      -3.0
+     ],
+     "rot": 0,
+     "color": 2106412,
+     "kind": "gate",
+     "open": 1
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
      "seq": [
       {
        "t": 0,
@@ -2145,162 +1992,178 @@
        "face": "smile"
       },
       {
-       "t": 1.5,
+       "t": 1.9,
        "pose": "stand",
        "face": "surprise",
        "look": [
-        1.6,
+        0.0,
         1.4,
-        0.9
+        -7.0
        ]
       }
      ],
-     "rotTo": 90
+     "path": [
+      [
+       0.43,
+       -2.08
+      ],
+      [
+       0.1,
+       -3.0
+      ],
+      [
+       0.1,
+       -4.3
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 2.2,
+     "ease": "smooth"
     },
     {
      "who": "gran",
-     "at": [
-      1.3,
-      0.4
-     ],
-     "rot": -80,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "smile",
        "look": [
-        -0.7,
+        0.0,
         1.4,
-        -0.6
+        -3.0
        ]
       },
       {
-       "t": 1.4,
+       "t": 1.7,
        "pose": "cheer",
        "face": "happy",
        "hold": "balloon"
       }
-     ]
-    },
-    {
-     "who": "clown",
-     "at": [
-      1.7,
-      1.6
      ],
-     "rot": -100,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "stand",
-       "face": "smile",
-       "look": [
-        -0.7,
-        1.4,
-        -0.6
-       ]
-      },
-      {
-       "t": 1.4,
-       "pose": "cheer",
-       "face": "happy",
-       "hold": "balloon"
-      }
+     "rot": 0,
+     "at": [
+      -1.5,
+      -6.2
      ]
     },
     {
      "who": "boy",
-     "at": [
-      2.7,
-      0.5
-     ],
-     "rot": -80,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "smile",
        "look": [
-        -0.7,
+        0.0,
         1.4,
-        -0.6
+        -3.0
        ]
       },
       {
-       "t": 1.4,
+       "t": 1.7,
        "pose": "cheer",
        "face": "happy",
        "hold": "balloon"
       }
+     ],
+     "rot": 0,
+     "at": [
+      1.6,
+      -6.2
+     ]
+    },
+    {
+     "who": "clown",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "look": [
+        0.0,
+        1.4,
+        -3.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": "balloon"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.6,
+      -7.3
      ]
     },
     {
      "who": "gramps",
-     "at": [
-      2.8,
-      1.8
-     ],
-     "rot": -100,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "smile",
        "look": [
-        -0.7,
+        0.0,
         1.4,
-        -0.6
+        -3.0
        ]
       },
       {
-       "t": 1.4,
+       "t": 1.7,
        "pose": "cheer",
        "face": "happy",
        "hold": "balloon"
       }
+     ],
+     "rot": 0,
+     "at": [
+      1.0,
+      -7.5
      ]
     },
     {
      "who": "dancer",
-     "at": [
-      2.2,
-      -0.7
-     ],
-     "rot": -70,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "smile",
        "look": [
-        -0.7,
+        0.0,
         1.4,
-        -0.6
+        -3.0
        ]
       },
       {
-       "t": 1.4,
+       "t": 1.7,
        "pose": "cheer",
        "face": "happy",
        "hold": "balloon"
       }
+     ],
+     "rot": 0,
+     "at": [
+      0.2,
+      -8.4
      ]
     }
    ],
    "sfx": [
     {
-     "t": 1.4,
+     "t": 1.8,
      "name": "pop",
      "gain": -4
     },
     {
-     "t": 1.5,
+     "t": 1.9,
      "name": "sparkle",
      "gain": -6
     },
     {
-     "t": 1.6,
+     "t": 2.0,
      "name": "chime",
      "gain": -8
     }
@@ -2311,64 +2174,59 @@
   {
    "set": "park",
    "era": "past",
-   "place": "THAT HOUSE",
-   "label": "DOOR THREE",
-   "time": "7:15 PM",
-   "props": [
-    {
-     "type": "door",
-     "at": [
-      -1.0,
-      -1.0
-     ],
-     "rot": 0,
-     "color": 2106412,
-     "open": 1,
-     "glow": 12124088
-    }
-   ],
+   "place": "THE BIG HOUSE",
+   "label": "SATURDAY",
+   "time": "6:40 PM",
    "dur": 4.2,
    "text": "Wrong house. Free cake. Best door yet.",
    "cam": {
     "from": [
-     -0.2,
+     0.9,
      1.7,
-     5.0
+     0.6
     ],
     "to": [
-     0.1,
+     0.5,
      1.7,
-     4.6
+     0.2
     ],
     "look": [
-     0.9,
+     0.0,
      1.2,
-     0.7
+     -5.2
     ],
     "lookTo": [
-     0.9,
+     0.0,
      1.2,
-     0.7
+     -5.2
     ],
-    "fov": 54
+    "fov": 52
    },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      0.0,
+      -3.0
+     ],
+     "rot": 0,
+     "color": 2106412,
+     "kind": "gate",
+     "open": 1
+    }
+   ],
    "chars": [
     {
      "who": "you",
-     "at": [
-      -0.3,
-      0.9
-     ],
-     "rot": 90,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "worry",
        "look": [
-        0.9,
+        0.0,
         1.4,
-        1.4
+        -6.2
        ]
       },
       {
@@ -2376,87 +2234,98 @@
        "pose": "stand",
        "face": "happy",
        "look": [
-        0.9,
+        0.0,
         1.0,
-        1.4
+        -5.6
        ]
       },
       {
        "t": 3.4,
        "pose": "stand",
-       "face": "smile",
-       "look": [
-        0.9,
-        1.4,
-        1.4
-       ]
+       "face": "smile"
       }
+     ],
+     "rot": 0,
+     "at": [
+      0.0,
+      -4.4
      ]
     },
     {
      "who": "gran",
-     "at": [
-      1.0,
-      0.9
-     ],
-     "rot": -90,
      "seq": [
       {
        "t": 0,
        "pose": "stand",
        "face": "smile",
+       "hold": "cake_slice",
        "look": [
-        -0.3,
+        0.0,
         1.4,
-        0.9
+        -4.4
        ]
       },
       {
-       "t": 1.0,
+       "t": 1.6,
        "pose": "reach",
        "face": "happy",
        "hold": "cake_slice"
       },
       {
-       "t": 2.4,
+       "t": 2.6,
        "pose": "stand",
        "face": "happy",
        "hold": ""
       }
+     ],
+     "rot": 0,
+     "at": [
+      -0.2,
+      -5.4
      ]
     },
     {
      "who": "clown",
-     "at": [
-      1.9,
-      1.9
+     "seq": [
+      {
+       "t": 0,
+       "pose": "cheer",
+       "face": "happy"
+      }
      ],
-     "rot": -110,
-     "pose": "cheer",
-     "face": "happy"
+     "rot": -20,
+     "at": [
+      1.2,
+      -6.4
+     ]
     },
     {
      "who": "boy",
-     "at": [
-      1.8,
-      -0.2
+     "seq": [
+      {
+       "t": 0,
+       "pose": "cheer",
+       "face": "happy"
+      }
      ],
-     "rot": -80,
-     "pose": "cheer",
-     "face": "happy"
+     "rot": 20,
+     "at": [
+      -1.5,
+      -6.6
+     ]
     }
    ],
    "items": [
     {
      "type": "cake_slice",
      "pos": [
-      0.7,
+      0.1,
       1.0,
-      0.9
+      -5.2
      ],
      "phases": [
       {
-       "t": 1.6,
+       "t": 1.9,
        "dur": 0.5,
        "move": {
         "to": "hand:you:1"
@@ -2467,7 +2336,7 @@
    ],
    "sfx": [
     {
-     "t": 1.8,
+     "t": 2.0,
      "name": "pop",
      "gain": -6
     }
@@ -2481,7 +2350,7 @@
    "place": "YOUR STREET",
    "label": "SATURDAY",
    "time": "7:30 PM",
-   "dur": 6.0,
+   "dur": 5.4,
    "text": "The best door has no lock. You just knock. \"Hi.\"",
    "cam": {
     "from": [
@@ -2509,11 +2378,6 @@
    "chars": [
     {
      "who": "crush",
-     "at": [
-      -5.65,
-      -1.0
-     ],
-     "rot": 90,
      "seq": [
       {
        "t": 0,
@@ -2522,33 +2386,26 @@
        "hold": "coffee_mug"
       },
       {
-       "t": 3.2,
+       "t": 3.0,
        "pose": "wave",
        "face": "surprise",
        "hold": ""
       },
       {
-       "t": 4.4,
+       "t": 4.2,
        "pose": "stand",
        "face": "happy",
        "hold": "coffee_mug"
       }
+     ],
+     "rot": 90,
+     "at": [
+      -5.65,
+      -1.0
      ]
     },
     {
      "who": "you",
-     "path": [
-      [
-       -4.75,
-       3.4
-      ],
-      [
-       -4.75,
-       -0.2
-      ]
-     ],
-     "moveDur": 3.0,
-     "rot": 180,
      "seq": [
       {
        "t": 0,
@@ -2567,12 +2424,25 @@
         -1.0
        ]
       }
-     ]
+     ],
+     "path": [
+      [
+       -4.75,
+       3.4
+      ],
+      [
+       -4.75,
+       -0.2
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.0,
+     "ease": "smooth"
     }
    ],
    "sfx": [
     {
-     "t": 3.3,
+     "t": 3.2,
      "name": "chime",
      "gain": -8
     }
@@ -2586,7 +2456,7 @@
    "place": "YOUR STREET",
    "label": "SATURDAY",
    "time": "7:34 PM",
-   "dur": 4.6,
+   "dur": 4.4,
    "text": "Which door would you open first?",
    "cam": {
     "from": [
@@ -2614,6 +2484,18 @@
    "chars": [
     {
      "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy"
+      },
+      {
+       "t": 0.6,
+       "pose": "walk",
+       "face": "happy"
+      }
+     ],
      "path": [
       [
        -4.75,
@@ -2624,17 +2506,26 @@
        -9.0
       ]
      ],
-     "moveDur": 5.0,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "happy"
-      }
-     ]
+     "moveFrom": 0.6,
+     "moveDur": 4.6,
+     "ease": "smooth"
     },
     {
      "who": "crush",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy",
+       "hold": "coffee_mug"
+      },
+      {
+       "t": 0.6,
+       "pose": "walk",
+       "face": "happy",
+       "hold": "coffee_mug"
+      }
+     ],
      "path": [
       [
        -5.65,
@@ -2645,18 +2536,24 @@
        -9.0
       ]
      ],
-     "moveDur": 5.0,
+     "moveFrom": 0.6,
+     "moveDur": 4.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "kid",
      "seq": [
       {
        "t": 0,
        "pose": "walk",
-       "face": "happy",
-       "hold": "coffee_mug"
+       "face": "neutral"
+      },
+      {
+       "t": 2.8,
+       "pose": "pickup",
+       "face": "surprise"
       }
-     ]
-    },
-    {
-     "who": "kid",
+     ],
      "path": [
       [
        -4.9,
@@ -2667,19 +2564,9 @@
        0.3
       ]
      ],
-     "moveDur": 3.2,
-     "seq": [
-      {
-       "t": 0,
-       "pose": "walk",
-       "face": "neutral"
-      },
-      {
-       "t": 3.2,
-       "pose": "pickup",
-       "face": "surprise"
-      }
-     ]
+     "moveFrom": 0,
+     "moveDur": 2.8,
+     "ease": "smooth"
     }
    ],
    "items": [
@@ -2694,7 +2581,7 @@
    ],
    "sfx": [
     {
-     "t": 3.4,
+     "t": 3.2,
      "name": "sparkle",
      "gain": -6
     }
