@@ -1,0 +1,2025 @@
+{
+ "title": "What if you woke up in the Spartan era?",
+ "mood": "tense",
+ "res": 1,
+ "out": "sparta.mp4",
+ "cast": {
+  "you": {
+   "skin": 15251855,
+   "hair": 4860954,
+   "hairStyle": "short",
+   "top": 3820138,
+   "bottom": 2766160,
+   "shoes": 15921906,
+   "style": "hoodie"
+  },
+  "cap": {
+   "skin": 12157016,
+   "hair": 2759184,
+   "hairStyle": "short",
+   "top": 12157016,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.12,
+   "faceGear": "beard"
+  },
+  "s1": {
+   "skin": 12157016,
+   "hair": 1840144,
+   "hairStyle": "short",
+   "top": 12157016,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.0
+  },
+  "s2": {
+   "skin": 14262386,
+   "hair": 4860954,
+   "hairStyle": "short",
+   "top": 14262386,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "shield",
+   "scale": 1.0
+  },
+  "s3": {
+   "skin": 10119750,
+   "hair": 2759184,
+   "hairStyle": "short",
+   "top": 10119750,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.0
+  },
+  "s4": {
+   "skin": 12615760,
+   "hair": 1840144,
+   "hairStyle": "short",
+   "top": 12615760,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.0
+  },
+  "s5": {
+   "skin": 14262386,
+   "hair": 4860954,
+   "hairStyle": "short",
+   "top": 14262386,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "shield",
+   "scale": 1.0
+  },
+  "s6": {
+   "skin": 13210218,
+   "hair": 2759184,
+   "hairStyle": "short",
+   "top": 13210218,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.0
+  },
+  "s7": {
+   "skin": 12157016,
+   "hair": 1840144,
+   "hairStyle": "short",
+   "top": 12157016,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "spear",
+   "scale": 1.0
+  },
+  "s8": {
+   "skin": 14262386,
+   "hair": 4860954,
+   "hairStyle": "short",
+   "top": 14262386,
+   "bottom": 10099740,
+   "shoes": 6965802,
+   "hat": "knight",
+   "hatColor": 12159546,
+   "accent": 10491928,
+   "body": "cape",
+   "bodyColor": 10491928,
+   "hold": "shield",
+   "scale": 1.0
+  }
+ },
+ "shots": [
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "5:40 AM",
+   "dur": 4.6,
+   "title": {
+    "text": "What if you woke up in the Spartan era?",
+    "hl": "Spartan era"
+   },
+   "text": "You wake up. The bed is straw. The ceiling is stone.",
+   "cam": {
+    "from": [
+     1.4,
+     1.5,
+     3.4
+    ],
+    "to": [
+     0.9,
+     1.5,
+     2.9
+    ],
+    "look": [
+     -3.4,
+     0.9,
+     0.8
+    ],
+    "lookTo": [
+     -3.4,
+     0.9,
+     0.8
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "sleepy",
+       "look": [
+        0.0,
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "t": 2.6,
+       "pose": "sit",
+       "face": "surprise"
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 3.0,
+     "name": "pop",
+     "gain": -8
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "5:42 AM",
+   "dur": 4.0,
+   "text": "You reach for your phone. There is no signal. Of course.",
+   "cam": {
+    "pov": {
+     "at": [
+      -3.3,
+      0.8
+     ],
+     "eye": 1.0,
+     "yaw": 75,
+     "pitch": -8,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "noservice",
+    "data": {
+     "title": "No Service",
+     "sub": "Searching for 2,500 years"
+    }
+   },
+   "sfx": [
+    {
+     "t": 1.5,
+     "name": "buzz",
+     "gain": -10
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "5:45 AM",
+   "dur": 4.6,
+   "text": "A very large man stares at you.",
+   "cam": {
+    "from": [
+     -4.1,
+     1.5,
+     3.2
+    ],
+    "to": [
+     -3.9,
+     1.5,
+     2.8
+    ],
+    "look": [
+     -1.8,
+     1.3,
+     0.8
+    ],
+    "lookTo": [
+     -1.8,
+     1.3,
+     0.8
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "worry",
+       "look": [
+        -2.0,
+        1.6,
+        0.8
+       ]
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    },
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      },
+      {
+       "t": 2.4,
+       "pose": "stand",
+       "face": "serious",
+       "look": [
+        -3.5,
+        1.5,
+        0.8
+       ]
+      }
+     ],
+     "ease": "smooth",
+     "path": [
+      [
+       1.3,
+       -6.0
+      ],
+      [
+       1.3,
+       -0.4
+      ],
+      [
+       -1.9,
+       0.8
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "steps",
+     "gain": -8
+    },
+    {
+     "t": 2.6,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "5:46 AM",
+   "dur": 4.4,
+   "text": "\"You. Are you here to train?\" You nod. Quickly.",
+   "cam": {
+    "from": [
+     -4.1,
+     1.6,
+     3.0
+    ],
+    "to": [
+     -3.9,
+     1.6,
+     2.6
+    ],
+    "look": [
+     -2.6,
+     1.3,
+     0.8
+    ],
+    "lookTo": [
+     -2.6,
+     1.3,
+     0.8
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "worry",
+       "look": [
+        -1.9,
+        1.6,
+        0.8
+       ]
+      },
+      {
+       "t": 2.4,
+       "pose": "sit",
+       "face": "surprise"
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    },
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "talk",
+       "face": "serious",
+       "look": [
+        -3.5,
+        1.4,
+        0.8
+       ]
+      },
+      {
+       "t": 2.8,
+       "pose": "stand",
+       "face": "smile"
+      }
+     ],
+     "rot": -90,
+     "at": [
+      -2.0,
+      0.8
+     ]
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "6:00 AM",
+   "dur": 4.6,
+   "text": "Breakfast is black broth. It tastes like regret.",
+   "cam": {
+    "from": [
+     2.6,
+     1.6,
+     3.4
+    ],
+    "to": [
+     2.0,
+     1.6,
+     2.8
+    ],
+    "look": [
+     -1.2,
+     0.9,
+     0.6
+    ],
+    "lookTo": [
+     -1.2,
+     0.9,
+     0.6
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hold",
+       "face": "serious",
+       "hold": "soup_bowl",
+       "look": [
+        -3.0,
+        0.9,
+        0.8
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "hold",
+       "face": "worry",
+       "hold": "soup_bowl"
+      },
+      {
+       "t": 2.8,
+       "pose": "hold",
+       "face": "sad",
+       "hold": "soup_bowl"
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    },
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "happy",
+       "hold": "soup_bowl"
+      },
+      {
+       "t": 2.0,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": "soup_bowl"
+      }
+     ],
+     "rot": -90,
+     "seat": 0.45,
+     "at": [
+      3.55,
+      0.8
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "happy",
+       "hold": "soup_bowl"
+      }
+     ],
+     "rot": -90,
+     "seat": 0.45,
+     "at": [
+      3.55,
+      -1.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 2.2,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "yard",
+   "label": "DAY ONE",
+   "time": "8:00 AM",
+   "dur": 4.6,
+   "text": "Training starts at sunrise. Every single day.",
+   "cam": {
+    "from": [
+     7.0,
+     2.4,
+     9.0
+    ],
+    "to": [
+     5.8,
+     2.2,
+     8.0
+    ],
+    "look": [
+     -1.0,
+     1.2,
+     0.0
+    ],
+    "lookTo": [
+     -1.0,
+     1.2,
+     0.0
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 0.9500000000000001,
+       "pose": "point",
+       "face": "serious"
+      },
+      {
+       "t": 2.35,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 3.15,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -2.8,
+      1.2
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 1.1,
+       "pose": "point",
+       "face": "serious"
+      },
+      {
+       "t": 2.5,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 3.3,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -1.1,
+      1.2
+     ]
+    },
+    {
+     "who": "s3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 1.25,
+       "pose": "point",
+       "face": "serious"
+      },
+      {
+       "t": 2.6500000000000004,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 3.45,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.5999999999999996,
+      1.2
+     ]
+    },
+    {
+     "who": "s4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 1.4,
+       "pose": "point",
+       "face": "serious"
+      },
+      {
+       "t": 2.8000000000000003,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 3.6,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      2.3,
+      1.2
+     ]
+    },
+    {
+     "who": "s5",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 1.55,
+       "pose": "point",
+       "face": "serious"
+      },
+      {
+       "t": 2.95,
+       "pose": "stand",
+       "face": "serious"
+      },
+      {
+       "t": 3.75,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      4.0,
+      1.2
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 1.0,
+       "pose": "point",
+       "face": "worry"
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 3.2,
+       "pose": "point",
+       "face": "worry"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      4.6,
+      1.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "t": 3.0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "place": "THE TRAINING YARD",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "yard",
+   "label": "DAY ONE",
+   "time": "9:30 AM",
+   "dur": 4.4,
+   "text": "Your shield weighs more than you do.",
+   "cam": {
+    "from": [
+     2.6,
+     1.1,
+     4.4
+    ],
+    "to": [
+     2.0,
+     1.1,
+     3.8
+    ],
+    "look": [
+     0.0,
+     0.8,
+     0.8
+    ],
+    "lookTo": [
+     0.0,
+     0.8,
+     0.8
+    ],
+    "fov": 48
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "shield",
+       "look": [
+        0.0,
+        0.2,
+        0.0
+       ]
+      },
+      {
+       "t": 1.4,
+       "pose": "slump",
+       "face": "sad",
+       "hold": "shield"
+      },
+      {
+       "t": 3.0,
+       "pose": "slump",
+       "face": "sleepy",
+       "hold": "shield"
+      }
+     ],
+     "rot": 90,
+     "at": [
+      0.0,
+      0.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.4,
+     "name": "thud",
+     "gain": -8
+    }
+   ],
+   "place": "THE TRAINING YARD",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "yard",
+   "label": "DAY ONE",
+   "time": "10:10 AM",
+   "dur": 4.2,
+   "text": "\"Spartans do not complain,\" says the captain.",
+   "cam": {
+    "from": [
+     -1.8,
+     1.6,
+     6.0
+    ],
+    "to": [
+     -2.2,
+     1.6,
+     5.6
+    ],
+    "look": [
+     1.2,
+     1.3,
+     0.8
+    ],
+    "lookTo": [
+     1.2,
+     1.3,
+     0.8
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "talk",
+       "face": "serious",
+       "look": [
+        3.2,
+        1.4,
+        0.8
+       ]
+      },
+      {
+       "t": 2.2,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 90,
+     "at": [
+      0.6,
+      0.8
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "look": [
+        0.6,
+        1.5,
+        0.8
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "shrug",
+       "face": "worry"
+      }
+     ],
+     "rot": -90,
+     "at": [
+      2.2,
+      0.8
+     ]
+    }
+   ],
+   "place": "THE TRAINING YARD",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "",
+   "label": "DAY ONE",
+   "time": "3:30 PM",
+   "dur": 5.0,
+   "text": "In the afternoon, the army marches. You march too.",
+   "cam": {
+    "from": [
+     1.6,
+     1.0,
+     11.0
+    ],
+    "to": [
+     0.4,
+     1.2,
+     10.0
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0.0
+    ],
+    "lookTo": [
+     0.0,
+     1.4,
+     0.0
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       -1.0,
+       -14.0
+      ],
+      [
+       -1.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       1.0,
+       -14.0
+      ],
+      [
+       1.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       3.0,
+       -14.0
+      ],
+      [
+       3.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       -3.0,
+       -16.2
+      ],
+      [
+       -3.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s5",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       -2.0,
+       -16.2
+      ],
+      [
+       -2.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s6",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       0.0,
+       -16.2
+      ],
+      [
+       0.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s7",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       2.0,
+       -16.2
+      ],
+      [
+       2.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "s8",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       -4.0,
+       -18.4
+      ],
+      [
+       -4.0,
+       7
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       0.0,
+       -15.5
+      ],
+      [
+       0.0,
+       6.5
+      ]
+     ],
+     "moveFrom": 0.2,
+     "moveDur": 4.8,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "steps",
+     "gain": -6
+    },
+    {
+     "t": 1.0,
+     "name": "steps",
+     "gain": -6
+    },
+    {
+     "t": 2.0,
+     "name": "steps",
+     "gain": -6
+    }
+   ],
+   "place": "SPARTA",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "9:30 PM",
+   "dur": 4.6,
+   "text": "At night they tell you about the pass.",
+   "cam": {
+    "from": [
+     0.8,
+     1.6,
+     4.2
+    ],
+    "to": [
+     0.3,
+     1.6,
+     3.6
+    ],
+    "look": [
+     0.0,
+     1.4,
+     -0.6
+    ],
+    "lookTo": [
+     0.0,
+     1.4,
+     -0.6
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "talk",
+       "face": "serious",
+       "look": [
+        -3.0,
+        1.2,
+        0.8
+       ]
+      },
+      {
+       "t": 2.4,
+       "pose": "point",
+       "face": "serious"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.0,
+      -3.4
+     ]
+    },
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "serious"
+      }
+     ],
+     "rot": -90,
+     "seat": 0.45,
+     "at": [
+      3.55,
+      0.8
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "serious"
+      }
+     ],
+     "rot": -90,
+     "seat": 0.45,
+     "at": [
+      3.55,
+      -1.4
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "worry",
+       "look": [
+        0.0,
+        1.4,
+        -3.4
+       ]
+      },
+      {
+       "t": 2.6,
+       "pose": "sit",
+       "face": "sad"
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "hall",
+   "label": "DAY ONE",
+   "time": "10:00 PM",
+   "dur": 4.8,
+   "text": "You know how this story ends.",
+   "cam": {
+    "from": [
+     0.2,
+     1.4,
+     2.8
+    ],
+    "to": [
+     -0.2,
+     1.4,
+     2.6
+    ],
+    "look": [
+     -3.5,
+     1.2,
+     0.8
+    ],
+    "lookTo": [
+     -3.5,
+     1.2,
+     0.8
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit",
+       "face": "sad",
+       "look": [
+        0.0,
+        0.8,
+        1.6
+       ]
+      },
+      {
+       "t": 2.4,
+       "pose": "sit",
+       "face": "sad",
+       "look": [
+        -3.0,
+        1.2,
+        -4.0
+       ]
+      }
+     ],
+     "rot": 90,
+     "seat": 0.45,
+     "at": [
+      -3.55,
+      0.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "place": "THE BARRACKS",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "pass",
+   "label": "DAY EIGHT",
+   "time": "5:40 AM",
+   "dur": 5.0,
+   "text": "Eight days later. Three hundred Spartans. A whole army ahead.",
+   "cam": {
+    "from": [
+     0.0,
+     2.2,
+     5.5
+    ],
+    "to": [
+     0.0,
+     2.0,
+     3.5
+    ],
+    "look": [
+     0.0,
+     1.8,
+     -16.0
+    ],
+    "lookTo": [
+     0.0,
+     1.8,
+     -16.0
+    ],
+    "fov": 58
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -2.6,
+      -6.0
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -1.7,
+      -6.0
+     ]
+    },
+    {
+     "who": "s3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.7999999999999998,
+      -6.0
+     ]
+    },
+    {
+     "who": "s4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.10000000000000009,
+      -6.0
+     ]
+    },
+    {
+     "who": "s5",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      1.0,
+      -6.0
+     ]
+    },
+    {
+     "who": "s6",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      1.9000000000000004,
+      -6.0
+     ]
+    },
+    {
+     "who": "s7",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      2.8,
+      -6.0
+     ]
+    },
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.0,
+      -4.6
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "wind",
+     "gain": -8
+    }
+   ],
+   "place": "THERMOPYLAE",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "pass",
+   "label": "DAY EIGHT",
+   "time": "5:50 AM",
+   "dur": 4.6,
+   "text": "The captain turns to you. \"You can still leave.\"",
+   "cam": {
+    "from": [
+     -1.4,
+     1.7,
+     1.2
+    ],
+    "to": [
+     -1.0,
+     1.7,
+     0.8
+    ],
+    "look": [
+     0.0,
+     1.5,
+     -4.0
+    ],
+    "lookTo": [
+     0.0,
+     1.5,
+     -4.0
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "look": [
+        -3.0,
+        1.5,
+        -2.6
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "talk",
+       "face": "serious"
+      },
+      {
+       "t": 3.4,
+       "pose": "stand",
+       "face": "smile"
+      }
+     ],
+     "rot": -110,
+     "at": [
+      0.8,
+      -4.6
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "look": [
+        0.8,
+        1.7,
+        -4.6
+       ]
+      }
+     ],
+     "rot": 65,
+     "at": [
+      -0.6,
+      -3.6
+     ]
+    }
+   ],
+   "place": "THERMOPYLAE",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "pass",
+   "label": "DAY EIGHT",
+   "time": "5:55 AM",
+   "dur": 4.6,
+   "text": "Beyond the rocks, a thousand fires burn.",
+   "cam": {
+    "from": [
+     0.2,
+     2.8,
+     -2.0
+    ],
+    "to": [
+     0.2,
+     3.0,
+     -3.0
+    ],
+    "look": [
+     0.0,
+     0.8,
+     -40.0
+    ],
+    "lookTo": [
+     0.0,
+     0.8,
+     -40.0
+    ],
+    "fov": 60
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "look": [
+        0.0,
+        1.2,
+        -20.0
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.0,
+      -3.4
+     ]
+    }
+   ],
+   "place": "THERMOPYLAE",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "pass",
+   "label": "DAY EIGHT",
+   "time": "6:00 AM",
+   "dur": 4.8,
+   "text": "You pick up a spear. Your hands are shaking. You stay.",
+   "cam": {
+    "from": [
+     2.8,
+     1.5,
+     0.2
+    ],
+    "to": [
+     2.4,
+     1.5,
+     -0.2
+    ],
+    "look": [
+     -0.4,
+     1.4,
+     -4.6
+    ],
+    "lookTo": [
+     -0.4,
+     1.4,
+     -4.6
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "look": [
+        -1.0,
+        0.8,
+        -4.0
+       ]
+      },
+      {
+       "t": 1.4,
+       "pose": "reach",
+       "face": "serious"
+      },
+      {
+       "t": 2.4,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "spear"
+      },
+      {
+       "t": 3.6,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "spear"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.4,
+      -3.6
+     ]
+    },
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "spear"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -1.6,
+      -4.2
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "spear"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.8,
+      -4.2
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "place": "THERMOPYLAE",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  },
+  {
+   "set": "sparta",
+   "variant": "pass",
+   "label": "DAY EIGHT",
+   "time": "6:10 AM",
+   "dur": 5.6,
+   "text": "Would you have stayed?",
+   "cam": {
+    "from": [
+     0.0,
+     1.2,
+     4.0
+    ],
+    "to": [
+     0.0,
+     1.9,
+     6.5
+    ],
+    "look": [
+     0.0,
+     1.6,
+     -8.0
+    ],
+    "lookTo": [
+     0.0,
+     1.6,
+     -8.0
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -2.6,
+      -6.0
+     ]
+    },
+    {
+     "who": "s2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -1.7,
+      -6.0
+     ]
+    },
+    {
+     "who": "s3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.7999999999999998,
+      -6.0
+     ]
+    },
+    {
+     "who": "s4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.10000000000000009,
+      -6.0
+     ]
+    },
+    {
+     "who": "s5",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      1.0,
+      -6.0
+     ]
+    },
+    {
+     "who": "s6",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      1.9000000000000004,
+      -6.0
+     ]
+    },
+    {
+     "who": "s7",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      2.8,
+      -6.0
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious",
+       "hold": "spear"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.0,
+      -6.0
+     ]
+    },
+    {
+     "who": "cap",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.0,
+      -4.6
+     ]
+    }
+   ],
+   "place": "THERMOPYLAE",
+   "crowd": 0,
+   "traffic": false,
+   "era": "sparta"
+  }
+ ],
+ "godrays": 0.8,
+ "clouds": 0.4
+}
