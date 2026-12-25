@@ -103,3 +103,19 @@ Procedural noise, normal maps and roughness maps on road, pavement, plaster, woo
 `python3 skills/story/build.py <spec> --check` loads the built page and samples every shot every 0.45 s: the camera inside a solid or blocked within 0.4 m, the view of the subject blocked (set `"noViewCheck": true` on a shot that deliberately looks past a wall), a body (legs, hips, chest, shoulders, head) inside furniture, walls or trees, and characters overlapping each other. Fix every line it prints. Walking into a door prop is allowed. It cannot judge style, so also look at close frames of sitting, door and contact shots.
 
 Sitting: `seat` is the hip height in the character's own units, so world height = seat x scale. Adult on a bench 0.57, on a school chair 0.48, on a bed edge 0.82; a 0.62-scale kid on a school chair 0.78, on a bench 0.92, on the bed edge 1.38. A bench faces its local +z (the back is behind); sit with the same `rot`, place the camera in front of it, and sit two people 0.9 apart along the bench. Walls have no doorways unless the set builds one (the school has one at the right wall, z about 3).
+
+## Landscapes and massed armies (`set: "land"`)
+
+Use `set: "land"` with `variant` = a biome whenever a story has a real place: `laconia` (Eurotas valley: Taygetus west, Parnon east, olive groves, cypress, fields, river), `coast` (narrow pass, cliff west, sea east: Thermopylae), `steppe`, `desert`, `alpine`, `forest`, `wasteland` (scorched battlefield, craters, dead trees). Add a biome with one line in `BIOMES` in `template.html`. The terrain is a heightfield out to 2 km with mountains, rivers or sea, thousands of instanced trees, bushes, rocks and meadow grass; the camera far plane, fog, haze and shadow range switch automatically (`shadowR` per shot sets the shadow reach: 70 for ground level, 140 to 180 for crane shots).
+
+- Landmarks (props, placed on the terrain): `town {at,r,n,temple}`, `fortress {at,s,style:'dome'|'keep',rot,flag}` (domes and minarets for Ottoman or Persian looks), `camp {at,r,n}` (tents and fires), `debris {at,w,d,n}` (broken spears, swords, shields), `stonewall {from,to}`.
+- Armies: per-shot `armies: [{kind, at:[x,z], dir:deg, shape, rows, cols, n, gap, speed, banners, mounted, dust, colors}]`. `kind`: `hoplite persian knight turkic militia`; `shape`: `phalanx` (rows x cols), `wedge`, `column` (cols wide, n men), `horde` (random crowd in w x d). `mounted: true` puts every soldier on a horse. `speed` marches them (with dust). `dir` is the facing in degrees (180 faces -z). Hundreds to thousands are single draws, so use real numbers: 300 for the 300, 2,000 to 5,000 for a horde.
+- Camera: a "big army" needs a crane or pan-out shot: start low behind the front rank and rise 40 to 100 m while the look point stays on the far end, so the whole mass shows. Add `noViewCheck` on those shots.
+- Heights: `gAt` follows the terrain, so characters stand on the ground at any slope; keep characters on the flat core (within about 60 m of the origin).
+
+## Pre-flight (do this before the first render, so the user never has to ask twice)
+
+1. Write a one-line setting brief: real place, season, time of day, biome, landmarks, who is there and how many. Pick the set and biome from it; never use a generic square or street for a real place.
+2. Every number in the script must be on screen: "an army" means hundreds or thousands of instances and one pan-out or crane shot that shows the whole mass.
+3. Run `build.py <spec> --check`, then `--snap` a contact sheet at `res: 0.5` and look at every shot: subject visible, nothing floating or sunk, background matches the place, text readable.
+4. Only then render on the PC, with a unique `out` name for tests.
