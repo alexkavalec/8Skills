@@ -21,5 +21,14 @@ def check(spec):
         sys.exit('spec: at least one value must be above 0')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.05, 'swipe', -7), E(3.0, 'riser', -8), E(3.0, 'pop', -3), E(3.08, 'tick', -5)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, check=check, beats=beats)

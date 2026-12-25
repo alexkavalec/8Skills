@@ -17,15 +17,21 @@ svg{position:absolute;left:0;top:0}
 .lb .n{font:500 24px 'JB';color:var(--accent);letter-spacing:.06em}
 .lb .t{margin-top:6px;font:600 31px/1.05 'Inter';color:#f3f1ed;letter-spacing:-.01em}
 .lb .s{margin-top:8px;font:500 20px 'JB';color:#8b9098}
+#vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 45% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+#scan{position:absolute;left:0;width:1080px;height:3px;top:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent) 25%,#fff 50%,var(--accent) 75%,transparent);box-shadow:0 0 28px 6px var(--accent)}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 40% 45%,#fff,rgba(255,220,200,.0) 70%)}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="vg"></div>
 <div id="hd"><b id="hdt"></b> / <span id="hds"></span></div>
 <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="leads"></svg>
 <div id="labels"></div>
+<div id="scan"></div>
+<div id="flash"></div>
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -175,16 +181,50 @@ const glass = part(5.65);
   glass.add(edge);
 }
 
+// 5 touch sensor film (optional: "sensor": true): a grid of electrodes under the glass, and a finger's touch point on it
+const SENSOR = !!SPEC.sensor;
+const touch = [];
+if (SENSOR) {
+  const sens = part(5.0);
+  const sT = tex(720, 1500, (x, w, h) => {
+    x.clearRect(0, 0, w, h);
+    x.fillStyle = 'rgba(120,170,255,.06)'; x.fillRect(0, 0, w, h);
+    const cols = 9, rows = 19, px = w / cols, py = h / rows;
+    x.lineWidth = 5; x.strokeStyle = 'rgba(120,175,255,.85)';          // drive lines, one way
+    for (let i = 0; i <= cols; i++) { x.beginPath(); x.moveTo(i * px, 0); x.lineTo(i * px, h); x.stroke(); }
+    x.strokeStyle = SPEC.accent; x.globalAlpha = .8;                     // sense lines, the other
+    for (let j = 0; j <= rows; j++) { x.beginPath(); x.moveTo(0, j * py); x.lineTo(w, j * py); x.stroke(); }
+    x.globalAlpha = 1; x.fillStyle = '#fff';
+    for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) { x.beginPath(); x.arc(i * px, j * py, 7, 0, 7); x.fill(); }
+  });
+  const sm = new THREE.MeshBasicMaterial({ map: sT, transparent: true, depthWrite: false, opacity: .95 });
+  const film = slab(PW - .3, PL - .3, PR - .15, .02, sm, 0); faceUV(film, PW - .3, PL - .3); sens.add(film);
+  for (let k = 0; k < 3; k++) {                                          // the field bending round the fingertip
+    const r = new THREE.Mesh(new THREE.RingGeometry(.5 + k * .42, .56 + k * .42, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(SPEC.accent), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    r.rotation.x = -Math.PI / 2; r.position.set(.35, .05, 1.1); sens.add(r); touch.push(r);
+  }
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(.34, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(SPEC.accent), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  dot.rotation.x = -Math.PI / 2; dot.position.set(.35, .055, 1.1); sens.add(dot); touch.push(dot);
+}
+
 // assembled heights (stacked) -> exploded heights
-const Y0 = [0, .07, 0, .38, .44];
-const ORDER = [4, 3, 2, 1, 0];                 // top layer leaves first
+const Y0 = [0, .07, 0, .38, .44, .41];
+const ORDER = SENSOR ? [4, 5, 3, 2, 1, 0] : [4, 3, 2, 1, 0];                 // top layer leaves first
 const phone = new THREE.Group();
 parts.forEach(p => { scene.remove(p); phone.add(p); });
 scene.add(phone);
 phone.rotation.y = THREE.MathUtils.degToRad(-34);
 
 // ------------------------------------------------------------ labels
-const ANCHORS = [                              // where each label's leader line starts: [part, point on it]
+const ANCHORS = SENSOR ? [                     // with the sensor film: glass, sensor, display, frame, board, battery, back
+  [4, [PW / 2 - .02, .05, -1.2]],
+  [5, [PW / 2 - .15, .02, -.2]],
+  [3, [PW / 2 - .08, .06, -.9]],
+  [2, [PW / 2 + .05, .3, -.1]],
+  [1, [1.35, .1, -2.9]],
+  [1, [1.5, .18, .4]],
+  [0, [PW / 2, .08, .9]],
+] : [                                          // where each label's leader line starts: [part, point on it]
   [4, [PW / 2 - .02, .05, -1.2]],              // cover glass
   [3, [PW / 2 - .08, .06, -.7]],               // display
   [2, [PW / 2 + .05, .3, -.1]],                // frame
@@ -201,34 +241,94 @@ L.forEach(([n, t, s], i) => {
   const ln = document.createElementNS(NS, 'polyline'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', '#c9ccd1'); ln.setAttribute('stroke-width', '2'); ln.setAttribute('opacity', 0);
   const dt = document.createElementNS(NS, 'circle'); dt.setAttribute('r', 6); dt.setAttribute('fill', SPEC.accent); dt.setAttribute('opacity', 0);
   leads.appendChild(ln); leads.appendChild(dt); lineEls.push(ln); dotEls.push(dt);
-  const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<div class="n">${n}</div><div class="t">${t}</div><div class="s">${s}</div>`;
+  const d = document.createElement('div'); d.className = 'lb'; d.style.transformOrigin = '0 50%'; d.innerHTML = `<div class="n">${n}</div><div class="t">${t}</div><div class="s">${s}</div>`;
   d.style.transform = `translate(${LX + 22}px,${LY[i] - 34}px)`; lab.appendChild(d); labEls.push(d);
 });
 const v = new THREE.Vector3();
 const proj = (obj, p) => { v.set(p[0], p[1], p[2]); obj.localToWorld(v); v.project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 
 // ------------------------------------------------------------ time
-const T_EX = .45, T_EXD = 1.25, T_LB = 1.05;
+const DUR = __DURATION__;
+const V = SPEC._voice;                         // set when the spec has "voice": each label comes in as its sentence is spoken
+const T_EX = V ? .7 : .45, T_EXD = V ? 1.5 : 1.25, T_LB = 1.05;
+const vOff = V && V.lines.length > L.length ? 1 : 0;       // by default sentence 0 is the hook, then one sentence per label, then a closing one
+// "cues": the sentence each label starts at (then, last, the sentence the closing reassembly starts at), for a longer script
+const CUE = !V ? [] : (SPEC.cues || L.map((_, i) => i + vOff).concat(V.lines.length > L.length + vOff ? [L.length + vOff] : []));
+const cueT = (i) => V.lines[Math.min(CUE[i], V.lines.length - 1)].start - .25;
+const outT = V && CUE.length > L.length ? cueT(L.length) : Infinity;          // from here the phone closes up again
+const labT = (i) => V ? Math.max(T_EX + .25, cueT(i)) : T_LB + i * .13;
+const labEnd = (i) => (i + 1 < L.length ? cueT(i + 1) : Math.min(outT, DUR - .3));
+const activeAt = (t) => { if (!V || t >= outT) return -1; let a = -1; L.forEach((_, i) => { if (t >= cueT(i)) a = i; }); return a; };
+// camera: with a voice it pushes in on the layer being explained, swings round to a new angle for each, then pulls back out
+const YAW = [-50, -18, -46, -22, -42, -26, -38];
+const FK = [];
+if (V) {
+  FK.push({ t: T_EX + T_EXD, w: 0, y: 0, yaw: -33 });
+  L.forEach(([n, tt, ss, pi], i) => { const y = parts[pi].userData.y1 + .3, yaw = YAW[i % YAW.length]; FK.push({ t: labT(i) + .7, w: 1, y, yaw }, { t: labEnd(i) - .25, w: 1, y, yaw: yaw + 5 }); });
+  FK.push({ t: (isFinite(outT) ? outT : DUR - 1) + .5, w: 0, y: 0, yaw: -24 });
+}
+function focusAt(t) {
+  if (!FK.length || t <= FK[0].t) return [0, 0, -33];
+  for (let j = 0; j < FK.length - 1; j++) if (t < FK[j + 1].t) {
+    const k = smooth(FK[j].t, FK[j + 1].t, t), A = FK[j], B = FK[j + 1];
+    return [A.w + (B.w - A.w) * k, A.y + (B.y - A.y) * k, A.yaw + (B.yaw - A.yaw) * k];
+  }
+  return [0, 0, FK[FK.length - 1].yaw];
+}
+// the layer being explained lifts and turns, the others fade back
+const MATS = parts.map(p => { const list = []; p.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+  ms.forEach(m => { if (!touch.some(tm => tm.material === m) && !list.some(x => x.m === m)) list.push({ m, o: m.opacity, t: m.transparent, d: m.depthWrite }); }); }); return list; });
+const aw = (j, t) => V ? smooth(labT(j) + .1, labT(j) + .6, t) * (1 - smooth(labEnd(j) - .35, labEnd(j) + .1, t)) : 0;
+const scanEl = document.getElementById('scan'), flashEl = document.getElementById('flash');
 function renderAt(t) {
   parts.forEach((p, i) => {
     const k = ORDER.indexOf(i);
-    const e = inOut3(clamp((t - T_EX - k * .07) / T_EXD, 0, 1));
+    const e = inOut3(clamp((t - T_EX - k * .07) / T_EXD, 0, 1)) * (1 - inOut3(clamp((t - outT - .3 - k * .05) / 1.4, 0, 1)));
     p.position.y = Y0[i] + (p.userData.y1 - Y0[i]) * e;
   });
+  const awL = L.map((_, j) => aw(j, t));
+  const partW = parts.map((_, pi) => Math.max(0, ...L.map(([n, tt, ss, p2], j) => p2 === pi ? awL[j] : 0)));
+  const fwAll = Math.max(0, ...awL);
+  parts.forEach((p, i) => {
+    p.position.y += .9 * partW[i]; p.rotation.y = THREE.MathUtils.degToRad(9 * partW[i]);
+    // the part being explained must be seen clearly: whatever sits ABOVE it in the stack all but disappears, the rest ghosts back
+    const aboveW = Math.min(1, L.reduce((acc, [n, tt, ss, p2], j) => acc + (parts[p2].userData.y1 < p.userData.y1 ? awL[j] : 0), 0));
+    const dim = 1 - (1 - partW[i]) * (.55 * fwAll + .4 * aboveW);
+    MATS[i].forEach(({ m, o, t: tr, d }) => {
+      const tn = tr || dim < .999;
+      if (m.transparent !== tn) { m.transparent = tn; m.needsUpdate = true; }     // an opaque material's shader ignores opacity until it is rebuilt
+      m.opacity = o * dim; m.depthWrite = dim < .999 ? false : d;
+    });
+  });
+  // transitions: a flash as the phone comes apart, an accent sweep across the frame at every new section
+  flashEl.style.opacity = V ? Math.max(0, .5 * Math.sin(Math.PI * clamp((t - T_EX + .05) / .5, 0, 1))) : 0;
+  let sw = -1; CUE.forEach((_, k) => { const dt = t - cueT(k); if (dt >= 0 && dt < .7) sw = dt / .7; });
+  scanEl.style.opacity = sw >= 0 ? .9 * Math.sin(Math.PI * sw) : 0; scanEl.style.top = (sw >= 0 ? 1920 * (1 - Math.pow(1 - sw, 3)) : 0) + 'px';
   // slow turntable + float
-  phone.rotation.y = THREE.MathUtils.degToRad(-33 + 10 * smooth(0, 4.2, t));
+  const [fw, fy, fyaw] = focusAt(t);
+  phone.rotation.y = THREE.MathUtils.degToRad(V ? fyaw + 6 * smooth(0, DUR, t) : -33 + 10 * smooth(0, 4.2, t));
   phone.rotation.x = THREE.MathUtils.degToRad(2 * Math.sin(t * 1.3));
   phone.position.y = .05 * Math.sin(t * 1.7);
-  const ex = smooth(T_EX, T_EX + T_EXD + .3, t);
-  const look = new THREE.Vector3(0, .4 + 2.5 * ex, 0);
-  const dist = 46 + 9 * ex, el = THREE.MathUtils.degToRad(34 - 8 * ex);
+  const c = smooth(outT + .3, outT + 1.7, t);                            // 1 once the phone has closed up again
+  const ex = smooth(T_EX, T_EX + T_EXD + .3, t) * (1 - c);
+  const act = activeAt(t), live = !V || t >= outT || act === 1 ? 1 : .45;
+  const tx = .6 * Math.sin(t * .9), tz = .4 + 1.5 * Math.sin(t * .55 + .8);       // the fingertip wanders over the film
+  touch.forEach((m, k) => {                                              // pulses ripple out from the fingertip once the sensor is exposed
+    const ph = ((t - T_EX - 1.0) * .9 - k * .22) % 1, on = t > T_EX + 1.0 && ph >= 0;
+    m.position.x = tx; m.position.z = tz;
+    const vis = V ? Math.max(ex, c) : ex;
+    if (k < 3) { m.scale.setScalar(1 + ph * .9); m.material.opacity = on ? .9 * (1 - ph) * vis * live : 0; }
+    else m.material.opacity = t > T_EX + 1.0 ? (.65 + .25 * Math.sin(t * 7)) * vis * live : 0;
+  });
+  const look = new THREE.Vector3(0, (.4 + 2.5 * ex) * (1 - fw) + fy * fw, 0);
+  const dist = (46 + 9 * ex) * (1 - .16 * fw), el = THREE.MathUtils.degToRad(34 - 8 * ex + 12 * fw);
   camera.position.set(look.x + dist * Math.cos(el) * .22, look.y + dist * Math.sin(el), look.z + dist * Math.cos(el));
   camera.lookAt(look.x, look.y, look.z);
   camera.updateMatrixWorld(); phone.updateMatrixWorld(true);
   renderer.render(scene, camera);
   // leaders: dot on the part -> elbow -> label
   L.forEach(([n, tt, s, pi, anchor], i) => {
-    const a = smooth(T_LB + i * .13, T_LB + i * .13 + .3, t);
+    const a = smooth(labT(i), labT(i) + .3, t);
     const [ax, ay] = proj(parts[pi], anchor);
     const ex2 = LX, ey = LY[i];
     const mx = Math.max(ax + 40, ex2 - 90);
@@ -241,9 +341,11 @@ function renderAt(t) {
     lineEls[i].setAttribute('points', out.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
     lineEls[i].setAttribute('opacity', a > 0 ? .85 : 0);
     dotEls[i].setAttribute('cx', ax); dotEls[i].setAttribute('cy', ay); dotEls[i].setAttribute('opacity', a > 0 ? 1 : 0);
-    const la = smooth(T_LB + i * .13 + .18, T_LB + i * .13 + .45, t);
-    labEls[i].style.opacity = la;
-    labEls[i].style.transform = `translate(${LX + 22 + 18 * (1 - la)}px,${LY[i] - 34}px)`;
+    const la = smooth(labT(i) + .18, labT(i) + .45, t) * (1 - c);
+    labEls[i].style.opacity = la * (V && act >= 0 && act !== i ? .45 : 1);
+    lineEls[i].setAttribute('opacity', a > 0 ? (V && act >= 0 && act !== i ? .35 : .85) * (1 - c) : 0);
+    dotEls[i].setAttribute('opacity', a > 0 ? 1 - c : 0);
+    labEls[i].style.transform = `translate(${LX + 22 + 18 * (1 - la)}px,${LY[i] - 34}px) scale(${1 + .08 * awL[i]})`;
   });
 }
 renderAt(3.4);
@@ -255,6 +357,7 @@ renderAt(3.4);
   const over = Math.max(0, prev - 1440); LY = out.map(y => Math.max(400, y - over));
   order.forEach(([y, i], k) => { labEls[i].querySelector('.n').textContent = String(k + 1).padStart(2, '0'); });
 }
+window.__bd = { parts, MATS, L };
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);
 built(true);

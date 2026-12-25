@@ -26,5 +26,14 @@ def check(spec):
     spec['places'] = (list(spec['places']) + [''] * 5)[:5]
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    return [E(.25, 'swipe', -7), E(2.62, 'riser', -9), E(2.62, 'thud', -4), E(2.75, 'tick', -5), E(3.0, 'chime', -6)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, three=True, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: 4.0, three=True, check=check, beats=beats)

@@ -51,6 +51,12 @@ say "installing three.js and Playwright into kit/node_modules"
 
 # Playwright's own installer can hang while unzipping on new Node releases (the download finishes, the unzip never does).
 # So download and unzip each browser here, then write the marker Playwright looks for; its installer then has nothing left to do.
+# A Chromium that is already installed (cloud sessions ship one) is used as it is: nothing to download.
+SYS_CHROMIUM=""
+for c in "${PUPPETEER_EXECUTABLE_PATH:-}" /opt/pw-browsers/chromium; do
+  if [ -n "$c" ] && [ -x "$c" ]; then SYS_CHROMIUM="$c"; break; fi
+done
+if [ -n "$SYS_CHROMIUM" ]; then say "using the Chromium already installed at $SYS_CHROMIUM"; else
 say "installing Playwright's Chromium (the /zach-d-films and /stick-figure engines render with it)"
 unzip_to() {  # unzip_to <zip> <dir>
   if command -v ditto >/dev/null; then ditto -x -k "$1" "$2"
@@ -79,11 +85,15 @@ install_browsers() {
 }
 install_browsers || echo "  could not unzip the browsers here; handing over to Playwright's installer"
 (cd "$KIT" && npx --yes playwright install chromium >/dev/null)
+fi
 
 mkdir -p "$KIT/vendor"
 if [ ! -s "$KIT/vendor/gsap.min.js" ]; then
   say "fetching GSAP"
-  fetch "$KIT/vendor/gsap.min.js" https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js
+  fetch "$KIT/vendor/gsap.min.js" https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js || {
+    # the CDN is blocked on some networks: the same file ships in the npm package
+    (cd "$TMP" && npm pack gsap@3.12.5 --silent >/dev/null && tar xzf gsap-3.12.5.tgz && cp package/dist/gsap.min.js "$KIT/vendor/gsap.min.js")
+  }
 fi
 
 say "warming up HyperFrames (first run downloads it)"
@@ -91,7 +101,8 @@ npx --yes hyperframes@0.8.34 --version >/dev/null 2>&1 || echo "warning: could n
 
 if [ "${1:-}" = "--voice" ] || [ "${1:-}" = "--stick" ]; then
   # kokoro-onnx needs Python 3.10 to 3.13 (macOS's own python3 is 3.9)
-  voice_ok() { "$1" -c 'import sys; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 13) else 1)' 2>/dev/null; }
+  # (on Windows the MSYS/MinGW python has no wheels for numpy and friends, so only a native MSC build counts)
+  voice_ok() { "$1" -c 'import sys; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 13) and (sys.platform != "win32" or "MSC" in sys.version) else 1)' 2>/dev/null; }
   VPY=""
   for c in python3.13 python3.12 python3.11 python3.10 python3 \
            "$HOME"/.local/share/uv/python/cpython-3.1[0-3]*/bin/python3; do
@@ -100,19 +111,26 @@ if [ "${1:-}" = "--voice" ] || [ "${1:-}" = "--stick" ]; then
   done
   if [ -z "$VPY" ] && command -v uv >/dev/null; then
     VPY=$(uv python find '>=3.10,<3.14' 2>/dev/null) || VPY=""
+    if [ -z "$VPY" ] || ! voice_ok "$VPY"; then
+      say "installing Python 3.12 with uv for the voice"
+      uv python install 3.12 >/dev/null 2>&1 || true
+      VPY=$(uv python find 3.12 2>/dev/null) || VPY=""
+    fi
   fi
   [ -n "$VPY" ] || { echo "the voice needs Python 3.10 to 3.13. Mac: brew install python@3.12  (or: uv python install 3.12)"; exit 1; }
 
-  if [ -x "$KIT/.venv/bin/python" ] && ! voice_ok "$KIT/.venv/bin/python"; then
-    say "kit/.venv runs Python $("$KIT/.venv/bin/python" -c 'import sys; print("%d.%d" % sys.version_info[:2])'), too old for the voice: making it again"
+  VENVPY="$KIT/.venv/bin/python"; [ -e "$KIT/.venv/Scripts/python.exe" ] && VENVPY="$KIT/.venv/Scripts/python.exe"
+  if [ -e "$VENVPY" ] && ! voice_ok "$VENVPY"; then
+    say "kit/.venv runs a Python the voice cannot use: making it again"
     rm -rf "$KIT/.venv"
   fi
-  if [ ! -x "$KIT/.venv/bin/python" ]; then
+  if [ ! -e "$KIT/.venv/bin/python" ] && [ ! -e "$KIT/.venv/Scripts/python.exe" ]; then
     say "making kit/.venv with $("$VPY" --version)"
     "$VPY" -m venv "$KIT/.venv"
   fi
-  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 --upgrade pip
-  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 numpy scipy soundfile kokoro-onnx sherpa-onnx
+  VENVPY="$KIT/.venv/bin/python"; [ -e "$KIT/.venv/Scripts/python.exe" ] && VENVPY="$KIT/.venv/Scripts/python.exe"
+  "$VENVPY" -m pip install -q --timeout 30 --retries 5 --upgrade pip
+  "$VENVPY" -m pip install -q --timeout 30 --retries 5 numpy scipy soundfile kokoro-onnx sherpa-onnx
   M="$KIT/models"
   mkdir -p "$M"
   say "downloading the voice and word-timing models (about 1 GB, once)"

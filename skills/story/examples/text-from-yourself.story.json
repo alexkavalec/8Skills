@@ -1,0 +1,1329 @@
+{
+ "title": "What if you got a text from yourself, 10 years from now?",
+ "mood": "hopeful",
+ "cast": {
+  "you": {
+   "skin": 13213798,
+   "hair": 2759956,
+   "top": 3108767,
+   "bottom": 3817306,
+   "style": "hoodie"
+  },
+  "her": {
+   "skin": 15251855,
+   "hair": 6961950,
+   "hairStyle": "long",
+   "top": 14066234,
+   "bottom": 3813202,
+   "scale": 0.92,
+   "scarf": 11549256
+  },
+  "old": {
+   "skin": 13213798,
+   "hair": 14211288,
+   "hairStyle": "white",
+   "top": 6979434,
+   "bottom": 3817306,
+   "glasses": true,
+   "style": "hoodie"
+  },
+  "s1": {
+   "skin": 15780264,
+   "hair": 1842204,
+   "hairStyle": "short",
+   "top": 10107450,
+   "bottom": 2764604
+  },
+  "herOld": {
+   "skin": 15251855,
+   "hair": 13552852,
+   "hairStyle": "long",
+   "top": 14066234,
+   "bottom": 3813202,
+   "scale": 0.92,
+   "scarf": 11549256,
+   "glasses": true
+  }
+ },
+ "shots": [
+  {
+   "set": "street",
+   "era": "past",
+   "time": "6:20 PM",
+   "label": "TUESDAY",
+   "place": "YOUR STREET",
+   "dur": 4.2,
+   "title": {
+    "text": "What if you got a text from yourself, 10 years from now?",
+    "hl": "10 years from now"
+   },
+   "text": "An ordinary Tuesday.",
+   "cam": {
+    "from": [
+     -1.2,
+     1.5,
+     7.5
+    ],
+    "to": [
+     -2.6,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -4.9,
+     1.3,
+     0.5
+    ],
+    "lookTo": [
+     -4.9,
+     1.3,
+     0.5
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.85,
+       -3.2
+      ],
+      [
+       -4.85,
+       2.4
+      ]
+     ],
+     "face": "neutral"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "6:40 PM",
+   "label": "TUESDAY",
+   "place": "YOUR STREET",
+   "dur": 3.4,
+   "text": "Nothing special ever happens.",
+   "cam": {
+    "from": [
+     -6.0,
+     1.3,
+     3.4
+    ],
+    "to": [
+     -6.0,
+     1.3,
+     3.0
+    ],
+    "look": [
+     -4.6,
+     1.2,
+     0
+    ],
+    "lookTo": [
+     -4.6,
+     1.2,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.6,
+      0
+     ],
+     "rot": 20,
+     "pose": "phone",
+     "face": "sleepy",
+     "hold": "phone"
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:09 PM",
+   "label": "TUESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.2,
+   "text": "Another quiet night.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 8,
+     "pitch": -6,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "lock",
+    "data": {
+     "time": "11:09",
+     "date": "Tuesday",
+     "line": "7:00 AM",
+     "clock": "11:09"
+    }
+   },
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:11 PM",
+   "label": "TUESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.4,
+   "text": "11:11 PM. A new message.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "lock",
+    "data": {
+     "time": "11:11",
+     "date": "Tuesday",
+     "clock": "11:11",
+     "notif": {
+      "app": "Messages",
+      "title": "Me, 10 years later",
+      "text": "Do not be scared. It is me."
+     }
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "notify",
+     "gain": -4
+    },
+    {
+     "t": 0.4,
+     "name": "heartbeat",
+     "dur": 2.5,
+     "gain": -14
+    }
+   ],
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:12 PM",
+   "label": "TUESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.4,
+   "text": "It says it is you.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      }
+     ],
+     "clock": "11:12"
+    }
+   },
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:13 PM",
+   "label": "TUESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.8,
+   "text": "Do not take the 8:15 bus.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.15
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      },
+      {
+       "text": "Do not take the 8:15 bus."
+      }
+     ],
+     "clock": "11:13"
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "notify",
+     "gain": -6
+    }
+   ],
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:50 PM",
+   "timeTo": "3:10 AM",
+   "label": "TUESDAY NIGHT",
+   "place": "YOUR FLAT",
+   "dur": 3.8,
+   "text": "You do not sleep.",
+   "cam": {
+    "from": [
+     2.5,
+     1.8,
+     2.8
+    ],
+    "to": [
+     1.8,
+     1.6,
+     1.8
+    ],
+    "look": [
+     -1.4,
+     0.7,
+     -1.7
+    ],
+    "lookTo": [
+     -1.4,
+     0.7,
+     -1.7
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -1.35,
+      -1.64
+     ],
+     "rot": 15,
+     "pose": "sit",
+     "seat": 0.82,
+     "face": "worry",
+     "hold": "phone",
+     "head": [
+      0,
+      -20
+     ]
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "3:10 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.4,
+   "text": "You write back. No answer.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not be scared. It is me."
+      },
+      {
+       "text": "Do not take the 8:15 bus."
+      },
+      {
+       "text": "Who is this?",
+       "me": true
+      }
+     ],
+     "clock": "3:10",
+     "status": "typing..."
+    }
+   },
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "3:12 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR FLAT",
+   "dur": 3.6,
+   "text": "Then, one last message.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus."
+      },
+      {
+       "text": "Who is this?",
+       "me": true
+      },
+      {
+       "text": "Trust me. Just this once."
+      }
+     ],
+     "clock": "3:12"
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "notify",
+     "gain": -6
+    }
+   ],
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -6.0,
+      -1.2
+     ],
+     "text": "BUS 8:15"
+    },
+    {
+     "type": "bench",
+     "at": [
+      -5.2,
+      -1.0
+     ],
+     "rot": 90
+    }
+   ],
+   "time": "7:50 AM",
+   "label": "WEDNESDAY",
+   "place": "BUS STOP",
+   "dur": 3.8,
+   "text": "Morning. The bus stop.",
+   "cam": {
+    "from": [
+     -0.5,
+     1.6,
+     7.5
+    ],
+    "to": [
+     -1.5,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -3.5,
+     1.2,
+     0
+    ],
+    "lookTo": [
+     -3.5,
+     1.2,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.3,
+      1.6
+     ],
+     "rot": 10,
+     "pose": "phone",
+     "face": "worry",
+     "hold": "phone"
+    },
+    {
+     "who": "s1",
+     "at": [
+      -4.3,
+      0.5
+     ],
+     "rot": -5,
+     "pose": "stand",
+     "face": "neutral"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -6.0,
+      -1.2
+     ],
+     "text": "BUS 8:15"
+    },
+    {
+     "type": "bench",
+     "at": [
+      -5.2,
+      -1.0
+     ],
+     "rot": 90
+    }
+   ],
+   "time": "8:10 AM",
+   "timeTo": "8:15 AM",
+   "label": "WEDNESDAY",
+   "place": "BUS STOP",
+   "dur": 3.6,
+   "text": "Five minutes. Do you listen?",
+   "cam": {
+    "from": [
+     -5.8,
+     1.4,
+     3.6
+    ],
+    "to": [
+     -4.9,
+     1.4,
+     3.1
+    ],
+    "look": [
+     -3.4,
+     1.3,
+     0.6
+    ],
+    "lookTo": [
+     -3.4,
+     1.3,
+     0.6
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.3,
+      0.5
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "worry"
+    }
+   ],
+   "clock": true,
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -6.0,
+      -1.2
+     ],
+     "text": "BUS 8:15"
+    },
+    {
+     "type": "bench",
+     "at": [
+      -5.2,
+      -1.0
+     ],
+     "rot": 90
+    }
+   ],
+   "time": "8:15 AM",
+   "label": "WEDNESDAY",
+   "place": "BUS STOP",
+   "dur": 4.4,
+   "text": "8:15.",
+   "cam": {
+    "from": [
+     -5.3,
+     1.55,
+     -9.5
+    ],
+    "to": [
+     -5.0,
+     1.5,
+     -8.2
+    ],
+    "look": [
+     -3.4,
+     1.1,
+     2.0
+    ],
+    "lookTo": [
+     -3.4,
+     1.1,
+     2.0
+    ]
+   },
+   "chars": [
+    {
+     "who": "s1",
+     "at": [
+      -4.3,
+      0.5
+     ],
+     "rot": 0,
+     "face": "neutral",
+     "path": [
+      [
+       -4.3,
+       0.5
+      ],
+      [
+       -3.95,
+       -2.7
+      ]
+     ],
+     "moveFrom": 2.6,
+     "moveDur": 2.0,
+     "hideAt": 4.4
+    },
+    {
+     "who": "you",
+     "at": [
+      -4.85,
+      0.6
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "worry"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "traffic": false,
+   "crowd": 0,
+   "items": [
+    {
+     "type": "bus",
+     "rot": 180,
+     "pos": [
+      -2.45,
+      0,
+      24
+     ],
+     "phases": [
+      {
+       "t": 0,
+       "dur": 2.6,
+       "easeOut": true,
+       "move": {
+        "from": [
+         -2.45,
+         0,
+         24
+        ],
+        "to": [
+         -2.45,
+         0,
+         0.4
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "flash": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:20 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR STREET",
+   "dur": 4.4,
+   "text": "You walk instead.",
+   "cam": {
+    "from": [
+     -4.4,
+     1.5,
+     8.6
+    ],
+    "to": [
+     -4.9,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -4.6,
+     1.3,
+     -6.0
+    ],
+    "lookTo": [
+     -4.6,
+     1.3,
+     -6.0
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.55,
+       4.6
+      ],
+      [
+       -4.55,
+       -1.6
+      ]
+     ],
+     "face": "worry"
+    }
+   ],
+   "traffic": false,
+   "crowd": 2,
+   "items": [
+    {
+     "type": "bus",
+     "rot": 180,
+     "pos": [
+      -2.45,
+      0,
+      0.4
+     ],
+     "phases": [
+      {
+       "t": 0,
+       "dur": 4.4,
+       "easeIn": true,
+       "move": {
+        "from": [
+         -2.45,
+         0,
+         0.4
+        ],
+        "to": [
+         -2.45,
+         0,
+         -45
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:42 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR STREET",
+   "dur": 4.4,
+   "text": "A stranger drops her bag.",
+   "cam": {
+    "from": [
+     2.2,
+     1.6,
+     1.4
+    ],
+    "to": [
+     1.6,
+     1.5,
+     1.2
+    ],
+    "look": [
+     -4.6,
+     0.85,
+     0.4
+    ],
+    "lookTo": [
+     -4.6,
+     0.85,
+     0.4
+    ]
+   },
+   "chars": [
+    {
+     "who": "her",
+     "path": [
+      [
+       -5.1,
+       -2.4
+      ],
+      [
+       -5.1,
+       0.3
+      ]
+     ],
+     "moveDur": 2.0,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "hold": "bag",
+       "face": "smile"
+      },
+      {
+       "t": 2.05,
+       "pose": "recoil",
+       "hold": "",
+       "face": "surprise"
+      }
+     ]
+    },
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.2,
+       3.9
+      ],
+      [
+       -4.2,
+       1.2
+      ]
+     ],
+     "moveDur": 2.0,
+     "face": "neutral"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "items": [
+    {
+     "type": "bag",
+     "hidden": true,
+     "phases": [
+      {
+       "t": 2.05,
+       "dur": 0.42,
+       "fall": {
+        "from": "hand:her:1",
+        "to": [
+         -4.8,
+         0,
+         0.55
+        ]
+       },
+       "bounce": 0.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:43 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR STREET",
+   "dur": 5.0,
+   "text": "You stop to help.",
+   "cam": {
+    "from": [
+     1.0,
+     1.3,
+     1.5
+    ],
+    "to": [
+     0.3,
+     1.2,
+     1.3
+    ],
+    "look": [
+     -4.6,
+     0.55,
+     0.7
+    ],
+    "lookTo": [
+     -4.6,
+     0.55,
+     0.7
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.15,
+      1.15
+     ],
+     "rot": -130,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "t": 0.4,
+       "pose": "pickup",
+       "face": "smile"
+      },
+      {
+       "t": 2.3,
+       "pose": "stand",
+       "hold": "bag"
+      },
+      {
+       "t": 3.0,
+       "pose": "reach",
+       "hold": "bag"
+      },
+      {
+       "t": 3.7,
+       "pose": "stand",
+       "hold": "",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "who": "her",
+     "at": [
+      -5.1,
+      0.3
+     ],
+     "rot": 135,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 3.0,
+       "pose": "reach",
+       "face": "smile"
+      },
+      {
+       "t": 3.7,
+       "pose": "stand",
+       "hold": "bag",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "items": [
+    {
+     "type": "bag",
+     "pos": [
+      -4.8,
+      0,
+      0.55
+     ],
+     "phases": [
+      {
+       "t": 1.55,
+       "dur": 0.45,
+       "move": {
+        "to": "hand:you:1"
+       },
+       "hideAfter": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:45 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR STREET",
+   "dur": 4.0,
+   "text": "Then your phone lights up.",
+   "cam": {
+    "pov": {
+     "at": [
+      -3.6,
+      2.0
+     ],
+     "eye": 1.2,
+     "yaw": -12,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2036)",
+     "msgs": [
+      {
+       "text": "Good. Now you can meet her."
+      }
+     ],
+     "clock": "8:45"
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "notify",
+     "gain": -4
+    },
+    {
+     "t": 1.0,
+     "name": "sparkle",
+     "gain": -10
+    }
+   ],
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "8:46 AM",
+   "label": "WEDNESDAY",
+   "place": "YOUR STREET",
+   "dur": 3.6,
+   "text": "She laughs. So do you.",
+   "cam": {
+    "from": [
+     -2.2,
+     1.5,
+     2.8
+    ],
+    "to": [
+     -2.8,
+     1.5,
+     2.2
+    ],
+    "look": [
+     -4.1,
+     1.4,
+     0
+    ],
+    "lookTo": [
+     -4.1,
+     1.4,
+     0
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.25,
+      0.4
+     ],
+     "rot": -60,
+     "pose": "stand",
+     "face": "happy"
+    },
+    {
+     "who": "her",
+     "at": [
+      -5.15,
+      0.25
+     ],
+     "rot": 60,
+     "pose": "stand",
+     "face": "happy",
+     "hold": "bag"
+    }
+   ],
+   "crowd": 0
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "time": "6:30 PM",
+   "label": "THAT EVENING",
+   "place": "YOUR STREET",
+   "dur": 3.6,
+   "text": "Her number is in your phone.",
+   "cam": {
+    "pov": {
+     "at": [
+      -3.6,
+      2.0
+     ],
+     "eye": 1.2,
+     "yaw": -10,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "contact",
+    "data": {
+     "name": "Her",
+     "sub": "New contact saved",
+     "clock": "6:30"
+    }
+   },
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:11 PM",
+   "label": "10 YEARS LATER",
+   "place": "YOUR FLAT",
+   "dur": 4.0,
+   "text": "Ten years later. 11:11 PM.",
+   "cam": {
+    "from": [
+     2.6,
+     1.4,
+     2.2
+    ],
+    "to": [
+     1.6,
+     1.3,
+     1.2
+    ],
+    "look": [
+     -1.4,
+     0.7,
+     -1.7
+    ],
+    "lookTo": [
+     -1.4,
+     0.7,
+     -1.7
+    ]
+   },
+   "chars": [
+    {
+     "who": "old",
+     "at": [
+      -1.35,
+      -1.64
+     ],
+     "rot": 15,
+     "pose": "sit",
+     "face": "smile",
+     "hold": "phone",
+     "seat": 0.82
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:11 PM",
+   "label": "10 YEARS LATER",
+   "place": "YOUR FLAT",
+   "dur": 4.0,
+   "text": "You know exactly what to write.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2016)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus.",
+       "me": true
+      }
+     ],
+     "clock": "11:11",
+     "status": "to your past self"
+    }
+   },
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:12 PM",
+   "label": "10 YEARS LATER",
+   "place": "YOUR FLAT",
+   "dur": 3.8,
+   "text": "Some messages are worth sending.",
+   "cam": {
+    "pov": {
+     "at": [
+      0.4,
+      -1.0
+     ],
+     "eye": 1.05,
+     "yaw": 14,
+     "pitch": -6,
+     "walk": 0.1
+    }
+   },
+   "fp": {
+    "phone": "text",
+    "data": {
+     "from": "Me (2016)",
+     "msgs": [
+      {
+       "text": "Do not take the 8:15 bus.",
+       "me": true
+      }
+     ],
+     "clock": "11:12",
+     "status": "Delivered"
+    }
+   },
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ],
+   "capY": 760,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "11:13 PM",
+   "label": "10 YEARS LATER",
+   "place": "YOUR FLAT",
+   "dur": 5.0,
+   "text": "Some messages change everything.",
+   "cam": {
+    "from": [
+     2.8,
+     1.2,
+     3.0
+    ],
+    "to": [
+     2.0,
+     1.15,
+     2.3
+    ],
+    "look": [
+     -1.4,
+     0.8,
+     -1.9
+    ],
+    "lookTo": [
+     -1.4,
+     0.8,
+     -1.9
+    ]
+   },
+   "chars": [
+    {
+     "who": "old",
+     "at": [
+      -1.9,
+      -1.64
+     ],
+     "rot": 15,
+     "pose": "sit",
+     "face": "smile",
+     "seat": 0.82
+    },
+    {
+     "who": "herOld",
+     "at": [
+      -0.9,
+      -1.64
+     ],
+     "rot": 20,
+     "pose": "sit",
+     "face": "happy",
+     "seat": 0.82
+    }
+   ],
+   "sfx": [
+    {
+     "t": 2.5,
+     "name": "chime",
+     "gain": -8
+    }
+   ],
+   "capY": 1680
+  }
+ ],
+ "res": 1,
+ "out": "textfromyou.mp4"
+}

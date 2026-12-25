@@ -1,0 +1,105 @@
+---
+name: story
+description: Makes a silent, cinematic 3D story short (1080x1920, about 60 to 85 s) with soft rounded blocky people, real soft lighting, neon glow, a time-of-day clock, a first-person phone with hands, on-screen text and sound effects. No voiceover. Built-in story "What if you woke up 100 years in the future overnight?", and the kit works for any story. Use when the user runs /story or asks for an interactive-3D-style story video, a "what if you woke up..." video, or a text-and-sound-effects-only story.
+---
+
+# /story
+
+A story told with 3D scenes, short captions and sound effects only. **No voice.** Rendered with three.js (PBR materials, sun and moon shadows, bloom), then HyperFrames.
+
+## Run
+
+```bash
+python3 skills/story/build.py skills/story/examples/100-years.story.json
+```
+
+Render on the user's PC when it is attached (see `CLAUDE.md`). Use a plain `"out": "name.mp4"`. The video is delivered to the Youtube folder and ends with the words "TheNewView". Quick look at frames: `--snap 2.0,9.5`. `"res": 0.5` makes a fast draft.
+
+## Rules for a good story
+
+- 60 to 85 s, 18 to 26 shots of 2.5 to 5 s. One idea per caption, 3 to 9 words, correct grammar, no words that are easy to misread.
+- A hook in the first shot (`title` with a highlighted phrase) and a twist or reveal near the end.
+- Vary the time of day. Dusk, night and dawn light the neon best.
+- End on a still, emotional beat. Do not add a call to action.
+
+## Spec
+
+Top level: `title`, `mood` (pad chords: `warm` `cold` `tense` `hopeful`), `cast`, `shots`, `res`, `bloom`, `out`, `outro`.
+
+**cast**: `{name: {skin, hair, hairStyle: short|long|bun|curly|cap|white, top, bottom, shoes, style: hoodie|dress, glasses, scarf, scale}}` with colours as integers (0xRRGGBB).
+
+**shot**:
+- `set`: `street` (with `era`: `past` warm brick, `future` neon glass towers, hover pods, drones), `room` (`variant: "empty"` for a bare room), `wall` (street with a facade wall and a MISSING poster), `park`, `void`.
+- `dur` seconds. `time` / `timeTo` (a clock like `"7:20 AM"`, drives sun, moon, sky, stars, window and neon glow), or `tod`.
+- `cam`: `{from, to, look, lookTo, fov, linear, sway}` or first person `{pov: {at:[x,z], yaw, pitch, pitchTo, eye, walk}}`.
+- `chars`: `[{who, at:[x,z], to, rot, pose, face, head:[yaw,pitch], hold, phase, cadence, side}]`.
+  - poses: `stand walk run wave talk shrug cry clap cheer sit kneel handsup hold phone slump point lie`; extras `rotTo` (turn), `nod`, `gaze`, `ease: "smooth"`
+  - faces: `neutral smile happy sad worry surprise sleepy serious`
+  - hold: `flowers phone bag`
+- `props`: `[{type, at:[x,z(,y)], rot}]`: tree, lamp, car, pod, drone, table, chair, sign, poster, flowers, candles, bench, bed, nightstand, plant, fence (`len`), water (`w`, `d`: a pool with caustics and a rippling reflective surface).
+- `fp`: first-person hands and a phone with a real UI: `{phone: lock|noservice|text|contact, data}`.
+  - lock: `{time, date, line (alarm), charging, notif: {app, title, text}, clock}`
+  - text (a chat): `{from, status, clock, msgs: [{text, me?}]}` (older `lines: [sender, message...]` still works)
+  - contact: `{name, sub}`; noservice: `{title, sub}`
+- On screen: `text` (caption), `title {text, hl}`, `label` and `place` (HUD), `clock`, `hud: false`, `hudTop`, `textAt`.
+- Cuts and sound: `cut` (hard cut), `flash` (photo flash), `sfx: [{t, name}]` with `t` relative to the shot.
+
+Sound is automatic: a mood pad, soft whooshes on cuts, a hum indoors, wind outdoors, footsteps for walkers, a tick as each caption lands. Add more with `sfx` (names in `kit/sfx.py`: notify, glitch, camera, heartbeat, buzz, impact, sparkle and more).
+
+## Other stories
+
+Copy the example and change the cast, sets, text and times. Ideas: waking up in the past, the last person awake in the city, a message from yourself, the day everyone's phones went silent. New props or sets go in `PROPS` and `BUILDERS` in `template.html`.
+
+## Graphics stack (the quality bar for every 3D video)
+
+Procedural noise, normal maps and roughness maps on road, pavement, plaster, wood and grass; ground-truth ambient occlusion (GTAO); soft PCF directional shadows from the sun or moon; skin subsurface scattering and Fresnel rim light; planar reflections on wet roads, glossy floors and water; animated water caustics; volumetric height fog with sun scattering; emissive bloom; ACES tone mapping; interior mapping (every facade window is a lit or dark room with parallax); alpha-masked leaves and chain-link fences; characters with walk, run, talk, shrug, cry, clap and cheer cycles, blinking, idle sway and swinging hair. Spec switches: `ao` (0 turns it off), `fog` (multiplier), `wet` (0 to 1, road reflections), `reflections: false`.
+
+## Natural movement (per shot)
+
+- `path: [[x,z],...]` on a char walks it along the line at a steady pace and turns it to face where it goes (use it along the pavement, not across the road). `moveFrom`/`moveDur` limit the walk to part of the shot; `hideAt` hides the char at a time (boards a bus).
+- `seq: [{t, pose, hold, face}, ...]` changes pose over the shot with 0.35 s blends. Extra poses: `pickup` (crouch and reach down), `reach`, `recoil`. `sit` with `seat` (e.g. 0.74 on a bed) sits at that height with the feet near the floor. `hold: "bag"`.
+- `items: [{type: "bag"|"orange"|"bus", pos, rot, hidden, phases: [{t, dur, fall|move|roll: {from, to}}]}]` are free props. `from`/`to` may be `"hand:<who>:<0|1>"` so a bag falls out of a hand or is lifted into one.
+- `crowd: n` passers-by on the pavements (default 4 on street sets, 0 to turn off); `traffic: false` hides the moving cars. The first-person hands are plain mitts (no fingers).
+
+## Street layout and collisions (check every shot against this)
+
+- Road: x from -3.7 to 3.7 (lanes at x = -1.1 and 1.1; the bus stops at x = -2.45). Pavements: x -7.4..-3.8 and 3.8..7.4. Never put a person, bench or table at |x| < 3.9.
+- Left pavement: lamps at x = -4.3 (z = 9, -2, -13, ...), trees at x = -6.4, cafe tables at x = -7.0 with chairs out to x = -5.9. The clear walking lane is x = -5.8 to -4.5 (walk at -4.85). A bench at the stop is `{"type":"bench","at":[-5.2,-1.0],"rot":90}` (faces the road, spans z -1.9..-0.1): paths there use x = -4.55.
+- Room: the bed is centred at (-1.5, -2.6); its foot edge is z = -1.5. To sit on it use `"pose":"sit","seat":0.82` at z = -1.64 (hips on the edge, thighs over it). Nightstand at (0.1, -3.55), plant at (2.7, -3.2).
+- Characters are about 0.6 m wide: keep paths at least 0.5 m from every prop and from each other.
+- When the story jumps years, add an aged cast entry for every recurring character (e.g. `herOld`: grey hair, glasses).
+
+## Cinematic stack, round 2 (all on by default)
+
+- Ground: pavements are the zero level and the road is sunk 0.22 m, so feet always stand on the surface they are on (`gAt` in the template does this for characters and items; props on the road such as cars are lowered in `car()`).
+- Procedural architecture: every building gets a plinth, cornice, string course, pilasters, window sills, shutters, balconies with alpha-masked railings, setback tiers and rooftop equipment (water tanks, chimneys, AC units; solar panels, masts and landing pads in the future era). Repeated parts are instanced.
+- Instanced foliage: meadow grass (14,000 clumps with wind and flowers), hedges, bushes, reeds, rocks, lily pads and every tree leaf card are single instanced draws.
+- World dressing: bollards, hydrants, bins, planters with hedges, bikes, a post box, manholes, crosswalks, string lights, cafe umbrellas, a picnic.
+- Flow maps: the water in `water` props advects ripples and foam along a procedural flow-map vector field (two-phase blend).
+- Global illumination (approximate): the sky is baked to an environment map each time the light changes and lights every surface, plus a ground-bounce light and screen-space AO. This is not path-traced GI.
+- Volumetric clouds: a ray-marched cloud layer in the sky that drifts and is lit by the sun (`clouds` 0..1 sets cover).
+- God rays: radial light shafts from the sun through gaps in buildings and clouds (`godrays` strength). The sun sits behind street scenes (`sunBack`) so they show.
+- Cinematic finish: subtle depth of field from the depth buffer (`dof`, per-shot `dof`), chromatic fringe, sharpen, split-toned grade, vignette (`vignette`), film grain (`grain`), dithering.
+
+## Library: 143 characters and 187 props (use them in any story)
+
+`skills/story/library/` has a catalog you can use without writing any 3D code. Pictures of everything with its name: `library/characters.png` and `library/items.png`.
+
+- **Characters:** in the cast give a preset and override anything next to it: `"cast": {"hero": {"preset": "knight"}, "boss": {"preset": "wizard", "scale": 1.1}}`. Presets: chefs, doctors, firefighters, police, pilots, astronauts, pirates, farmers, mechanics, artists, knights, kings, wizards, witches, elves, dwarves, vikings, ninjas, cowboys, santa, angels, robots, aliens, athletes, musicians, kids, grandparents and more (names are in `library/chars.js`). Accessories you can set on any character: `hat` (chef tophat crown knight viking hood beanie pirate wizard witch cowboy headband hardhat santa bowler beret turban astronaut police pilot sailor grad headphones bunny cat horns halo antenna straw fez visor bandana laurel) with `hatColor`/`accent`; `faceGear` (beard longbeard rbeard mustache eyepatch sunglasses mask bandit ninja goggles monocle blush scar) with `faceColor`; `body` (cape backpack apron tie bowtie badge vest armor labcoat robe overalls wings quiver sash medal stripes tutu poncho toolbelt) with `bodyColor`; and a default `hold`.
+- **Props:** 187 items in 6 groups (adventure, tool, food, drink, tech, misc): swords, axes, bows, shields, staffs, torches, a pistol, revolver, rifle, raygun and water gun, hammers, wrenches, shovels, apples, pizza, burgers, cake, ice cream, water bottles, mugs, potions, laptops, cameras, coins, gems, crowns, chests, umbrellas, trophies, guitars and more (names in `library/items.js`). Use a name anywhere: `"hold": "sword"` (in a hand), an `items` entry `{"type": "pizza_slice", "pos": [x, 0, z]}` (on the ground or moved by `phases`), or a set prop `{"type": "treasure_chest", "at": [x, z], "rot": 90, "scale": 1.5}`.
+- **Add more:** edit `items.js` / `chars.js` (one line each), run `python3 skills/story/library/embed.py` (copies the library into `template.html`), then `python3 skills/story/library/gallery.py /tmp/gal` and build the two gallery specs it writes to check them.
+- **Looking and doors:** a char can look at a world point: `"look": [x,y,z]` (or `look` inside a `seq` step, eased over 0.35 s). A `door` prop animates: `{"type":"door","at":[x,z],"rot":deg,"color":..,"glow":..,"keyAt":s,"openAt":s,"openDur":s,"closeAt":s,"stuck":true}`: a key appears in the lock, turns, the leaf swings open and light spills out. Stand in front of it at the lock (for a door at (x,z) turned `rot`, the lock is about 0.43 along its width) and use the `reach` pose.
+
+## Sets, doors and options added later
+
+- **Sets:** `vault` (bank vault), `school` (classroom; `variant:"bare"` hides the blackboard), `sparta` (variants `""` square with stoas, temple, olive trees; `yard` training yard; `hall` barracks with torches; `pass` narrow pass with a shield-wall of rocks, sea and distant camp fires; use `"era":"sparta"` for olive-green trees).
+- **Props:** `board` (`lines`, `w`, `h`, `y`, `bg`, `ink`, `size`), `desk`, `shield` (lambda shield), `brazier`, `banner`, `dummy`.
+- **Doors:** `kind: "bank"|"house"|"gate"` builds a real portico, porch or free-standing gate. Open doors show a ray-marched interior room (`inside: hall|bank|dark|shop`, `wall`, `floor`, `lamp`, `depth`). `number` and `sign` set the plate text. Keep doors at x = 8.35 (east side, in front of the facade plinth).
+- **Paths:** `ease: "smooth"` eases walking in and out. Helpers for generators: `examples/storykit.py` (`act`, `cam`, `door`, `write`).
+- **Examples:** `kid-knows-everything.story.json` (`gen_kid.py`), `woke-up-in-sparta.story.json` (`gen_sparta.py`), `key-opens-everything.story.json` (`gen_key_chaos.py`).
+
+## Solidity check (run it before every render)
+
+`python3 skills/story/build.py <spec> --check` loads the built page and samples every shot every 0.45 s: the camera inside a solid or blocked within 0.4 m, the view of the subject blocked (set `"noViewCheck": true` on a shot that deliberately looks past a wall), a body (legs, hips, chest, shoulders, head) inside furniture, walls or trees, and characters overlapping each other. Fix every line it prints. Walking into a door prop is allowed. It cannot judge style, so also look at close frames of sitting, door and contact shots.
+
+Sitting: `seat` is the hip height in the character's own units, so world height = seat x scale. Adult on a bench 0.57, on a school chair 0.48, on a bed edge 0.82; a 0.62-scale kid on a school chair 0.78, on a bench 0.92, on the bed edge 1.38. A bench faces its local +z (the back is behind); sit with the same `rot`, place the camera in front of it, and sit two people 0.9 apart along the bench. Walls have no doorways unless the set builds one (the school has one at the right wall, z about 3).

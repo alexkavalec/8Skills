@@ -1,0 +1,15 @@
+{
+  "voice": ["Small steps feel like nothing.",
+            "A penny, doubled every day, looks harmless... until it isn't.",
+            "By day thirty, that penny is over five million dollars.",
+            "The same maths works on planets.",
+            "All seven of them fit between Earth and the Moon.",
+            "Look closer, and the big picture changes."],
+  "shots": [
+    {"skill": "dan-koe", "lines": [0], "spec": {}},
+    {"skill": "graph", "lines": [1, 2], "transition": "wipeleft",
+     "spec": {"label": "A penny, doubled daily", "values": [0.01, 0.1, 1, 10, 100, 1000, 10000, 100000, 5368709], "labels": ["1","5","10","15","20","25","27","29","30"], "prefix": "$", "decimals": 0}},
+    {"skill": "kurzgesagt", "lines": [3, 4, 5], "transition": "circleopen", "spec": {}}
+  ],
+  "out": "demo.mp4"
+}

@@ -28,5 +28,15 @@ def check(spec):
             print(f'note: "{l}" is long; it may wrap. Keep each line under ~30 characters.')
 
 
+def E(t, name, gain=0):
+    return {'t': t, 'name': name, 'gain': gain}
+
+
+def beats(spec):
+    """sound effects on this scene's own moments (seconds in the scene's own time; kit/anim.py moves them with any pacing)"""
+    tp = payoff(spec)
+    return [E(.05, 'pop', -3), E(.35, 'whoosh', -10), E(tp, 'riser', -7), E(tp, 'impact', -4), E(tp + .12, 'sparkle', -4)]
+
+
 if __name__ == '__main__':
-    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: payoff(s) + 1.43, check=check)
+    anim.build(HERE / 'template.html', DEFAULTS, duration=lambda s: payoff(s) + 1.43, check=check, beats=beats)
