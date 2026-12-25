@@ -119,3 +119,15 @@ Use `set: "land"` with `variant` = a biome whenever a story has a real place: `l
 2. Every number in the script must be on screen: "an army" means hundreds or thousands of instances and one pan-out or crane shot that shows the whole mass.
 3. Run `build.py <spec> --check`, then `--snap` a contact sheet at `res: 0.5` and look at every shot: subject visible, nothing floating or sunk, background matches the place, text readable.
 4. Only then render on the PC, with a unique `out` name for tests.
+
+## Requirements for every story video (checked by `preflight.py`, which `build.py` runs on every build)
+
+**Look.** A real place gets a setting brief (place, season, time, biome, landmarks) and the matching `land` or period set, never a generic backdrop. Every number in the script is on screen (an army is 300+ instances, a horde thousands) and one wide shot shows the whole mass. Wide shots have foreground, midground and hazy background. Costumes, props and buildings fit the era; characters age across time jumps. Sun direction and sky agree across the shots of a scene.
+
+**Story craft.** 60 to 85 s, 18 to 26 shots of 2.5 to 5 s. A hook in the first shot, one idea per caption (max about 3 words per second, at least 2.5 s on screen), a twist near the end, a still emotional last beat, and a closing question as the final caption. Facts are checked; legends are framed as legends.
+
+**Staging.** Vary wide, medium and close (never three in a row at one size). Every shot has a camera move with a purpose (push-in, crane, reveal); no dead static frames. The subject is visible and identifiable in every shot, eyelines carry over a cut, and shots dissolve, never through black.
+
+**Physics.** `--check` passes: nothing passes through anything, feet stand on the real ground height at any slope, characters sit on furniture, walk clear lanes, armies stay out of props. A prop held in a hand stays in the hand across a cut; doors open when the key turns.
+
+**Process.** 1) setting brief and beat sheet, read back for sense. 2) build, fix every `pre-flight` line. 3) `--check`. 4) half-resolution contact sheet, look at every shot (subject visible, background matches the place, scale right, text readable, nothing clipping). 5) full render on the PC, then look at one frame per shot of the finished video before reporting it done. 6) give the YouTube title, description and hashtags.

@@ -29,6 +29,15 @@ def check(spec):
                 sys.exit(f'spec: shot {i} uses "{c.get("who")}", which is not in "cast"')
         if len(s.get('text', '')) > 70:
             print(f'note: shot {i} caption is long ({len(s["text"])} chars); one short sentence reads best')
+    try:
+        sys.path.insert(0, str(HERE))
+        import preflight
+        r = preflight.run(spec)
+        print('pre-flight: ' + (f'{len(r)} issue(s) to fix before rendering' if r else 'all requirements met'))
+        for x in r:
+            print('  - ' + x)
+    except ImportError:
+        pass
     if spec['res'] not in (1, 0.5, 0.75, 1.0):
         print('note: "res" is a draft setting (0.5 = fast preview); leave it at 1 for the real thing')
 
