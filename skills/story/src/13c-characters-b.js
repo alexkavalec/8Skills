@@ -154,7 +154,7 @@ function holdItem(c, kind) {
     const bump = rb(0.05, 0.05, 0.012, 0.012, mat(0x0d0f14, { roughness: 0.3, metalness: 0.7 })); bump.position.set(-0.025, 0.08, 0.036); c.held.add(bump);
     const lens = cyl(0.011, 0.011, 0.006, 14, mat(0x1c2a44, { roughness: 0.1, metalness: 0.8 })); lens.rotation.x = Math.PI / 2; lens.position.set(-0.025, 0.08, 0.04); c.held.add(lens); }
   if (kind === 'bag') c.held.add(makeBag());
-  if (ITEMS[kind]) { const it = buildItem(kind), hm = ITEMS[kind].hold || {}; it.scale.setScalar(hm.s || 1); it.rotation.set(hm.rx || 0, hm.ry || 0, hm.rz || 0); it.position.set(0, hm.y || -0.02, hm.z || 0.04); c.held.add(it); }
+  if (ITEMS[kind]) { const it = buildItem(kind), hm = ITEMS[kind].hold || {}; it.scale.setScalar(hm.s || 1); it.rotation.set(hm.rx || 0, hm.ry || 0, hm.rz || 0); it.position.set(0, hm.y || -0.02, hm.z || 0.04); c.held.add(it); if (kind === 'violin') { it.position.set(0, 0, 0); const bow = new THREE.Group(); bow.name = 'bow'; bow.userData.soft = true; put(bow, rb(0.014, 0.6, 0.014, 0.004, mat(0x4a2614)), 0, 0.27, 0); put(bow, rb(0.006, 0.54, 0.01, 0.002, mat(0xf4ecd8)), 0, 0.27, -0.02); put(bow, rb(0.02, 0.05, 0.03, 0.005, mat(0x15161a)), 0, 0.02, -0.01); c.held.add(bow); } }
   if (kind === 'key') { const k = makeKey(1.15); k.position.set(0, -0.02, 0.05); k.rotation.set(0.5, 0, 0.3); c.held.add(k); }
 }
 const R3 = () => ({ x: 0, y: 0, z: 0 });

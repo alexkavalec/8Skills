@@ -187,7 +187,7 @@ D('misc', 'baseball_bat', [['c', 0xd8b070, [0.045, 0.012, 0.8], [0, 0.35, 0]], [
 D('misc', 'skateboard', [['b', 0xd8a040, [0.2, 0.018, 0.7], [0, 0.07, 0], { }], ['b', RED, [0.2, 0.004, 0.7], [0, 0.082, 0]], ['c', WHITE, [0.03, 0.03, 0.03], [0.09, 0.03, 0.22], { r: [0, 0, 1.5708] }], ['c', WHITE, [0.03, 0.03, 0.03], [-0.09, 0.03, 0.22], { r: [0, 0, 1.5708] }], ['c', WHITE, [0.03, 0.03, 0.03], [0.09, 0.03, -0.22], { r: [0, 0, 1.5708] }], ['c', WHITE, [0.03, 0.03, 0.03], [-0.09, 0.03, -0.22], { r: [0, 0, 1.5708] }]]);
 D('misc', 'guitar', [['e', 0xb8602a, [0.12, 0.15, 0.04], [0, 0.0, 0], { m: 'gloss' }], ['e', 0xb8602a, [0.09, 0.1, 0.04], [0, 0.17, 0], { m: 'gloss' }], ['b', DARKW, [0.04, 0.5, 0.025], [0, 0.45, 0]], ['c', BLACK, [0.04, 0.04, 0.01], [0, 0.02, 0.04], { r: [1.5708, 0, 0] }], ['b', DARKW, [0.06, 0.1, 0.03], [0, 0.74, 0]]]);
 D('misc', 'trumpet', [['c', GOLD, [0.012, 0.012, 0.5], [0, 0.0, 0.2], { m: 'metal', r: [1.5708, 0, 0] }], ['k', GOLD, [0.08, 0.14], [0, 0.0, 0.52], { m: 'metal', r: [1.5708, 0, 0] }], ['t', GOLD, [0.05, 0.01], [0, 0.03, 0.1], { m: 'metal' }], ['c', GOLD, [0.012, 0.012, 0.04], [0.0, 0.06, 0.25], { m: 'metal' }]]);
-D('misc', 'violin', [['e', 0xa04a1a, [0.1, 0.16, 0.035], [0, 0.0, 0], { m: 'gloss' }], ['b', BLACK, [0.025, 0.3, 0.02], [0, 0.3, 0.0]], ['b', DARKW, [0.012, 0.3, 0.004], [0.02, 0.0, 0.4], { r: [1.2, 0, 0], m: 'metal' }]]);
+D('misc', 'violin', [['e', 0xa04a1a, [0.105, 0.085, 0.03], [0, -0.08, 0], { m: 'gloss' }], ['e', 0xa04a1a, [0.085, 0.075, 0.03], [0, 0.06, 0], { m: 'gloss' }], ['b', 0xa04a1a, [0.11, 0.12, 0.045], [0, -0.01, 0], { m: 'gloss' }], ['b', BLACK, [0.028, 0.34, 0.016], [0, 0.2, 0.03]], ['b', DARKW, [0.034, 0.24, 0.026], [0, 0.24, 0.008]], ['b', DARKW, [0.05, 0.07, 0.04], [0, 0.39, 0]], ['b', 0xe8d0a0, [0.06, 0.008, 0.03], [0, -0.04, 0.045]], ['b', BLACK, [0.03, 0.08, 0.012], [0, -0.11, 0.035]]]);
 D('misc', 'drum', [['c', RED, [0.14, 0.14, 0.14], [0, 0.07, 0], { m: 'gloss' }], ['c', WHITE, [0.141, 0.141, 0.006], [0, 0.145, 0]], ['t', GREY, [0.14, 0.006], [0, 0.145, 0], { m: 'metal', r: [1.5708, 0, 0] }], ['c', WOODC, [0.008, 0.008, 0.2], [0.04, 0.2, 0.0], { r: [0, 0, 0.5] }]]);
 D('misc', 'paint_palette', [['e', 0xd8b070, [0.16, 0.012, 0.11], [0, 0.01, 0]], ['o', RED, [0.022], [-0.06, 0.02, 0]], ['o', BLUE, [0.022], [0.0, 0.02, 0.05]], ['o', YEL, [0.022], [0.06, 0.02, 0.0]], ['o', GREEN, [0.022], [-0.02, 0.02, -0.05]]]);
 D('misc', 'bone', [['c', WHITE, [0.018, 0.018, 0.22], [0, 0.11, 0]], ['o', WHITE, [0.03], [0.015, 0.0, 0]], ['o', WHITE, [0.03], [-0.015, 0.0, 0]], ['o', WHITE, [0.03], [0.015, 0.22, 0]], ['o', WHITE, [0.03], [-0.015, 0.22, 0]]]);
@@ -214,6 +214,7 @@ D('misc', 'cash_pallet', [['b', 0x9a7a4a, [1.1, 0.1, 0.8], [0, 0.05, 0]], ...[0,
 D('misc', 'gold_bar', [['b', GOLD, [0.26, 0.08, 0.12], [0, 0.04, 0], { m: 'metal' }]]);
 D('food', 'steak_plate', [['c', WHITE, [0.15, 0.1, 0.02], [0, 0.01, 0], { m: 'gloss' }], ['e', 0x7a3a22, [0.075, 0.02, 0.05], [0, 0.036, 0], { m: 'food' }], ['o', GREEN, [0.022], [0.09, 0.03, 0.02]], ['o', GREEN, [0.022], [0.085, 0.03, -0.03]], ['b', GOLD, [0.05, 0.004, 0.04], [0, 0.058, 0], { m: 'metal' }]]);
 D('misc', 'gold_fork', [['b', GOLD, [0.014, 0.16, 0.008], [0, 0, 0], { m: 'metal' }], ['b', GOLD, [0.045, 0.03, 0.008], [0, 0.09, 0], { m: 'metal' }], ...[-0.017, 0, 0.017].map((x) => ['b', GOLD, [0.008, 0.06, 0.008], [x, 0.13, 0], { m: 'metal' }])], { y: 0.02, z: 0.03 });
+D('misc', 'ice_block', [['b', 0xcfe8f6, [0.26, 0.2, 0.24], [0, 0.1, 0], { m: 'gloss' }], ['b', 0xe6f4fc, [0.17, 0.12, 0.16], [0.05, 0.2, -0.03], { m: 'gloss', r: [0, 0.5, 0] }]]);
 
 // ---- item builder: turns an ITEMS entry into a THREE.Group; materials by kind
 function itemMat(col, kind) {
@@ -393,6 +394,13 @@ P('street_vendor', { skin: SK.c, hair: HR.blk, hairStyle: 'short', top: 0xe08a1c
 P('tourist_guide', { skin: SK.b, hair: HR.blo, hairStyle: 'short', top: 0xd83a3a, bottom: 0x3a3a4a, hat: 'visor', hatColor: 0xd83a3a, hold: 'flag' });
 P('housekeeper', { skin: SK.e, hair: HR.blk, hairStyle: 'bun', top: 0x3a3a4a, bottom: 0x3a3a4a, body: 'apron', hold: 'bucket' });
 P('hero_default', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0xd99a2b, bottom: 0x343a4c, style: 'hoodie' });
+// 1912: people of an ocean liner
+P('gent_1912', { skin: SK.b, hair: HR.dbr, hairStyle: 'short', top: 0x23262f, bottom: 0x3a3d46, shoes: 0x101014, hat: 'bowler', hatColor: 0x1a1b20, faceGear: 'mustache', faceColor: 0x3a2618, body: 'vest', bodyColor: 0x6a4a30 });
+P('lady_1912', { skin: SK.a, hair: HR.brn, hairStyle: 'bun', top: 0x7a3048, bottom: 0x7a3048, shoes: 0x2a1c18, style: 'dress', hat: 'beret', hatColor: 0x4a1c2c });
+P('ship_officer', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x171d33, bottom: 0x171d33, shoes: 0x0c0d11, hat: 'pilot', hatColor: 0x171d33, body: 'medal' });
+P('lookout_1912', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0x232b3c, bottom: 0x1c212c, shoes: 0x101014, hat: 'beanie', hatColor: 0x2a3550, scarf: 0x8a3a30 });
+P('wireless_operator', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0xeee8da, bottom: 0x23262f, shoes: 0x101014, hat: 'headphones', body: 'vest', bodyColor: 0x23262f });
+P('emigrant_1912', { skin: SK.c, hair: HR.dbr, hairStyle: 'cap', top: 0x6a5a44, bottom: 0x3a342c, shoes: 0x1c1612, body: 'vest', bodyColor: 0x43382c });
 
 // ---- character accessories (hats, face, body). Called from makeChar with the character's description.
 function addAccessories(c, d, fill, skin) {

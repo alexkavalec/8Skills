@@ -114,7 +114,13 @@ function solidify(c, touch, near) {
 // a wrist: food, drinks, letters and notes are kept level in front of the hand, whatever the forearm does; cases hang straight down
 const CARRY = new Set(['briefcase', 'suitcase', 'bag', 'bucket', 'toolbox']), LEVEL_EXTRA = new Set(['letter', 'banknote', 'ticket', 'envelope_stamp', 'candle', 'lantern']), TIP_IN = new Set(['pizza_slice', 'gold_fork']);
 const isLevel = (k) => CARRY.has(k) || LEVEL_EXTRA.has(k) || !!ITEMS[k] && /food|drink/.test(ITEMS[k].cat);
+// a violin: the neck lies in the left hand, the body under the chin, and the right hand draws the bow over the strings
+function bowing(c, tch, t) { c.root.updateMatrixWorld(true); const S = c.S, q = c.root.getWorldQuaternion(new THREE.Quaternion()), o = c.arms[1].ar.getWorldPosition(new THREE.Vector3()).lerp(c.arms[0].ar.getWorldPosition(new THREE.Vector3()), 0.5), P = (x, y, z) => new THREE.Vector3(x, y, z).multiplyScalar(S).applyQuaternion(q).add(o);
+  const s = 0.33 + 0.13 * Math.sin(t * 5.2) * (0.75 + 0.25 * Math.sin(t * 1.7)), n = P(0.45, 0.0, 0.56), b = P(0.27, 0.12, 0.33); tch[1] = { p: n.toArray(), k: 1 }; tch[0] = { p: P(0.27 - 0.79 * s, 0.1, 0.33 + 0.61 * s).toArray(), k: 1 }; c.bridge = b; c.vq = q; }
 function levelHeld(c, kind) {
+  if (kind === 'violin' && c.bridge) { const S = c.S, fo = c.held.parent, bow = c.held.getObjectByName('bow'), hand = fo.localToWorld(new THREE.Vector3(0, -0.36, 0)), d = new THREE.Vector3(0.6, 0.03, 0.8).normalize().applyQuaternion(c.vq), up = new THREE.Vector3(0, 1, 0), x = d.clone().cross(up).normalize(), z = x.clone().cross(d), rw = fo.getWorldQuaternion(new THREE.Quaternion());
+    hand.addScaledVector(up, 0.075 * S).addScaledVector(d, -0.27 * S); const qw = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, d, z)); c.held.position.copy(fo.worldToLocal(hand)); c.held.quaternion.copy(rw.invert().multiply(qw)); c.held.updateMatrixWorld(true);
+    if (bow) { const h0 = c.arms[0].fo.localToWorld(new THREE.Vector3(0, -0.36, 0)).addScaledVector(up, 0.05 * S), g = c.held.localToWorld(new THREE.Vector3(0, -0.02, 0.075)), dir = g.sub(h0).normalize(); bow.position.copy(c.held.worldToLocal(h0)); bow.quaternion.copy(qw.invert().multiply(new THREE.Quaternion().setFromUnitVectors(up, dir))); bow.updateMatrixWorld(true); } return; }
   if (!isLevel(kind)) { c.held.quaternion.identity(); c.held.position.set(0, -0.36, 0.07); return; }
   const fo = c.held.parent; fo.updateMatrixWorld(true); const qf = fo.getWorldQuaternion(new THREE.Quaternion()).invert(), qr = c.root.getWorldQuaternion(new THREE.Quaternion());
   const fwd = CARRY.has(kind) ? [0, 0, 0] : TIP_IN.has(kind) ? [0, 0.03, 0.05] : [0, 0.02, 0.1], S = c.S, hand = fo.localToWorld(new THREE.Vector3(0, -0.36, 0));

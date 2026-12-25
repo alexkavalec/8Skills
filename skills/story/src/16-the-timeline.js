@@ -20,7 +20,7 @@ const extras = []; { const pal = [[0xd9a066, 0x2a1d14, 0x9a3a3a, 0x2a2f3c, 'shor
   pal.forEach(([skin, hair, top, bottom, hs], j) => extras.push({ c: makeChar({ skin, hair, top, bottom, hairStyle: hs, scale: 0.9 + (j % 3) * 0.03 }), dir: j % 2 ? 1 : -1, x: j < 4 ? 4.6 + j * 0.55 : -(4.6 + (j - 4) * 0.6), z0: j * 8.3 })); }
 buildFP();
 const clockText = (h) => { const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.round((h - Math.floor(h)) * 60) % 60; const ap = hh >= 12 ? 'PM' : 'AM'; return `${(hh % 12) || 12}:${String(mm).padStart(2, '0')} ${ap}`; };
-let curSetName = 'street', curShadowR = 0;
+let curSetName = 'street', curShadowR = 0, curFar = 0, curHour = 12;
 const gAt = (x, z) => curSetName === 'land' ? landH(x, z) : ((curSetName === 'street' || curSetName === 'wall') && Math.abs(x) < 3.75 && !(curSetName === 'wall' && z < 2.4)) ? -0.22 : 0;
 const cp = new THREE.Vector3(), ct = new THREE.Vector3(), V = (a) => new THREE.Vector3(...a);
 let lastShot = -1;
@@ -49,7 +49,7 @@ function drawShot(i, t) {
   curSetName = sh.set || 'street'; curSet = set; set.updateMatrixWorld(); for (const o of sh.chars || []) o._dur = sh.dur; const off = set.position.x;
   const h0 = parseHour(sh.time ?? '12 PM'), h1 = sh.timeTo !== undefined ? parseHour(sh.timeTo) : h0; let hh = lerp(h0, h1 < h0 - 12 ? h1 + 24 : h1, k);
   if (sh.tod !== undefined) hh = parseHour(sh.tod);
-  curLand = set.userData.land || null; curShadowR = sh.shadowR || 0; { const LD = !!curLand; camera.far = LD ? 6000 : 260; camera.near = LD ? 0.4 : 0.05; sky.scale.setScalar(LD ? 25 : 1); stars.scale.setScalar(LD ? 25 : 1); }
+  curLand = set.userData.land || null; curShadowR = sh.shadowR || 0; curFar = set.userData.far || 0; curHour = hh; { const LD = !!curLand, ks = LD ? 25 : curFar ? curFar / 210 : 1; camera.far = LD ? 6000 : curFar || 260; camera.near = LD ? 0.4 : curFar ? 0.12 : 0.05; sky.scale.setScalar(ks); stars.scale.setScalar(ks); }
   const fov = camFor(sh, k, t); camera.fov = fov; camera.updateProjectionMatrix();
   cp.x += off; ct.x += off; camera.position.copy(cp); camera.lookAt(ct);
   sky.position.copy(camera.position); stars.position.copy(camera.position);
@@ -58,7 +58,7 @@ function drawShot(i, t) {
   { const sp = cp.clone().addScaledVector(sunDirW, 500).applyMatrix4(camera.matrixWorldInverse), vd = sunDirW.clone().transformDirection(camera.matrixWorldInverse); const facing = clamp(-vd.z * 1.6 + 0.2, 0, 1);
     const clip = sp.clone().applyMatrix4(camera.projectionMatrix); const T0 = todAt(hh); const ru = raysPass.uniforms;
     ru.sunUv.value.set(clip.x * 0.5 + 0.5, clip.y * 0.5 + 0.5); ru.strength.value = sp.z < 0 ? (SPEC.godrays ?? 1) * 1.5 * facing * (1 - T0.night * 0.6) : 0; ru.sunCol.value.copy(T0.sun).multiplyScalar(0.9);
-    const du = dofPass.uniforms; du.focus.value = cp.distanceTo(ct); du.amount.value = sh.dof ?? (SPEC.dof ?? 0.012) * (sh.fp ? 0.0 : curLand ? 0.3 : 1); du.near.value = camera.near; du.far.value = camera.far; }
+    const du = dofPass.uniforms; du.focus.value = cp.distanceTo(ct); du.amount.value = sh.dof ?? (SPEC.dof ?? 0.012) * (sh.fp ? 0.0 : curLand || curSetName === 'ocean' ? 0.3 : 1); du.near.value = camera.near; du.far.value = camera.far; }
   // animated bits of the set
   set.traverse((o) => { const u = o.userData; if (u.drone) { o.position.y = u.y0 + Math.sin(t * 1.3 + (u.ph || 0)) * 0.25; o.rotation.y = t * 0.5; } if (u.flame !== undefined) o.scale.set(1, 1.5 + Math.sin(t * 9 + u.flame * 2) * 0.25, 1); });
   set.traverse((o) => { const u = o.userData.door; if (!u) return; const dd = u.d, sm = (a, b, x) => { const q = clamp((x - a) / (b - a), 0, 1); return q * q * (3 - 2 * q); };

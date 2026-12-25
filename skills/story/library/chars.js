@@ -149,3 +149,10 @@ P('street_vendor', { skin: SK.c, hair: HR.blk, hairStyle: 'short', top: 0xe08a1c
 P('tourist_guide', { skin: SK.b, hair: HR.blo, hairStyle: 'short', top: 0xd83a3a, bottom: 0x3a3a4a, hat: 'visor', hatColor: 0xd83a3a, hold: 'flag' });
 P('housekeeper', { skin: SK.e, hair: HR.blk, hairStyle: 'bun', top: 0x3a3a4a, bottom: 0x3a3a4a, body: 'apron', hold: 'bucket' });
 P('hero_default', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0xd99a2b, bottom: 0x343a4c, style: 'hoodie' });
+// 1912: people of an ocean liner
+P('gent_1912', { skin: SK.b, hair: HR.dbr, hairStyle: 'short', top: 0x23262f, bottom: 0x3a3d46, shoes: 0x101014, hat: 'bowler', hatColor: 0x1a1b20, faceGear: 'mustache', faceColor: 0x3a2618, body: 'vest', bodyColor: 0x6a4a30 });
+P('lady_1912', { skin: SK.a, hair: HR.brn, hairStyle: 'bun', top: 0x7a3048, bottom: 0x7a3048, shoes: 0x2a1c18, style: 'dress', hat: 'beret', hatColor: 0x4a1c2c });
+P('ship_officer', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x171d33, bottom: 0x171d33, shoes: 0x0c0d11, hat: 'pilot', hatColor: 0x171d33, body: 'medal' });
+P('lookout_1912', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0x232b3c, bottom: 0x1c212c, shoes: 0x101014, hat: 'beanie', hatColor: 0x2a3550, scarf: 0x8a3a30 });
+P('wireless_operator', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0xeee8da, bottom: 0x23262f, shoes: 0x101014, hat: 'headphones', body: 'vest', bodyColor: 0x23262f });
+P('emigrant_1912', { skin: SK.c, hair: HR.dbr, hairStyle: 'cap', top: 0x6a5a44, bottom: 0x3a342c, shoes: 0x1c1612, body: 'vest', bodyColor: 0x43382c });

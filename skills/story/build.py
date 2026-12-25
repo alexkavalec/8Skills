@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 DEFAULTS = {'title': 'Story', 'mood': 'cold', 'place': '', 'cast': {}, 'shots': [], 'res': 1, 'bloom': 0.5, 'ambience': True, 'dof': None, 'clouds': None, 'godrays': None, 'grain': None, 'vignette': None, 'fog': None, 'ao': None, 'wet': None, 'exposure': None, 'gi': None, 'sunBack': None, 'seed': None}
-SETS = {'street', 'room', 'wall', 'park', 'void', 'vault', 'school', 'sparta', 'land', 'estate', 'mansion'}
+SETS = {'street', 'room', 'wall', 'park', 'void', 'vault', 'school', 'sparta', 'land', 'estate', 'mansion', 'ocean', 'deck', 'nest', 'cabin'}
 
 
 def check(spec):
@@ -72,9 +72,9 @@ def beats(spec):
         if s.get('text'):
             ev.append(E(t0 + float(s.get('textAt', 0.5)) + 0.05, 'tick', -13))
         if spec.get('ambience', True):
-            if s.get('set') in ('room', 'mansion'):
+            if s.get('set') in ('room', 'mansion', 'cabin'):
                 ev.append(E(t0, 'hum', -9, dur=d + 0.6))
-            elif s.get('set', 'street') in ('street', 'wall', 'park', 'estate'):
+            elif s.get('set', 'street') in ('street', 'wall', 'park', 'estate', 'ocean', 'deck', 'nest'):
                 ev.append(E(t0, 'wind', -12, dur=d + 0.6))
         if any(str(c.get('pose', '')).startswith(('walk', 'run', 'march')) or c.get('to') or c.get('path') for c in s.get('chars', [])):
             ev.append(E(t0 + 0.2, 'steps', -9, dur=min(d - 0.2, 2.4)))

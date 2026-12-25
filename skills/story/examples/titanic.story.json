@@ -1,0 +1,3667 @@
+{
+ "title": "What if you woke up on the Titanic?",
+ "mood": "cold",
+ "res": 1,
+ "clouds": 0.1,
+ "dof": 0.005,
+ "out": "titanic.mp4",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 3116959,
+   "bottom": 3422796,
+   "style": "hoodie"
+  },
+  "elsie": {
+   "skin": 15780264,
+   "hair": 11892282,
+   "hairStyle": "long",
+   "top": 15785134,
+   "bottom": 15785134,
+   "shoes": 3810328,
+   "style": "dress",
+   "scale": 0.64,
+   "hat": "beret",
+   "hatColor": 13124922
+  },
+  "mother": {
+   "preset": "lady_1912",
+   "scale": 0.88,
+   "top": 4151930,
+   "bottom": 4151930,
+   "hatColor": 2241610
+  },
+  "captain": {
+   "preset": "captain",
+   "hold": "",
+   "top": 1514803,
+   "bottom": 1514803,
+   "hair": 12104876,
+   "faceColor": 12104876,
+   "hatColor": 11843776,
+   "scale": 0.95
+  },
+  "officer": {
+   "preset": "ship_officer",
+   "scale": 0.93
+  },
+  "look1": {
+   "preset": "lookout_1912",
+   "scale": 0.92
+  },
+  "look2": {
+   "preset": "lookout_1912",
+   "skin": 15251855,
+   "hatColor": 5914672,
+   "scarf": 3828314,
+   "scale": 0.9
+  },
+  "radio": {
+   "preset": "wireless_operator",
+   "scale": 0.92
+  },
+  "g1": {
+   "preset": "gent_1912",
+   "scale": 0.92
+  },
+  "g2": {
+   "preset": "gent_1912",
+   "scale": 0.92,
+   "skin": 14262374,
+   "hat": "tophat",
+   "top": 1381916,
+   "bodyColor": 15262420
+  },
+  "g3": {
+   "preset": "gent_1912",
+   "scale": 0.92,
+   "hat": "bowler",
+   "hatColor": 5914672,
+   "top": 5916214,
+   "faceGear": "beard",
+   "faceColor": 6961692
+  },
+  "g4": {
+   "preset": "gent_1912",
+   "scale": 0.92,
+   "hat": "tophat",
+   "top": 3095092,
+   "skin": 15780264,
+   "faceColor": 14211288,
+   "hair": 14211288
+  },
+  "l1": {
+   "preset": "lady_1912",
+   "scale": 0.88,
+   "top": 8007752,
+   "bottom": 8007752,
+   "hatColor": 4856876
+  },
+  "l2": {
+   "preset": "lady_1912",
+   "scale": 0.88,
+   "top": 5917322,
+   "bottom": 5917322,
+   "hatColor": 3352666,
+   "hair": 13214810
+  },
+  "l3": {
+   "preset": "lady_1912",
+   "scale": 0.88,
+   "top": 4155986,
+   "bottom": 4155986,
+   "hatColor": 2375727,
+   "skin": 10118724,
+   "hair": 1840144
+  },
+  "l4": {
+   "preset": "lady_1912",
+   "scale": 0.88,
+   "top": 11569738,
+   "bottom": 11569738,
+   "hatColor": 6966306,
+   "hair": 1842204
+  },
+  "e1": {
+   "preset": "emigrant_1912",
+   "scale": 0.92
+  },
+  "e2": {
+   "preset": "emigrant_1912",
+   "scale": 0.9,
+   "skin": 15251855,
+   "top": 4872810,
+   "bodyColor": 2765372
+  },
+  "boy": {
+   "preset": "emigrant_1912",
+   "scale": 0.66,
+   "top": 9071178,
+   "body": ""
+  },
+  "v1": {
+   "skin": 15251855,
+   "hair": 2759956,
+   "hairStyle": "short",
+   "top": 1382173,
+   "bottom": 1382173,
+   "body": "bowtie",
+   "bodyColor": 15921386,
+   "hold": "violin",
+   "scale": 0.92
+  },
+  "v2": {
+   "skin": 15780264,
+   "hair": 9067050,
+   "hairStyle": "short",
+   "top": 1382173,
+   "bottom": 1382173,
+   "body": "bowtie",
+   "bodyColor": 15921386,
+   "faceGear": "mustache",
+   "faceColor": 9067050,
+   "hold": "violin",
+   "scale": 0.94
+  },
+  "v3": {
+   "skin": 14262374,
+   "hair": 1840144,
+   "hairStyle": "short",
+   "top": 1382173,
+   "bottom": 1382173,
+   "body": "bowtie",
+   "bodyColor": 15921386,
+   "hold": "violin",
+   "scale": 0.9
+  }
+ },
+ "shots": [
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "10:00 PM",
+   "dur": 4.1,
+   "title": {
+    "text": "What if you woke up on the Titanic?",
+    "hl": "the Titanic"
+   },
+   "text": "April 14, 1912. The last day.",
+   "props": [
+    {
+     "type": "liner",
+     "at": [
+      0,
+      0
+     ],
+     "speed": 9,
+     "over": 5
+    }
+   ],
+   "shadowR": 170,
+   "noViewCheck": true,
+   "cam": {
+    "from": [
+     146,
+     15,
+     -268
+    ],
+    "to": [
+     118,
+     24,
+     -238
+    ],
+    "look": [
+     0,
+     8,
+     -42
+    ],
+    "lookTo": [
+     0,
+     8,
+     -40
+    ],
+    "fov": 50
+   },
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "cabin",
+   "era": "past",
+   "time": "7:30 AM",
+   "dur": 3.3,
+   "text": "You wake up in a bed that is not yours.",
+   "cam": {
+    "from": [
+     1.9,
+     2.2,
+     0.9
+    ],
+    "to": [
+     1.3,
+     2.0,
+     0.2
+    ],
+    "look": [
+     -1.65,
+     0.75,
+     -2.7
+    ],
+    "lookTo": [
+     -1.65,
+     0.75,
+     -2.7
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "lie",
+       "face": "sleepy"
+      },
+      {
+       "t": 2.0,
+       "pose": "lie",
+       "face": "surprise"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.98,
+      -2.32
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "11:00 AM",
+   "dur": 3.4,
+   "text": "Everyone is having the trip of their lives.",
+   "props": [
+    {
+     "type": "bench",
+     "at": [
+      -2.65,
+      -1.6
+     ],
+     "rot": 90,
+     "len": 1.9
+    }
+   ],
+   "cam": {
+    "from": [
+     2.7,
+     2.1,
+     8.6
+    ],
+    "to": [
+     2.3,
+     1.9,
+     6.8
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     -1.5
+    ],
+    "lookTo": [
+     -0.1,
+     1.2,
+     -1.5
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "surprise",
+       "look": [
+        2.0,
+        1.5,
+        6.0
+       ]
+      }
+     ],
+     "rot": 10,
+     "at": [
+      1.1,
+      2.4
+     ]
+    },
+    {
+     "who": "g1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_proud",
+       "face": "smile"
+      }
+     ],
+     "path": [
+      [
+       -1.5,
+       -7.0
+      ],
+      [
+       -1.5,
+       -3.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "happy"
+      }
+     ],
+     "path": [
+      [
+       -0.3,
+       -7.0
+      ],
+      [
+       -0.3,
+       -3.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    },
+    {
+     "who": "l2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_talk",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.3,
+        -1.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.6,
+      -2.1
+     ]
+    },
+    {
+     "who": "g2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -1.6,
+        1.3,
+        -1.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -2.6,
+      -1.1
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "happy",
+       "hold": ""
+      }
+     ],
+     "rot": 90,
+     "at": [
+      3.35,
+      -3.0
+     ]
+    },
+    {
+     "who": "g3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hands_behind",
+       "face": "smile",
+       "hold": ""
+      }
+     ],
+     "rot": 90,
+     "at": [
+      3.35,
+      -4.6
+     ]
+    },
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "happy"
+      }
+     ],
+     "path": [
+      [
+       2.2,
+       -6.5
+      ],
+      [
+       2.2,
+       -2.6
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.6,
+     "ease": "smooth"
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "11:20 AM",
+   "dur": 3.2,
+   "text": "But you know the date. It sinks tonight.",
+   "stat": {
+    "label": "Until she sinks",
+    "value": "15 hours",
+    "sub": "and only you know"
+   },
+   "cam": {
+    "from": [
+     6.35,
+     1.75,
+     2.0
+    ],
+    "to": [
+     5.95,
+     1.7,
+     1.6
+    ],
+    "look": [
+     3.45,
+     1.35,
+     0
+    ],
+    "lookTo": [
+     3.45,
+     1.35,
+     0
+    ],
+    "fov": 48
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        6.0,
+        1.0,
+        0.8
+       ],
+       "touch": {
+        "hand": "both",
+        "at": [
+         4.16,
+         1.12,
+         0
+        ],
+        "gap": 0.26
+       }
+      }
+     ],
+     "rot": 90,
+     "at": [
+      3.5,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "heartbeat",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "11:40 AM",
+   "dur": 3.2,
+   "text": "You warn the captain. He only smiles.",
+   "cam": {
+    "from": [
+     1.3,
+     1.75,
+     6.0
+    ],
+    "to": [
+     1.1,
+     1.7,
+     5.2
+    ],
+    "look": [
+     0.75,
+     1.15,
+     0
+    ],
+    "lookTo": [
+     0.75,
+     1.15,
+     0
+    ],
+    "fov": 48
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "plead",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.5,
+        1.5,
+        0.9
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "facepalm",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        1.0,
+        1.3,
+        1.6
+       ]
+      }
+     ],
+     "rot": -70,
+     "at": [
+      1.65,
+      0
+     ]
+    },
+    {
+     "who": "captain",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hands_behind",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        1.0,
+        1.5,
+        1.0
+       ]
+      },
+      {
+       "t": 1.5,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.0,
+        1.5,
+        1.0
+       ]
+      }
+     ],
+     "rot": 70,
+     "at": [
+      -0.1,
+      0
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "cabin",
+   "era": "past",
+   "variant": "stairs",
+   "time": "8:10 PM",
+   "dur": 3.2,
+   "text": "At dinner, they laugh at you.",
+   "cam": {
+    "from": [
+     0.5,
+     1.7,
+     6.2
+    ],
+    "to": [
+     0.3,
+     2.3,
+     7.6
+    ],
+    "look": [
+     0,
+     1.5,
+     1.0
+    ],
+    "lookTo": [
+     0,
+     2.0,
+     0.2
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "plead",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.4,
+        1.4,
+        4.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "sad_head_down",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      1.6
+     ]
+    },
+    {
+     "who": "g1",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": 21,
+     "phase": 0.0,
+     "at": [
+      -1.75,
+      -0.9
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": 12,
+     "phase": 0.8,
+     "at": [
+      -1.0,
+      -1.9
+     ]
+    },
+    {
+     "who": "g2",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": -21,
+     "phase": 1.6,
+     "at": [
+      1.75,
+      -0.9
+     ]
+    },
+    {
+     "who": "l2",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "clap_slow",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": -13,
+     "phase": 2.4000000000000004,
+     "at": [
+      1.05,
+      -1.9
+     ]
+    },
+    {
+     "who": "g4",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": 33,
+     "phase": 3.2,
+     "at": [
+      -2.75,
+      -0.1
+     ]
+    },
+    {
+     "who": "l3",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": -33,
+     "phase": 4.0,
+     "at": [
+      2.75,
+      -0.1
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0.0,
+       "pose": "laugh",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.4,
+        1.6
+       ]
+      }
+     ],
+     "rot": -1,
+     "phase": 4.800000000000001,
+     "at": [
+      0.1,
+      -2.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "cabin",
+   "era": "past",
+   "variant": "stairs",
+   "time": "8:20 PM",
+   "dur": 3.2,
+   "text": "Only one little girl believes you.",
+   "cam": {
+    "from": [
+     0.4,
+     1.3,
+     5.7
+    ],
+    "to": [
+     0.3,
+     1.2,
+     5.0
+    ],
+    "look": [
+     0.12,
+     0.7,
+     1.6
+    ],
+    "lookTo": [
+     0.12,
+     0.7,
+     1.6
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "kneel",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.6,
+        1.0,
+        2.3
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "kneel",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        0.6,
+        0.9,
+        2.3
+       ]
+      }
+     ],
+     "rot": 60,
+     "at": [
+      -0.55,
+      1.6
+     ]
+    },
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "teddy_bear",
+       "look": [
+        -0.2,
+        1.1,
+        2.4
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "nod_slow",
+       "face": "serious",
+       "hold": "teddy_bear",
+       "look": [
+        -0.2,
+        1.1,
+        2.4
+       ]
+      }
+     ],
+     "rot": -50,
+     "at": [
+      0.75,
+      1.6
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.7,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "cabin",
+   "era": "past",
+   "variant": "radio",
+   "time": "9:40 PM",
+   "dur": 3.4,
+   "text": "Six ice warnings today. Nobody slows down.",
+   "stat": {
+    "label": "Ice warnings today",
+    "value": "6",
+    "sub": "full speed ahead"
+   },
+   "cam": {
+    "from": [
+     1.1,
+     1.75,
+     2.9
+    ],
+    "to": [
+     1.0,
+     1.7,
+     2.2
+    ],
+    "look": [
+     0.85,
+     1.25,
+     -2.8
+    ],
+    "lookTo": [
+     0.85,
+     1.25,
+     -2.8
+    ],
+    "fov": 56
+   },
+   "chars": [
+    {
+     "who": "radio",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_write",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      -2.6
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "point_up",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        1.4,
+        1.8,
+        -3.6
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "plead",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.5,
+        1.2,
+        -1.4
+       ]
+      }
+     ],
+     "rot": -40,
+     "at": [
+      1.95,
+      -2.55
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "t": 0.9,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "t": 1.4,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "t": 2.3,
+     "name": "blip",
+     "gain": -10
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "nest",
+   "era": "past",
+   "time": "11:38 PM",
+   "dur": 3.2,
+   "text": "The lookouts have no binoculars.",
+   "clock": true,
+   "noViewCheck": true,
+   "cam": {
+    "from": [
+     3.4,
+     2.5,
+     -4.6
+    ],
+    "to": [
+     2.5,
+     2.1,
+     -3.8
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.2
+    ],
+    "lookTo": [
+     -0.2,
+     1.05,
+     0.2
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "look1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shiver",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.62,
+      -0.3
+     ]
+    },
+    {
+     "who": "look2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "salute",
+       "face": "serious",
+       "hold": "",
+       "look": [
+        1.0,
+        1.0,
+        -8
+       ]
+      }
+     ],
+     "rot": 170,
+     "at": [
+      0.6,
+      -0.3
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "nest",
+   "era": "past",
+   "time": "11:39 PM",
+   "dur": 3.0,
+   "text": "\"Iceberg, right ahead!\"",
+   "stat": {
+    "label": "Time to turn",
+    "value": "37 seconds",
+    "sub": ""
+   },
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "iceberg",
+     "at": [
+      6,
+      -240,
+      -29.7
+     ],
+     "h": 30,
+     "speed": 24
+    }
+   ],
+   "cam": {
+    "from": [
+     0.05,
+     2.75,
+     1.6
+    ],
+    "to": [
+     0.05,
+     2.6,
+     1.45
+    ],
+    "look": [
+     0.15,
+     1.95,
+     -0.7
+    ],
+    "lookTo": [
+     0.2,
+     1.85,
+     -0.7
+    ],
+    "fov": 62
+   },
+   "dof": 0.002,
+   "chars": [
+    {
+     "who": "look1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "point_far",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 175,
+     "at": [
+      -0.66,
+      -0.4
+     ]
+    },
+    {
+     "who": "look2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.7,
+      -0.35
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "chime",
+     "gain": -4
+    },
+    {
+     "t": 0.7,
+     "name": "chime",
+     "gain": -4
+    },
+    {
+     "t": 1.2,
+     "name": "chime",
+     "gain": -4
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "11:40 PM",
+   "dur": 3.6,
+   "text": "It scrapes along the ship like a mountain.",
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "iceberg",
+     "at": [
+      25.5,
+      -30,
+      -18.7
+     ],
+     "h": 31,
+     "seed": 2.4,
+     "speed": 12
+    }
+   ],
+   "cam": {
+    "from": [
+     -2.5,
+     1.7,
+     6.0
+    ],
+    "to": [
+     -2.3,
+     1.75,
+     5.0
+    ],
+    "look": [
+     5.0,
+     3.0,
+     -4.0
+    ],
+    "lookTo": [
+     5.2,
+     3.4,
+     -3.0
+    ],
+    "fov": 60
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "recoil",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        9,
+        4,
+        -3
+       ]
+      },
+      {
+       "t": 1.2,
+       "pose": "shocked_freeze",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        9,
+        4,
+        0
+       ]
+      }
+     ],
+     "rot": 100,
+     "at": [
+      0.9,
+      0.2
+     ]
+    },
+    {
+     "who": "g3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "surprised",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        9,
+        4,
+        0
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      2.6,
+      -3.4
+     ]
+    },
+    {
+     "who": "l3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "surprise",
+       "hold": "",
+       "look": [
+        9,
+        4,
+        0
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      1.4,
+      -4.6
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "ice_block",
+     "pos": [
+      2.9,
+      0,
+      -1.0
+     ],
+     "hidden": true,
+     "phases": [
+      {
+       "t": 0.7,
+       "dur": 0.75,
+       "fall": {
+        "from": [
+         5.2,
+         7.5,
+         -1.0
+        ],
+        "to": [
+         2.9,
+         0,
+         -1.0
+        ]
+       },
+       "bounce": 0,
+       "show": true
+      }
+     ]
+    },
+    {
+     "type": "ice_block",
+     "pos": [
+      3.2,
+      0,
+      1.6
+     ],
+     "hidden": true,
+     "phases": [
+      {
+       "t": 1.1,
+       "dur": 0.75,
+       "fall": {
+        "from": [
+         5.5,
+         7.5,
+         1.2
+        ],
+        "to": [
+         3.2,
+         0,
+         1.6
+        ]
+       },
+       "bounce": 0,
+       "show": true
+      }
+     ]
+    },
+    {
+     "type": "ice_block",
+     "pos": [
+      2.3,
+      0,
+      -1.9
+     ],
+     "hidden": true,
+     "phases": [
+      {
+       "t": 1.5,
+       "dur": 0.75,
+       "fall": {
+        "from": [
+         5.0,
+         7.5,
+         -2.2
+        ],
+        "to": [
+         2.3,
+         0,
+         -1.9
+        ]
+       },
+       "bounce": 0,
+       "show": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "boom",
+     "gain": -4
+    },
+    {
+     "t": 1.45,
+     "name": "thud",
+     "gain": -6
+    },
+    {
+     "t": 1.85,
+     "name": "thud",
+     "gain": -7
+    },
+    {
+     "t": 2.25,
+     "name": "thud",
+     "gain": -7
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "11:55 PM",
+   "dur": 3.2,
+   "text": "Some people play football with the ice.",
+   "cam": {
+    "from": [
+     0.5,
+     1.8,
+     7.6
+    ],
+    "to": [
+     0.35,
+     1.5,
+     6.6
+    ],
+    "look": [
+     0.2,
+     0.75,
+     0
+    ],
+    "lookTo": [
+     0.2,
+     0.75,
+     0
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "e1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.0,
+        0.3,
+        0.4
+       ]
+      },
+      {
+       "t": 0.55,
+       "pose": "kick",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.0,
+        0.3,
+        0.4
+       ]
+      },
+      {
+       "t": 1.5,
+       "pose": "stand",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        1.0,
+        0.8,
+        0.6
+       ]
+      }
+     ],
+     "rot": 90,
+     "at": [
+      -1.3,
+      0
+     ]
+    },
+    {
+     "who": "e2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "crouch_low",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        -0.6,
+        0.6,
+        0.6
+       ]
+      },
+      {
+       "t": 2.3,
+       "pose": "fist_pump",
+       "face": "happy",
+       "hold": "",
+       "look": [
+        0,
+        1.2,
+        1.5
+       ]
+      }
+     ],
+     "rot": -80,
+     "at": [
+      1.55,
+      0
+     ]
+    },
+    {
+     "who": "boy",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "cheer",
+       "face": "happy",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.2,
+      -1.5
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "ice_block",
+     "pos": [
+      -0.65,
+      0,
+      0.1
+     ],
+     "phases": [
+      {
+       "t": 0.95,
+       "dur": 1.1,
+       "move": {
+        "from": [
+         -0.65,
+         0,
+         0.1
+        ],
+        "to": [
+         0.75,
+         0,
+         0.1
+        ]
+       },
+       "easeOut": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.95,
+     "name": "thud",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "12:25 AM",
+   "dur": 3.0,
+   "text": "Now the captain believes you.",
+   "clock": true,
+   "cam": {
+    "from": [
+     1.4,
+     1.7,
+     5.0
+    ],
+    "to": [
+     1.2,
+     1.65,
+     4.2
+    ],
+    "look": [
+     0.72,
+     1.2,
+     0
+    ],
+    "lookTo": [
+     0.72,
+     1.2,
+     0
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "captain",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sad_head_down",
+       "face": "sad",
+       "hold": ""
+      },
+      {
+       "t": 1.6,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        1.2,
+        1.4,
+        1.2
+       ]
+      }
+     ],
+     "rot": 55,
+     "at": [
+      0.0,
+      0
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        0.5,
+        1.4,
+        0.9
+       ]
+      }
+     ],
+     "rot": -55,
+     "at": [
+      1.5,
+      -0.35
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "12:35 AM",
+   "dur": 3.8,
+   "text": "There are not enough boats.",
+   "stat": {
+    "label": "People on board",
+    "value": "2,208",
+    "sub": "lifeboat seats: 1,178"
+   },
+   "noViewCheck": true,
+   "cam": {
+    "from": [
+     -1.6,
+     2.9,
+     8.6
+    ],
+    "to": [
+     -1.2,
+     5.4,
+     11.8
+    ],
+    "look": [
+     1.8,
+     1.0,
+     -2
+    ],
+    "lookTo": [
+     2.0,
+     0.4,
+     -6
+    ],
+    "fov": 58
+   },
+   "chars": [
+    {
+     "who": "g1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 20,
+     "phase": 0.0,
+     "at": [
+      -1.9,
+      1.4
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": -15,
+     "phase": 0.7,
+     "at": [
+      -0.9,
+      0.7
+     ]
+    },
+    {
+     "who": "e1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "plead",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 40,
+     "phase": 1.4,
+     "at": [
+      0.3,
+      1.5
+     ]
+    },
+    {
+     "who": "l2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "nervous",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 90,
+     "phase": 2.0999999999999996,
+     "at": [
+      1.5,
+      0.5
+     ]
+    },
+    {
+     "who": "g3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "hail",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 60,
+     "phase": 2.8,
+     "at": [
+      2.9,
+      1.2
+     ]
+    },
+    {
+     "who": "l3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "scared_cower",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 20,
+     "phase": 3.5,
+     "at": [
+      -2.3,
+      -1.4
+     ]
+    },
+    {
+     "who": "g2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": -15,
+     "phase": 4.199999999999999,
+     "at": [
+      -0.9,
+      -1.9
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "shiver",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 40,
+     "phase": 4.8999999999999995,
+     "at": [
+      0.6,
+      -1.3
+     ]
+    },
+    {
+     "who": "e2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "terrified",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 90,
+     "phase": 5.6,
+     "at": [
+      2.2,
+      -2.0
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "look_around",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 60,
+     "phase": 6.3,
+     "at": [
+      3.2,
+      -4.0
+     ]
+    },
+    {
+     "who": "boy",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "plead",
+       "face": "surprise",
+       "hold": ""
+      }
+     ],
+     "rot": 20,
+     "phase": 7.0,
+     "at": [
+      -0.2,
+      -3.8
+     ]
+    },
+    {
+     "who": "g4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "nervous",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": -15,
+     "phase": 7.699999999999999,
+     "at": [
+      1.3,
+      -4.2
+     ]
+    },
+    {
+     "who": "officer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stop_palm",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "rot": 180,
+     "phase": 8.399999999999999,
+     "at": [
+      0.9,
+      4.0
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "12:45 AM",
+   "dur": 3.2,
+   "text": "The first boat leaves half empty.",
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "lifeboat",
+     "at": [
+      0,
+      0
+     ],
+     "lamp": 1
+    },
+    {
+     "type": "liner",
+     "at": [
+      -62,
+      20
+     ],
+     "pitch": 2.5,
+     "sink": 3
+    }
+   ],
+   "cam": {
+    "from": [
+     3.6,
+     2.6,
+     7.6
+    ],
+    "to": [
+     3.9,
+     3.0,
+     8.8
+    ],
+    "look": [
+     -0.7,
+     0.9,
+     -1.0
+    ],
+    "lookTo": [
+     -1.2,
+     1.4,
+     -1.0
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "officer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.0,
+      -2.17
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.5,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "g4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.5,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "l2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.45,
+      0.030000000000000443
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "cabin",
+   "era": "past",
+   "variant": "flood",
+   "time": "12:55 AM",
+   "dur": 3.0,
+   "text": "So you knock on every door.",
+   "cam": {
+    "from": [
+     0.75,
+     1.6,
+     2.4
+    ],
+    "to": [
+     0.65,
+     1.55,
+     1.6
+    ],
+    "look": [
+     -0.5,
+     1.15,
+     -1.6
+    ],
+    "lookTo": [
+     -0.5,
+     1.15,
+     -1.6
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.12,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 0.35,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.31,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 0.63,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.12,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 0.91,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.31,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 1.19,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.12,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 1.4700000000000002,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.31,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 1.75,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.12,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 2.0300000000000002,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.31,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 2.31,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.12,
+         1.3,
+         -1.2
+        ]
+       }
+      },
+      {
+       "t": 2.5900000000000003,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        -1.0,
+        1.4,
+        0.2
+       ],
+       "touch": {
+        "hand": 1,
+        "at": [
+         -1.31,
+         1.3,
+         -1.2
+        ]
+       }
+      }
+     ],
+     "rot": -80,
+     "at": [
+      -0.72,
+      -1.45
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.65,
+     "name": "thud",
+     "gain": -5
+    },
+    {
+     "t": 1.21,
+     "name": "thud",
+     "gain": -5
+    },
+    {
+     "t": 1.77,
+     "name": "thud",
+     "gain": -5
+    },
+    {
+     "t": 2.33,
+     "name": "thud",
+     "gain": -5
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "time": "1:40 AM",
+   "dur": 3.2,
+   "text": "The band keeps playing.",
+   "cam": {
+    "from": [
+     2.0,
+     2.6,
+     9.4
+    ],
+    "to": [
+     1.3,
+     1.9,
+     7.2
+    ],
+    "look": [
+     0.1,
+     1.1,
+     -0.2
+    ],
+    "lookTo": [
+     0.1,
+     1.15,
+     -0.2
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "v1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "play_violin",
+       "face": "serious",
+       "hold": "violin"
+      }
+     ],
+     "rot": 25,
+     "phase": 0.0,
+     "at": [
+      -1.2,
+      0.0
+     ]
+    },
+    {
+     "who": "v2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "play_violin",
+       "face": "sad",
+       "hold": "violin"
+      }
+     ],
+     "rot": 10,
+     "phase": 0.6,
+     "at": [
+      0.1,
+      -0.5
+     ]
+    },
+    {
+     "who": "v3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "play_violin",
+       "face": "serious",
+       "hold": "violin"
+      }
+     ],
+     "rot": -10,
+     "phase": 1.2,
+     "at": [
+      1.4,
+      0.0
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "variant": "board",
+   "time": "2:00 AM",
+   "dur": 3.2,
+   "text": "The last boat has one seat left.",
+   "cam": {
+    "from": [
+     1.7,
+     2.3,
+     6.4
+    ],
+    "to": [
+     2.0,
+     2.15,
+     5.6
+    ],
+    "look": [
+     4.0,
+     0.85,
+     0.2
+    ],
+    "lookTo": [
+     4.0,
+     0.85,
+     0.2
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "officer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.6,
+      -3.27
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      -2.17
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      -2.17
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "l3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "g4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      0.030000000000000443
+     ]
+    },
+    {
+     "who": "l2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      2.23
+     ]
+    },
+    {
+     "who": "boy",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      2.23
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        5.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "t": 1.6,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "",
+       "look": [
+        3.0,
+        0.9,
+        1.4
+       ]
+      }
+     ],
+     "rot": 70,
+     "at": [
+      2.6,
+      0.2
+     ]
+    },
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad",
+       "hold": "teddy_bear",
+       "look": [
+        3.2,
+        1.2,
+        1.4
+       ]
+      }
+     ],
+     "rot": -30,
+     "at": [
+      3.3,
+      0.9
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "deck",
+   "era": "past",
+   "variant": "board",
+   "time": "2:04 AM",
+   "dur": 3.4,
+   "text": "You give it to her.",
+   "cam": {
+    "from": [
+     7.0,
+     2.2,
+     4.3
+    ],
+    "to": [
+     6.6,
+     2.05,
+     3.7
+    ],
+    "look": [
+     5.4,
+     1.45,
+     1.75
+    ],
+    "lookTo": [
+     5.4,
+     1.45,
+     1.75
+    ],
+    "fov": 50
+   },
+   "dof": 0.003,
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "officer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.6,
+      -3.27
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      -2.17
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      -2.17
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "l3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "g4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      6.1,
+      0.030000000000000443
+     ]
+    },
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": "teddy_bear",
+       "look": [
+        6.2,
+        1.1,
+        2.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": "teddy_bear",
+       "look": [
+        4.6,
+        1.3,
+        1.4
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      5.1,
+      0.03
+     ]
+    },
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        4.9,
+        0.9,
+        0.9
+       ]
+      },
+      {
+       "t": 1.3,
+       "pose": "wave_small",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        5.0,
+        0.9,
+        0.9
+       ]
+      }
+     ],
+     "rot": 70,
+     "at": [
+      3.4,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "heartbeat",
+     "gain": -6
+    },
+    {
+     "t": 2.0,
+     "name": "chime",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "2:17 AM",
+   "dur": 3.9,
+   "text": "Then the lights go out.",
+   "textAt": 2.2,
+   "noViewCheck": true,
+   "shadowR": 170,
+   "props": [
+    {
+     "type": "liner",
+     "at": [
+      0,
+      0
+     ],
+     "pitch": 13,
+     "pitchTo": 24,
+     "sink": 12,
+     "sinkTo": 26,
+     "over": 4,
+     "outAt": 2.3,
+     "smoke": false,
+     "boats": false
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      70,
+      88,
+      -0.05
+     ],
+     "rot": 200,
+     "people": 13,
+     "drift": 0.4
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      96,
+      60,
+      -0.05
+     ],
+     "rot": 150,
+     "people": 12,
+     "drift": 0.4
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      104,
+      96,
+      -0.05
+     ],
+     "rot": 170,
+     "people": 14,
+     "drift": 0.4
+    }
+   ],
+   "cam": {
+    "from": [
+     150,
+     9,
+     150
+    ],
+    "to": [
+     162,
+     12,
+     160
+    ],
+    "look": [
+     0,
+     20,
+     48
+    ],
+    "lookTo": [
+     0,
+     22,
+     48
+    ],
+    "fov": 50
+   },
+   "sfx": [
+    {
+     "t": 2.3,
+     "name": "boom",
+     "gain": -3
+    },
+    {
+     "t": 3.1,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "5:20 AM",
+   "timeTo": "5:40 AM",
+   "dur": 3.4,
+   "text": "At dawn, a rescue ship finds them.",
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "lifeboat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      -13,
+      -20,
+      -0.05
+     ],
+     "rot": 60,
+     "people": 12
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      34,
+      -210
+     ],
+     "h": 20,
+     "seed": 2
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      -190,
+      -330
+     ],
+     "h": 34,
+     "seed": 4
+    },
+    {
+     "type": "liner",
+     "at": [
+      -46,
+      -150
+     ],
+     "rot": 62,
+     "scale": 0.62,
+     "funnels": 1,
+     "funnelColor": 11549224
+    }
+   ],
+   "cam": {
+    "from": [
+     3.4,
+     1.9,
+     6.6
+    ],
+    "to": [
+     2.7,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.9,
+     1.15,
+     -1.4
+    ],
+    "lookTo": [
+     -0.9,
+     1.15,
+     -1.4
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "sad",
+       "hold": "teddy_bear",
+       "look": [
+        2.0,
+        1.0,
+        5.0
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "sit_attentive",
+       "face": "smile",
+       "hold": "teddy_bear",
+       "look": [
+        -1.8,
+        1.4,
+        4.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.5,
+      1.1300000000000006
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "worry",
+       "hold": "",
+       "look": [
+        0.6,
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.5,
+      1.1300000000000006
+     ]
+    },
+    {
+     "who": "l1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sad",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.52,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "l4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.52,
+      -1.0699999999999996
+     ]
+    },
+    {
+     "who": "officer",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "serious",
+       "hold": ""
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0,
+      -2.17
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.7,
+     "name": "chime",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:00 AM",
+   "dur": 2.8,
+   "text": "Then you wake up in your own bed.",
+   "cam": {
+    "from": [
+     1.9,
+     2.2,
+     0.9
+    ],
+    "to": [
+     1.3,
+     2.0,
+     0.2
+    ],
+    "look": [
+     -1.75,
+     0.6,
+     -2.55
+    ],
+    "lookTo": [
+     -1.75,
+     0.6,
+     -2.55
+    ],
+    "fov": 50
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "lie",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.5,
+       "pose": "lie",
+       "face": "surprise"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.98,
+      -2.32
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:02 AM",
+   "dur": 3.4,
+   "text": "There is an old letter in your hand.",
+   "cam": {
+    "from": [
+     0.3,
+     1.6,
+     1.9
+    ],
+    "to": [
+     -0.1,
+     1.5,
+     1.2
+    ],
+    "look": [
+     -1.45,
+     0.95,
+     -1.6
+    ],
+    "lookTo": [
+     -1.45,
+     0.95,
+     -1.6
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "surprise",
+       "hold": "letter",
+       "look": [
+        -1.4,
+        0.75,
+        -0.9
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "sparkle",
+     "gain": -12
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "time": "7:03 AM",
+   "dur": 3.6,
+   "text": "\"Thank you for the seat. Elsie, age 97.\"",
+   "cam": {
+    "from": [
+     -0.9,
+     1.4,
+     1.3
+    ],
+    "to": [
+     -1.05,
+     1.35,
+     0.8
+    ],
+    "look": [
+     -1.45,
+     1.05,
+     -1.6
+    ],
+    "lookTo": [
+     -1.45,
+     1.05,
+     -1.6
+    ],
+    "fov": 44
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_hands_lap",
+       "face": "sad",
+       "hold": "letter",
+       "look": [
+        -1.4,
+        0.75,
+        -0.9
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "sit_hands_lap",
+       "face": "smile",
+       "hold": "letter",
+       "look": [
+        -1.4,
+        0.8,
+        -0.7
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "heartbeat",
+     "gain": -6
+    },
+    {
+     "t": 2.1,
+     "name": "chime",
+     "gain": -8
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "6:20 AM",
+   "dur": 3.2,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "lifeboat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      -95,
+      -330
+     ],
+     "h": 30,
+     "seed": 2
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      -330,
+      -420
+     ],
+     "h": 44,
+     "seed": 4
+    },
+    {
+     "type": "liner",
+     "at": [
+      -190,
+      -250
+     ],
+     "rot": 75,
+     "scale": 0.62,
+     "funnels": 1,
+     "funnelColor": 11549224
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      -22,
+      -34,
+      -0.05
+     ],
+     "rot": 70,
+     "people": 13
+    }
+   ],
+   "cam": {
+    "from": [
+     2.4,
+     1.6,
+     4.6
+    ],
+    "to": [
+     4.4,
+     3.0,
+     8.0
+    ],
+    "look": [
+     -0.2,
+     1.0,
+     0.0
+    ],
+    "lookTo": [
+     -0.2,
+     1.0,
+     0.0
+    ],
+    "fov": 50,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "smile",
+       "hold": "teddy_bear",
+       "look": [
+        2.4,
+        1.2,
+        4.6
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.5,
+      0.030000000000000443
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        0.6,
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.5,
+      0.030000000000000443
+     ]
+    }
+   ],
+   "text": "Would anyone have believed you?",
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "ocean",
+   "era": "past",
+   "time": "6:20 AM",
+   "dur": 2.8,
+   "noViewCheck": true,
+   "props": [
+    {
+     "type": "lifeboat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      -95,
+      -330
+     ],
+     "h": 30,
+     "seed": 2
+    },
+    {
+     "type": "iceberg",
+     "at": [
+      -330,
+      -420
+     ],
+     "h": 44,
+     "seed": 4
+    },
+    {
+     "type": "liner",
+     "at": [
+      -190,
+      -250
+     ],
+     "rot": 75,
+     "scale": 0.62,
+     "funnels": 1,
+     "funnelColor": 11549224
+    },
+    {
+     "type": "lifeboat",
+     "at": [
+      -22,
+      -34,
+      -0.05
+     ],
+     "rot": 70,
+     "people": 13
+    }
+   ],
+   "cam": {
+    "from": [
+     4.4,
+     3.0,
+     8.0
+    ],
+    "to": [
+     6.4,
+     5.0,
+     12.0
+    ],
+    "look": [
+     -0.2,
+     1.0,
+     0.0
+    ],
+    "lookTo": [
+     -0.2,
+     1.0,
+     0.0
+    ],
+    "fov": 50,
+    "linear": true
+   },
+   "chars": [
+    {
+     "who": "elsie",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_attentive",
+       "face": "smile",
+       "hold": "teddy_bear",
+       "look": [
+        2.4,
+        1.2,
+        4.6
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      0.5,
+      0.030000000000000443
+     ]
+    },
+    {
+     "who": "mother",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile",
+       "hold": "",
+       "look": [
+        0.6,
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.5,
+      0.030000000000000443
+     ]
+    }
+   ],
+   "crowd": 0,
+   "hud": false,
+   "hudTop": true
+  }
+ ]
+}

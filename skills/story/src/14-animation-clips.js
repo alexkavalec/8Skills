@@ -25,6 +25,7 @@ const CLIPS = (() => {
   add('tap_foot', { osc: [['L0.th.x', 3.2, 0.14, 0], ['A0.ar.x', 0.8, 0.03, 0]], A: [0, 0.05, -0.5, -0.4] });
   add('fidget', { osc: [['A0.ar.x', 1.7, 0.1, 0], ['A1.fo.x', 2.1, 0.2, 1], ['roll', 0.9, 0.025, 0], ['hyaw', 0.5, 0.2, 2]], A: [-0.3, 0.05, -0.5, -0.2] });
   add('breathe_deep', { osc: [['lean', 0.45, 0.035, 0], ['hp', 0.45, 0.03, 0.5]], A: [0, 0.14, -0.1, 0] });
+  add('play_violin', { A: [-1.2, 0.1, -0.9, -0.3], hyaw: 0.32, hp: 0.1, hroll: -0.06, osc: [['roll', 0.45, 0.035, 0], ['lean', 0.6, 0.03, 1]] });   // hold: 'violin'; the hands and the bow are placed by bowing()
   add('guard_duty', { A: [-0.2, 0.05, -0.5, 0], legs: [0, 0, 0.12], osc: [['hyaw', 0.25, 0.55, 0]], lean: -0.03 });
   add('sentry', { R: [-0.9, 0.05, -0.7, 0], L: [-0.3, 0.2, -0.3, 0], hp: -0.04, osc: [['hyaw', 0.3, 0.35, 0]] });
   // ---- gestures (32)
@@ -295,6 +296,6 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   const tch = [null, null], e4 = smooth(0, 0.4, since), pt = si > 0 ? seq[si - 1].touch : null, ct2 = cur.touch;
   const pick2 = (T, i) => { if (!T) return null; const l = Array.isArray(T) ? T : [T]; const m = l.find((q) => q.hand === 'both' || (q.hand ?? 1) === i); return m ? [m.at[0] + off + (m.hand === 'both' ? (i ? 1 : -1) * (m.gap ?? 0.12) * Math.cos(c.root.rotation.y) : 0), m.at[1], m.at[2] - (m.hand === 'both' ? (i ? 1 : -1) * (m.gap ?? 0.12) * Math.sin(c.root.rotation.y) : 0)] : null; };
   for (const i of [0, 1]) { const a = pick2(ct2, i), b = pick2(pt, i); if (a && b) tch[i] = { p: a.map((v, n) => lerp(b[n], v, e4)), k: 1 }; else if (a) tch[i] = { p: a, k: si > 0 ? e4 : 1 }; else if (b && e4 < 1) tch[i] = { p: b, k: 1 - e4 }; }
-  const x0 = c.root.position.x; c.root.position.x += off; solidify(c, tch, curSet && !curLand ? allObbs(curSet) : null); levelHeld(c, holdK); c.root.position.x = x0;
+  const x0 = c.root.position.x; c.root.position.x += off; if (cur.pose === 'play_violin') bowing(c, tch, t + pr * 1.3); solidify(c, tch, curSet && !curLand ? allObbs(curSet) : null); levelHeld(c, holdK); c.root.position.x = x0;
 }
 
