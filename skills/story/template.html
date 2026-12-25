@@ -650,7 +650,7 @@ function plant(p, x, z, s = 1) { const g = new THREE.Group(); g.position.set(x, 
 
 const PROPS = { tree: (p, d) => tree(p, d.at[0], d.at[1], d.era || 'past', d.scale || 1), lamp: (p, d) => lamp(p, d.at[0], d.at[1], d.era || 'past', { light: d.light }),
   car: (p, d) => car(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180, d.color || 0xc35a4a), pod: (p, d) => pod(p, d.at[0], d.at[1], d.color), drone: (p, d) => drone(p, d.at[0], d.at[2] ?? 3, d.at[1]),
-  table: (p, d) => table(p, d.at[0], d.at[1], d), chair: (p, d) => chair(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180), bench: (p, d) => bench(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180),
+  door: (p, d) => door(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180, d), table: (p, d) => table(p, d.at[0], d.at[1], d), chair: (p, d) => chair(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180), bench: (p, d) => bench(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180),
   sign: (p, d) => sign(p, d.at[0], d.at[2] ?? 3, d.at[1], (d.rot || 0) * Math.PI / 180, d.lines || [d.text || ''], d), poster: (p, d) => poster(p, d.at[0], d.at[2] ?? 1.8, d.at[1], (d.rot || 0) * Math.PI / 180, d.lines || [d.text || ''], d),
   flowers: (p, d) => flowers(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180, d.n || 1), candles: (p, d) => candles(p, d.at[0], d.at[1], d.n || 4), bed: (p, d) => bed(p, d.at[0], d.at[1], (d.rot || 0) * Math.PI / 180, d),
   nightstand: (p, d) => nightstand(p, d.at[0], d.at[1]), fence: (p, d) => fence(p, d.at[0], d.at[1], d.len || 6, (d.rot || 0) * Math.PI / 180), water: (p, d) => waterBody(p, d.at[0], d.at[1], d.w || 8, d.d || 5), plant: (p, d) => plant(p, d.at[0], d.at[1], d.scale || 1) };
@@ -899,6 +899,28 @@ function makeChar(d) {
   c.heldKind = '';
   return c;
 }
+function makeKey(sc = 1) {
+  const g = new THREE.Group(), br = fxMat(0xd9a93a, { rim: 0.5, m: { metalness: 0.85, roughness: 0.28, emissive: 0xd9a93a, emissiveIntensity: 0.35 } });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 10, 24), br); ring.position.set(0, 0.11, 0); g.add(ring);
+  const sh = rb(0.026, 0.2, 0.026, 0.01, br); sh.position.y = -0.04; g.add(sh);
+  for (const [y, w] of [[-0.1, 0.07], [-0.14, 0.05]]) { const t = rb(w, 0.022, 0.024, 0.008, br); t.position.set(w / 2, y, 0); g.add(t); }
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); g.scale.setScalar(sc); return g;
+}
+function door(p, x, z, ry, d = {}) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  const wood = mat(d.color || 0x6a3b24, { roughness: 0.6 }), trim = mat(0xd9d2c4, { roughness: 0.7 });
+  const W = 1.1, H = 2.2, openK = Math.max(0, Math.min(1, d.open || 0));
+  put(g, rb(0.14, H + 0.14, 0.34, 0.03, trim), -W / 2 - 0.07, H / 2, 0); put(g, rb(0.14, H + 0.14, 0.34, 0.03, trim), W / 2 + 0.07, H / 2, 0); put(g, rb(W + 0.28, 0.14, 0.34, 0.03, trim), 0, H + 0.07, 0);
+  put(g, rb(W + 0.5, 0.08, 0.6, 0.02, trim), 0, 0.04, 0.12);
+  const lc = new THREE.Color(d.glow || 0xffd9a0), lm = new THREE.MeshBasicMaterial({ color: lc, toneMapped: false }); lm.color.multiplyScalar(d.glowK ?? 1.6);
+  const lightPlane = new THREE.Mesh(new THREE.PlaneGeometry(W, H), lm); lightPlane.position.set(0, H / 2, -0.05); lightPlane.visible = openK > 0.02; g.add(lightPlane);
+  if (openK > 0.02) { const spill = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.8, 3.4), new THREE.MeshBasicMaterial({ color: lc, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.02, 1.7); g.add(spill); }
+  const hinge = new THREE.Group(); hinge.position.set(-W / 2, 0, 0.08); hinge.rotation.y = -openK * 1.75; g.add(hinge);
+  put(hinge, rb(W, H, 0.09, 0.03, wood), W / 2, H / 2, 0);
+  for (const [px, py, pw, ph] of [[0.28, 1.6, 0.4, 0.7], [0.82, 1.6, 0.4, 0.7], [0.28, 0.65, 0.4, 0.8], [0.82, 0.65, 0.4, 0.8]]) put(hinge, rb(pw, ph, 0.03, 0.02, mat(tint(d.color || 0x6a3b24, 0.82), { roughness: 0.7 })), px, py, 0.05);
+  const knob = ball(0.045, mat(0xd9a93a, { metalness: 0.8, roughness: 0.3 })); knob.position.set(W - 0.12, 1.05, 0.1); hinge.add(knob);
+  return g;
+}
 function makeBag() {
   const g = new THREE.Group(); const b = rb(0.32, 0.36, 0.16, 0.05, mat(0xa06a42, { roughness: 0.75 })); b.castShadow = true; b.position.y = -0.2; g.add(b);
   const h = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 8, 20, Math.PI), mat(0x6a4326)); h.position.set(0, -0.02, 0); g.add(h);
@@ -912,6 +934,7 @@ function holdItem(c, kind) {
     const bump = rb(0.05, 0.05, 0.012, 0.012, mat(0x0d0f14, { roughness: 0.3, metalness: 0.7 })); bump.position.set(-0.025, 0.08, 0.036); c.held.add(bump);
     const lens = cyl(0.011, 0.011, 0.006, 14, mat(0x1c2a44, { roughness: 0.1, metalness: 0.8 })); lens.rotation.x = Math.PI / 2; lens.position.set(-0.025, 0.08, 0.04); c.held.add(lens); }
   if (kind === 'bag') c.held.add(makeBag());
+  if (kind === 'key') { const k = makeKey(1.15); k.position.set(0, -0.02, 0.05); k.rotation.set(0.5, 0, 0.3); c.held.add(k); }
 }
 const R3 = () => ({ x: 0, y: 0, z: 0 });
 // one pose -> plain numbers (so two poses can be blended): kk is the progress through the current pose, 0..1 over ~4 s
@@ -1053,6 +1076,7 @@ const itemMap = {}, itemObjs = [];
 function makeItem(type) {
   const g = new THREE.Group();
   if (type === 'bag') { const b = makeBag(); b.position.y = 0.38; g.add(b); }
+  else if (type === 'key') { const k = makeKey(1.6); k.rotation.x = -Math.PI / 2; k.position.y = 0.03; g.add(k); const gl = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24), new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); gl.rotation.x = -Math.PI / 2; gl.position.y = 0.012; g.add(gl); }
   else if (type === 'orange') { const o = ball(0.075, fxMat(0xf08a1c, { rim: 0.2, m: { roughness: 0.55, emissive: 0xf08a1c, emissiveIntensity: 0.08 } })); o.castShadow = true; o.position.y = 0.075; g.add(o); const lf = rb(0.05, 0.01, 0.03, 0.005, mat(0x3f7f3a)); lf.position.set(0, 0.15, 0); g.add(lf); }
   else if (type === 'bus') { const body = rb(2.5, 2.7, 9.2, 0.35, mat(0xd8493a, { roughness: 0.45, metalness: 0.2 })); body.position.y = 1.75; body.castShadow = true; g.add(body);
     const st = rb(2.52, 0.4, 9.22, 0.1, mat(0xf2f0ea)); st.position.y = 1.2; g.add(st); const win = rb(2.54, 0.85, 8.0, 0.2, mat(0x1a2236, { roughness: 0.12, metalness: 0.5 })); win.position.y = 2.2; g.add(win);

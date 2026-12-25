@@ -1,0 +1,1354 @@
+{
+ "title": "What if you found a key that opens any door?",
+ "mood": "warm",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "top": 14260779,
+   "bottom": 3422796,
+   "style": "hoodie",
+   "scale": 0.92
+  },
+  "gran": {
+   "skin": 15780264,
+   "hair": 15132394,
+   "hairStyle": "bun",
+   "top": 10107482,
+   "bottom": 3816010,
+   "glasses": true,
+   "scale": 0.86
+  }
+ },
+ "shots": [
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:30 PM",
+   "label": "FRIDAY",
+   "dur": 4.4,
+   "title": {
+    "text": "What if you found a key that opens any door?",
+    "hl": "opens any door"
+   },
+   "text": "An ordinary Friday evening.",
+   "cam": {
+    "from": [
+     -1.2,
+     1.5,
+     7.5
+    ],
+    "to": [
+     -2.6,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -4.9,
+     1.3,
+     0.5
+    ],
+    "lookTo": [
+     -4.9,
+     1.3,
+     0.5
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.85,
+       -3.2
+      ],
+      [
+       -4.85,
+       2.4
+      ]
+     ],
+     "face": "neutral"
+    }
+   ],
+   "crowd": 2
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:31 PM",
+   "label": "FRIDAY",
+   "dur": 3.4,
+   "text": "Something small shines on the ground.",
+   "cam": {
+    "from": [
+     -3.2,
+     0.55,
+     3.2
+    ],
+    "to": [
+     -4.1,
+     0.4,
+     2.0
+    ],
+    "look": [
+     -4.85,
+     0.1,
+     0.6
+    ],
+    "lookTo": [
+     -4.85,
+     0.1,
+     0.6
+    ],
+    "fov": 38
+   },
+   "items": [
+    {
+     "type": "key",
+     "pos": [
+      -4.85,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:32 PM",
+   "label": "FRIDAY",
+   "dur": 4.2,
+   "text": "An old brass key.",
+   "cam": {
+    "from": [
+     -1.4,
+     1.3,
+     5.0
+    ],
+    "to": [
+     -2.4,
+     1.25,
+     4.2
+    ],
+    "look": [
+     -4.85,
+     0.8,
+     1.2
+    ],
+    "lookTo": [
+     -4.85,
+     0.8,
+     1.2
+    ],
+    "fov": 42
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.85,
+      1.6
+     ],
+     "rot": 180,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 0.5,
+       "pose": "pickup",
+       "face": "surprise"
+      },
+      {
+       "t": 2.2,
+       "pose": "stand",
+       "hold": "key",
+       "face": "surprise"
+      },
+      {
+       "t": 3.0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "key",
+     "pos": [
+      -4.85,
+      0,
+      0.6
+     ],
+     "phases": [
+      {
+       "t": 1.75,
+       "dur": 0.45,
+       "move": {
+        "to": "hand:you:1"
+       },
+       "hideAfter": true
+      }
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:33 PM",
+   "label": "FRIDAY",
+   "dur": 3.6,
+   "text": "Then you see a door that was never there.",
+   "cam": {
+    "from": [
+     -1.0,
+     1.6,
+     8.5
+    ],
+    "to": [
+     -2.0,
+     1.55,
+     7.6
+    ],
+    "look": [
+     -8.0,
+     1.2,
+     3.2
+    ],
+    "lookTo": [
+     -8.0,
+     1.2,
+     3.2
+    ],
+    "fov": 44
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -8.75,
+      3.0
+     ],
+     "rot": 90,
+     "color": 8007210
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -5.9,
+      3.6
+     ],
+     "rot": 90,
+     "pose": "stand",
+     "hold": "key",
+     "face": "surprise"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "impact",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:33 PM",
+   "label": "FRIDAY",
+   "dur": 3.4,
+   "text": "The key fits.",
+   "cam": {
+    "from": [
+     -4.6,
+     1.5,
+     5.6
+    ],
+    "to": [
+     -5.4,
+     1.45,
+     5.0
+    ],
+    "look": [
+     -8.3,
+     1.2,
+     3.2
+    ],
+    "lookTo": [
+     -8.3,
+     1.2,
+     3.2
+    ],
+    "fov": 40
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -8.75,
+      3.0
+     ],
+     "rot": 90,
+     "color": 8007210
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -7.7,
+      3.55
+     ],
+     "rot": 90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "worry"
+      },
+      {
+       "t": 1.2,
+       "pose": "reach",
+       "hold": "key",
+       "face": "worry"
+      },
+      {
+       "t": 2.3,
+       "pose": "stand",
+       "hold": "key",
+       "face": "surprise"
+      }
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "sfx": [
+    {
+     "t": 1.4,
+     "name": "impact",
+     "gain": -6
+    },
+    {
+     "t": 2.4,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "6:34 PM",
+   "label": "FRIDAY",
+   "dur": 3.6,
+   "text": "It opens onto somewhere else.",
+   "flash": true,
+   "cam": {
+    "from": [
+     -5.0,
+     1.4,
+     6.0
+    ],
+    "to": [
+     -5.6,
+     1.4,
+     5.0
+    ],
+    "look": [
+     -8.7,
+     1.15,
+     3.0
+    ],
+    "lookTo": [
+     -8.7,
+     1.15,
+     3.0
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -8.75,
+      3.0
+     ],
+     "rot": 90,
+     "color": 8007210,
+     "open": 1,
+     "glow": 16773312
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -7.2,
+       3.6
+      ],
+      [
+       -8.5,
+       3.1
+      ]
+     ],
+     "moveFrom": 0.5,
+     "moveDur": 2.2,
+     "hideAt": 3.0,
+     "hold": "key",
+     "face": "smile"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "A PARK YOU DON'T KNOW",
+   "time": "6:05 AM",
+   "label": "SOMEWHERE",
+   "dur": 4.2,
+   "text": "A park you have never seen. It is dawn.",
+   "cam": {
+    "from": [
+     4.0,
+     1.5,
+     7.0
+    ],
+    "to": [
+     2.0,
+     1.6,
+     6.0
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -1.0,
+      -1.0
+     ],
+     "rot": 0,
+     "color": 8007210,
+     "open": 1,
+     "glow": 16773312
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -1.0,
+      -0.3
+     ],
+     "path": [
+      [
+       -1.0,
+       -0.6
+      ],
+      [
+       0.6,
+       1.8
+      ]
+     ],
+     "hold": "key",
+     "face": "surprise"
+    }
+   ]
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "A PARK YOU DON'T KNOW",
+   "time": "6:10 AM",
+   "label": "SOMEWHERE",
+   "dur": 3.8,
+   "text": "Mist. Birds. Nobody at all.",
+   "cam": {
+    "from": [
+     -3.4,
+     1.3,
+     4.6
+    ],
+    "to": [
+     -2.6,
+     1.4,
+     3.8
+    ],
+    "look": [
+     0.4,
+     1.1,
+     0.2
+    ],
+    "lookTo": [
+     0.4,
+     1.1,
+     0.2
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      0.4,
+      0.4
+     ],
+     "rot": -30,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "surprise",
+       "head": [
+        -40,
+        0
+       ]
+      },
+      {
+       "t": 1.8,
+       "pose": "stand",
+       "hold": "key",
+       "face": "smile",
+       "head": [
+        30,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "A PARK YOU DON'T KNOW",
+   "time": "6:20 AM",
+   "label": "SOMEWHERE",
+   "dur": 3.8,
+   "text": "The key still fits. A second door waits.",
+   "cam": {
+    "from": [
+     3.0,
+     1.4,
+     3.5
+    ],
+    "to": [
+     2.0,
+     1.5,
+     2.7
+    ],
+    "look": [
+     -0.6,
+     1.2,
+     -3.0
+    ],
+    "lookTo": [
+     -0.6,
+     1.2,
+     -3.0
+    ]
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -0.8,
+      -5.0
+     ],
+     "rot": 0,
+     "color": 2380410,
+     "open": 0.0
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       0.3,
+       1.2
+      ],
+      [
+       -0.8,
+       -3.4
+      ]
+     ],
+     "hold": "key",
+     "face": "smile"
+    }
+   ]
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "A PARK YOU DON'T KNOW",
+   "time": "6:21 AM",
+   "label": "SOMEWHERE",
+   "dur": 3.2,
+   "text": "Cold, blue light spills out.",
+   "flash": true,
+   "cam": {
+    "from": [
+     2.4,
+     1.4,
+     0.5
+    ],
+    "to": [
+     1.6,
+     1.5,
+     -0.3
+    ],
+    "look": [
+     -0.8,
+     1.2,
+     -5.0
+    ],
+    "lookTo": [
+     -0.8,
+     1.2,
+     -5.0
+    ],
+    "fov": 44
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -0.8,
+      -5.0
+     ],
+     "rot": 0,
+     "color": 2380410,
+     "open": 1,
+     "glow": 7330047,
+     "glowK": 1.3
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -0.8,
+      -3.5
+     ],
+     "path": [
+      [
+       -0.8,
+       -3.5
+      ],
+      [
+       -0.8,
+       -4.9
+      ]
+     ],
+     "moveFrom": 0.6,
+     "moveDur": 1.8,
+     "hideAt": 2.6,
+     "hold": "key",
+     "face": "surprise"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "place": "THE CITY, LATER",
+   "time": "9:40 PM",
+   "label": "NO ONE KNOWS WHEN",
+   "dur": 4.4,
+   "text": "A city from the future. Neon, drones, strangers.",
+   "cam": {
+    "from": [
+     -1.0,
+     1.5,
+     7.5
+    ],
+    "to": [
+     -2.4,
+     1.5,
+     6.0
+    ],
+    "look": [
+     -4.8,
+     1.3,
+     0.5
+    ],
+    "lookTo": [
+     -4.8,
+     1.3,
+     0.5
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.85,
+       -3.2
+      ],
+      [
+       -4.85,
+       2.4
+      ]
+     ],
+     "hold": "key",
+     "face": "surprise"
+    }
+   ],
+   "crowd": 3
+  },
+  {
+   "set": "street",
+   "era": "future",
+   "place": "THE CITY, LATER",
+   "time": "9:45 PM",
+   "label": "NO ONE KNOWS WHEN",
+   "dur": 3.8,
+   "text": "Nobody here looks surprised.",
+   "cam": {
+    "from": [
+     -2.0,
+     0.9,
+     3.6
+    ],
+    "to": [
+     -3.0,
+     1.0,
+     2.8
+    ],
+    "look": [
+     -4.85,
+     1.5,
+     0.6
+    ],
+    "lookTo": [
+     -4.85,
+     2.2,
+     0.6
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -4.85,
+      0.6
+     ],
+     "rot": 160,
+     "pose": "stand",
+     "hold": "key",
+     "face": "surprise",
+     "head": [
+      10,
+      -18
+     ]
+    }
+   ],
+   "crowd": 2
+  },
+  {
+   "set": "room",
+   "variant": "empty",
+   "era": "past",
+   "time": "3:00 PM",
+   "label": "SOMEWHERE ELSE",
+   "place": "AN EMPTY ROOM",
+   "dur": 4.2,
+   "text": "Another door. An empty room. Echoes.",
+   "cam": {
+    "from": [
+     0.4,
+     1.5,
+     2.4
+    ],
+    "to": [
+     0.0,
+     1.5,
+     1.4
+    ],
+    "look": [
+     0,
+     1.2,
+     -2.0
+    ],
+    "lookTo": [
+     0,
+     1.2,
+     -2.0
+    ]
+   },
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      0.0,
+      -1.6
+     ],
+     "rot": 0,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "worry",
+       "head": [
+        -25,
+        0
+       ]
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "sad",
+       "head": [
+        25,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "park",
+   "era": "past",
+   "place": "A PARK YOU DON'T KNOW",
+   "time": "11:20 PM",
+   "label": "SOMEWHERE",
+   "dur": 4.4,
+   "text": "So many doors. Not one of them yours.",
+   "cam": {
+    "from": [
+     3.6,
+     1.3,
+     2.4
+    ],
+    "to": [
+     2.6,
+     1.2,
+     1.6
+    ],
+    "look": [
+     -0.5,
+     0.9,
+     -1.0
+    ],
+    "lookTo": [
+     -0.5,
+     0.9,
+     -1.0
+    ]
+   },
+   "props": [
+    {
+     "type": "water",
+     "at": [
+      -0.8,
+      -4.8
+     ],
+     "w": 8,
+     "d": 4
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -0.4,
+      -0.6
+     ],
+     "rot": -40,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "sad"
+      },
+      {
+       "t": 2.5,
+       "pose": "slump",
+       "hold": "key",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "7:40 PM",
+   "label": "FRIDAY",
+   "dur": 3.8,
+   "text": "You go back to where it began.",
+   "cam": {
+    "from": [
+     -2.6,
+     2.0,
+     11.5
+    ],
+    "to": [
+     -3.2,
+     1.9,
+     10.5
+    ],
+    "look": [
+     -7.0,
+     1.0,
+     3.6
+    ],
+    "lookTo": [
+     -7.0,
+     1.0,
+     3.6
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -8.75,
+      3.0
+     ],
+     "rot": 90,
+     "color": 8007210
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -4.85,
+       6.0
+      ],
+      [
+       -6.8,
+       3.6
+      ]
+     ],
+     "hold": "key",
+     "face": "neutral"
+    }
+   ],
+   "crowd": 0,
+   "traffic": false
+  },
+  {
+   "set": "street",
+   "era": "past",
+   "place": "YOUR STREET",
+   "time": "7:41 PM",
+   "label": "FRIDAY",
+   "dur": 3.6,
+   "text": "It will not open this one again.",
+   "cam": {
+    "from": [
+     -4.8,
+     1.5,
+     6.0
+    ],
+    "to": [
+     -5.4,
+     1.45,
+     5.4
+    ],
+    "look": [
+     -8.3,
+     1.2,
+     3.2
+    ],
+    "lookTo": [
+     -8.3,
+     1.2,
+     3.2
+    ],
+    "fov": 40
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -8.75,
+      3.0
+     ],
+     "rot": 90,
+     "color": 8007210
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -7.7,
+      3.55
+     ],
+     "rot": 90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "reach",
+       "hold": "key",
+       "face": "worry"
+      },
+      {
+       "t": 1.5,
+       "pose": "stand",
+       "hold": "key",
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "crowd": 0,
+   "traffic": false,
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "buzz",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "place": "YOUR FLAT",
+   "time": "8:05 PM",
+   "label": "FRIDAY",
+   "dur": 4.2,
+   "text": "At home, you notice a door in your own wall.",
+   "cam": {
+    "from": [
+     -1.2,
+     1.5,
+     2.6
+    ],
+    "to": [
+     -0.4,
+     1.5,
+     1.8
+    ],
+    "look": [
+     2.6,
+     1.2,
+     -1.2
+    ],
+    "lookTo": [
+     2.6,
+     1.2,
+     -1.2
+    ]
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      3.38,
+      -1.2
+     ],
+     "rot": -90,
+     "color": 6961956
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "path": [
+      [
+       -0.8,
+       0.8
+      ],
+      [
+       1.4,
+       -0.9
+      ]
+     ],
+     "hold": "key",
+     "face": "surprise"
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "place": "YOUR FLAT",
+   "time": "8:06 PM",
+   "label": "FRIDAY",
+   "dur": 3.4,
+   "text": "The key turns, warm in your hand.",
+   "cam": {
+    "from": [
+     0.6,
+     1.4,
+     0.2
+    ],
+    "to": [
+     1.2,
+     1.35,
+     -0.3
+    ],
+    "look": [
+     3.2,
+     1.2,
+     -1.2
+    ],
+    "lookTo": [
+     3.2,
+     1.2,
+     -1.2
+    ],
+    "fov": 40
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      3.38,
+      -1.2
+     ],
+     "rot": -90,
+     "color": 6961956
+    }
+   ],
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      2.2,
+      -1.2
+     ],
+     "rot": 90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "reach",
+       "hold": "key",
+       "face": "worry"
+      },
+      {
+       "t": 1.8,
+       "pose": "stand",
+       "hold": "key",
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "place": "YOUR FLAT",
+   "time": "8:06 PM",
+   "label": "FRIDAY",
+   "dur": 4.6,
+   "text": "Gran is waiting with the kettle on.",
+   "flash": true,
+   "cam": {
+    "from": [
+     -0.6,
+     1.35,
+     1.6
+    ],
+    "to": [
+     0.2,
+     1.4,
+     1.0
+    ],
+    "look": [
+     2.2,
+     1.15,
+     -1.2
+    ],
+    "lookTo": [
+     2.4,
+     1.15,
+     -1.2
+    ],
+    "fov": 42
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      3.38,
+      -1.2
+     ],
+     "rot": -90,
+     "color": 6961956,
+     "open": 1,
+     "glow": 16767392
+    }
+   ],
+   "chars": [
+    {
+     "who": "gran",
+     "at": [
+      2.7,
+      -1.2
+     ],
+     "rot": -90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "happy"
+      },
+      {
+       "t": 1.2,
+       "pose": "wave",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "who": "you",
+     "at": [
+      1.4,
+      -1.2
+     ],
+     "rot": 90,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "surprise"
+      },
+      {
+       "t": 2.0,
+       "pose": "stand",
+       "hold": "key",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "era": "past",
+   "place": "YOUR FLAT",
+   "time": "8:30 PM",
+   "label": "FRIDAY",
+   "dur": 5.0,
+   "text": "Some doors lead home. Which would you open first?",
+   "cam": {
+    "from": [
+     -0.2,
+     1.4,
+     3.8
+    ],
+    "to": [
+     0.4,
+     1.4,
+     3.2
+    ],
+    "look": [
+     1.9,
+     1.15,
+     -1.2
+    ],
+    "lookTo": [
+     2.0,
+     1.15,
+     -1.2
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      3.38,
+      -1.2
+     ],
+     "rot": -90,
+     "color": 6961956,
+     "open": 1,
+     "glow": 16767392
+    }
+   ],
+   "chars": [
+    {
+     "who": "gran",
+     "at": [
+      2.7,
+      -1.2
+     ],
+     "rot": -90,
+     "pose": "talk",
+     "face": "smile"
+    },
+    {
+     "who": "you",
+     "at": [
+      1.5,
+      -1.2
+     ],
+     "rot": 90,
+     "pose": "stand",
+     "face": "happy"
+    }
+   ]
+  }
+ ],
+ "res": 1,
+ "out": "keydoor.mp4"
+}
