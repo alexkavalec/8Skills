@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
-DEFAULTS = {'title': 'Story', 'mood': 'cold', 'place': '', 'cast': {}, 'shots': [], 'res': 1, 'bloom': 0.5, 'ambience': True}
+DEFAULTS = {'title': 'Story', 'mood': 'cold', 'place': '', 'cast': {}, 'shots': [], 'res': 1, 'bloom': 0.5, 'ambience': True, 'dof': None, 'clouds': None, 'godrays': None, 'grain': None, 'vignette': None, 'fog': None, 'ao': None, 'wet': None, 'exposure': None, 'gi': None, 'sunBack': None, 'seed': None}
 SETS = {'street', 'room', 'wall', 'park', 'void'}
 
 
