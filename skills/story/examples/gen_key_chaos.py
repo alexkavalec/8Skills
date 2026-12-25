@@ -51,7 +51,7 @@ street(time='6:32 PM', dur=4.4, text='An old brass key. The tag says: opens any 
 # ================================================================ door one: the city bank, at night
 def bank(**k): return [dict(type='door', at=[BANK[0], BANK[1]], rot=BANK[2], color=GREEN, kind='bank', glow=0xffc060, glowK=0.9, **k)]
 B = dict(time='11:40 PM', label='FRIDAY NIGHT', place='CITY BANK, HIGH STREET')
-street(**B, dur=3.8, text='Door one: the city bank. Closed for the night.', cam=cam([1.4, 1.6, 3.4], [2.0, 1.6, 1.6], [8.3, 1.7, -2.2], fov=52), props=bank(),
+street(**B, dur=3.8, text='Door one: the city bank. Closed for the night.', noViewCheck=True, cam=cam([1.4, 1.6, 3.4], [2.0, 1.6, 1.6], [8.3, 1.7, -2.2], fov=52), props=bank(),
        chars=[act('you', [(0, 'walk', 'smile', 'key'), (3.0, 'stand', 'serious', 'key', LK(lockB, 1.2)), ], path=[[5.2, 5.0], [6.6, 0.4], list(standB)], mv=(0, 3.4))])
 street(**B, dur=5.2, text='Click. A very big lock gives up.', cam=cam([2.6, 1.6, 0.6], [2.2, 1.6, 0.0], [8.3, 1.8, -2.2], fov=50), props=bank(keyAt=1.0, openAt=2.6, openDur=1.4),
        chars=[act('you', [(0, 'reach', 'worry', 'key', LK(lockB)), (1.0, 'reach', 'worry', ''), (2.8, 'stand', 'surprise', '', [9.6, 1.2, -2.2]), (4.2, 'stand', 'smile', '', [9.6, 1.2, -2.2])], at=list(standB), rot=rotB)],
@@ -133,6 +133,8 @@ street(time='7:34 PM', label='SATURDAY', dur=4.4, text='Which door would you ope
               act('kid', [(0, 'walk', 'neutral'), (2.8, 'pickup', 'surprise')], path=[[-4.9, 4.0], [-4.9, 0.3]], mv=(0, 2.8))],
        items=[dict(type='key', pos=[-5.15, 0, -0.2])], sfx=[dict(t=3.2, name='sparkle', gain=-6)])
 
+import storykit
+storykit.reframe(shots, {4: 2.0, 5: 0.6, 7: 0.55, 8: 2.0, 10: 0.6, 11: 2.0, 16: 0.55, 17: 2.0, 18: 0.6, 20: 2.0})
 spec = dict(title='What if you found a key that opens any door?', mood='warm', res=1, out='keyopens.mp4', cast=cast, shots=shots)
 out = Path(__file__).with_name('key-opens-everything.story.json'); out.write_text(json.dumps(spec, indent=1))
 t = 0; starts = []

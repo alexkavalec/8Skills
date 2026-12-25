@@ -2233,14 +2233,14 @@
    "text": "You know the physics of a perfect kick. You still miss.",
    "cam": {
     "from": [
-     3.0,
-     1.2,
-     1.0
+     1.65,
+     0.885,
+     -0.8
     ],
     "to": [
-     2.4,
-     1.2,
-     0.4
+     1.32,
+     0.885,
+     -1.13
     ],
     "look": [
      0.0,
@@ -2454,13 +2454,13 @@
    "text": "Some things are not in any book. What would you do with everything?",
    "cam": {
     "from": [
-     -2.4,
-     1.1,
+     -8.16,
+     1.28,
      -4.0
     ],
     "to": [
-     -2.0,
-     1.1,
+     -7.28,
+     1.28,
      -4.0
     ],
     "look": [

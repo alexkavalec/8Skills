@@ -133,21 +133,6 @@
    "bodyColor": 10491928,
    "hold": "spear",
    "scale": 1.0
-  },
-  "s8": {
-   "skin": 14262386,
-   "hair": 4860954,
-   "hairStyle": "short",
-   "top": 14262386,
-   "bottom": 10099740,
-   "shoes": 6965802,
-   "hat": "knight",
-   "hatColor": 12159546,
-   "accent": 10491928,
-   "body": "cape",
-   "bodyColor": 10491928,
-   "hold": "shield",
-   "scale": 1.0
   }
  },
  "shots": [

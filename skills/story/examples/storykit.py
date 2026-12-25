@@ -21,6 +21,15 @@ def door(x, z, deg):
     t = math.radians(deg); lock = (x + 0.43 * math.cos(t), z - 0.43 * math.sin(t)); n = (math.sin(t), math.cos(t))
     return lock, (round(lock[0] + 0.92 * n[0], 2), round(lock[1] + 0.92 * n[1], 2)), ((deg + 360) % 360) - 180, n
 
+def reframe(shots, factors):
+    """{shot index: factor}: scale the camera's distance from its look point (>1 wider, <1 closer) to vary shot sizes"""
+    for i, k in factors.items():
+        c = shots[i]['cam']
+        for a, b in (('from', 'look'), ('to', 'lookTo')):
+            p, l = c[a], c.get(b, c['look'])
+            c[a] = [round(l[j] + (p[j] - l[j]) * k, 3) for j in range(3)]
+
+
 def write(name, spec, shots):
     out = Path(__file__).with_name(name); out.write_text(json.dumps(spec, indent=1))
     t = 0; starts = []

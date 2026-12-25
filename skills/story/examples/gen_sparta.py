@@ -8,7 +8,7 @@ def spartan(skin=0xc9926a, hair=0x2a1a10, face=None, hold='spear', scale=1.0, **
 cast = {
     'you': dict(skin=0xe8b98f, hair=0x4a2c1a, hairStyle='short', top=0x3a4a6a, bottom=0x2a3550, shoes=0xf2f2f2, style='hoodie'),
     'cap': spartan(skin=0xb98058, face='beard', scale=1.12),
-    **{f's{i}': spartan(skin=[0xc9926a, 0xb98058, 0xd9a072, 0x9a6a46, 0xc08050, 0xd9a072][i % 6], hair=[0x2a1a10, 0x1c1410, 0x4a2c1a][i % 3], hold=['spear', 'spear', 'shield'][i % 3]) for i in range(1, 9)},
+    **{f's{i}': spartan(skin=[0xc9926a, 0xb98058, 0xd9a072, 0x9a6a46, 0xc08050, 0xd9a072][i % 6], hair=[0x2a1a10, 0x1c1410, 0x4a2c1a][i % 3], hold=['spear', 'spear', 'shield'][i % 3]) for i in range(1, 8)},
 }
 shots = []
 def shot(**k): k.setdefault('crowd', 0); k.setdefault('traffic', False); k.setdefault('era', 'sparta'); shots.append(k); return k
