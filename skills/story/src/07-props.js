@@ -103,7 +103,7 @@ function bench(p, x, z, ry, len = 1.9) {
   for (const s of [-len / 2 + 0.15, len / 2 - 0.15]) { put(g, rb(0.07, 0.24, 0.5, 0.02, iron), s, 0.12, -0.09); put(g, rb(0.07, 0.98, 0.05, 0.02, iron), s, 0.49, -0.41); }
 }
 function bed(p, x, z, ry, o = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  const g = new THREE.Group(); g.userData.name = 'bed'; g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
   // low bed: mattress top 0.36 m, so someone can sit on its foot edge; the head end has a deep pillow under the raised head and shoulders
   const wood = mat(0x5a4636); put(g, rb(2.0, 0.16, 2.3, 0.04, wood), 0, 0.12, 0); for (const sx of [-0.9, 0.9]) for (const sz of [-1.05, 1.05]) put(g, rb(0.1, 0.06, 0.1, 0.02, wood), sx, 0.03, sz);
   put(g, rb(1.9, 0.14, 2.14, 0.06, mat(0xe9e3da)), 0, 0.27, 0.04); put(g, rb(1.94, 0.05, 1.45, 0.024, mat(o.blanket || 0x5b6fb0)), 0, 0.345, 0.4); put(g, rb(1.94, 0.055, 0.2, 0.025, mat(0xf4f0ea)), 0, 0.35, -0.36); put(g, rb(2.0, 0.95, 0.1, 0.04, wood), 0, 0.5, -1.17);

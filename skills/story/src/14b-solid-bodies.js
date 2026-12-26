@@ -52,7 +52,7 @@ const allObbs = (set) => { if (!set.userData.mov0) set.userData.mov0 = movingObb
 function topUnder(L, x, z, lo, hi, pad = 0) { let t = -1e9, s = null; for (const q of L) { if (q.max[1] <= lo || q.max[1] > hi || x < q.min[0] - pad || x > q.max[0] + pad || z < q.min[2] - pad || z > q.max[2] + pad) continue; if (q.max[1] > t) { t = q.max[1]; s = q; } } return s ? t : null; }
 // the height someone's feet stand on: the ground, or a step or rug on it (up to 0.2 m), eased over the edge
 function standY(x, z, off) {
-  const g = gAt(x, z); if (!curSet || curLand) return g; const L = curSet.userData.low || (curSet.userData.low = allObbs(curSet).filter((q) => q.max[1] < 2.2 && q.max[0] - q.min[0] > 0.25 && q.max[2] - q.min[2] > 0.25 && q.u[1][1] > 0.99));
+  const g = gAt(x, z); if (!curSet || curLand) return g; const L = curSet.userData.low || (curSet.userData.low = allObbs(curSet).filter((q) => !/bed|bench|chair|sofa|table|seat/.test(q.name) && q.max[1] < 2.2 && q.max[0] - q.min[0] > 0.25 && q.max[2] - q.min[2] > 0.25 && q.u[1][1] > 0.99));
   let h = g; for (let i = 0; i < 8; i++) { const nx = topUnder(L, x + off, z, h - 0.02, h + 0.2); if (nx === null || nx <= h + 0.001) break; h = nx; } if (!L.length) return h;
   let s = 0; for (const [dx, dz] of [[0, 0], [0.12, 0], [-0.12, 0], [0, 0.12], [0, -0.12]]) { const v = topUnder(L, x + off + dx, z + dz, -0.5, h + 0.2); s += Math.max(gAt(x + dx, z + dz), v === null ? -1e9 : v); } return s / 5;
 }

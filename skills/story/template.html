@@ -653,7 +653,7 @@ function bench(p, x, z, ry, len = 1.9) {
   for (const s of [-len / 2 + 0.15, len / 2 - 0.15]) { put(g, rb(0.07, 0.24, 0.5, 0.02, iron), s, 0.12, -0.09); put(g, rb(0.07, 0.98, 0.05, 0.02, iron), s, 0.49, -0.41); }
 }
 function bed(p, x, z, ry, o = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  const g = new THREE.Group(); g.userData.name = 'bed'; g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
   // low bed: mattress top 0.36 m, so someone can sit on its foot edge; the head end has a deep pillow under the raised head and shoulders
   const wood = mat(0x5a4636); put(g, rb(2.0, 0.16, 2.3, 0.04, wood), 0, 0.12, 0); for (const sx of [-0.9, 0.9]) for (const sz of [-1.05, 1.05]) put(g, rb(0.1, 0.06, 0.1, 0.02, wood), sx, 0.03, sz);
   put(g, rb(1.9, 0.14, 2.14, 0.06, mat(0xe9e3da)), 0, 0.27, 0.04); put(g, rb(1.94, 0.05, 1.45, 0.024, mat(o.blanket || 0x5b6fb0)), 0, 0.345, 0.4); put(g, rb(1.94, 0.055, 0.2, 0.025, mat(0xf4f0ea)), 0, 0.35, -0.36); put(g, rb(2.0, 0.95, 0.1, 0.04, wood), 0, 0.5, -1.17);
@@ -2703,7 +2703,7 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   const still = (p) => isGait(p) && dist !== undefined && vel === 0 ? 'stand' : p;                                          // someone who is not getting anywhere does not walk on the spot
   const sitNow = isSit(cur.pose), sitPrev = si > 0 && isSit(seq[si - 1].pose), BT = sitNow !== sitPrev && si > 0 ? 0.8 : 0.35;
   if (seq.some((q) => isSit(q.pose))) {                                                                                       // sitting down: stand in front of the seat, then the hips go back and down onto it ("at" is the seat; a path ends in front of it)
-    const w0 = si > 0 ? smooth(0, BT, since) : 1, w = sitNow ? (sitPrev ? 1 : w0) : sitPrev ? 1 - w0 : 0, sh = (o.path || o.to ? -w : 1 - w) * SITSTEP * c.S; x += Math.sin(c.root.rotation.y) * sh; z += Math.cos(c.root.rotation.y) * sh; c.root.position.set(x, standY(x, z, off), z); }
+    const w0 = si > 0 ? smooth(0, BT, since) : 1, w = sitNow ? (sitPrev ? 1 : w0) : sitPrev ? 1 - w0 : 0, sh = (o.path || o.to ? -w : 1 - w) * SITSTEP * c.S; x += Math.sin(c.root.rotation.y) * sh; z += Math.cos(c.root.rotation.y) * sh; const ft = w * Math.max(0.46, SITSTEP * c.S); c.root.position.set(x, standY(x + Math.sin(c.root.rotation.y) * ft, z + Math.cos(c.root.rotation.y) * ft, off), z); }   // the floor is where the feet are, in front of the seat, never the seat itself
   let S = solvePose(pn(still(cur.pose)), oo, t, kk, pr);
   if (si > 0 && since < BT) S = blendS(solvePose(pn(still(seq[si - 1].pose)), oo, t, 1, pr), S, smooth(0, BT, since));
   c.torso.scale.set(1, 1 + Math.sin(t * 2.2 + pr) * 0.012, 1 + Math.sin(t * 2.2 + pr) * 0.01);
@@ -2724,7 +2724,7 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   const lieNow = cur.pose === 'lie', bl = si > 0 ? smooth(0, BT, since) : 1;
   c.hips.rotation.set(S.lean, S.twist * -0.5, S.roll); c.torso.rotation.set(0, S.twist, 0);
   { // height: seated on the real top of the seat (found under the hips), lying on the real top of the bed, else standing on the lowest sole
-    const L0 = curSet && !curLand ? allObbs(curSet) : [], sb = -(1 - bl) * SITSTEP * c.S, up = (hi) => { const f = sitNow && !sitPrev ? sb : sitPrev && !sitNow ? -bl * SITSTEP * c.S : 0; return topUnder(L0, x + off + Math.sin(c.root.rotation.y) * f, z + Math.cos(c.root.rotation.y) * f, c.root.position.y + 0.12, hi); }; let base = null;
+    const L0 = curSet && (!curLand || sitNow || sitPrev || lieNow) ? allObbs(curSet) : [], sb = -(1 - bl) * SITSTEP * c.S, up = (hi) => { const f = sitNow && !sitPrev ? sb : sitPrev && !sitNow ? -bl * SITSTEP * c.S : 0; return topUnder(L0, x + off + Math.sin(c.root.rotation.y) * f, z + Math.cos(c.root.rotation.y) * f, c.root.position.y + 0.12, hi); }; let base = null;
     if (sitNow || sitPrev) { base = up(c.root.position.y + 1.0); const hs = base !== null ? (base - c.root.position.y) / c.S + 0.157 : (o.seat ?? 0.56); const w = sitNow ? (sitPrev ? 1 : bl) : 1 - bl;
       const avail = hs - 0.04, phi = avail < 0.405 ? Math.acos(clamp(avail / 0.405, 0, 1)) : 0;                                    // knees go forward when the seat is low
       L.forEach((l) => { l.th.rotation.x = lerp(l.th.rotation.x, -1.555 - S.lean, w); l.sh.rotation.x = lerp(l.sh.rotation.x, 1.555 - phi, w); });
@@ -2797,7 +2797,7 @@ const allObbs = (set) => { if (!set.userData.mov0) set.userData.mov0 = movingObb
 function topUnder(L, x, z, lo, hi, pad = 0) { let t = -1e9, s = null; for (const q of L) { if (q.max[1] <= lo || q.max[1] > hi || x < q.min[0] - pad || x > q.max[0] + pad || z < q.min[2] - pad || z > q.max[2] + pad) continue; if (q.max[1] > t) { t = q.max[1]; s = q; } } return s ? t : null; }
 // the height someone's feet stand on: the ground, or a step or rug on it (up to 0.2 m), eased over the edge
 function standY(x, z, off) {
-  const g = gAt(x, z); if (!curSet || curLand) return g; const L = curSet.userData.low || (curSet.userData.low = allObbs(curSet).filter((q) => q.max[1] < 2.2 && q.max[0] - q.min[0] > 0.25 && q.max[2] - q.min[2] > 0.25 && q.u[1][1] > 0.99));
+  const g = gAt(x, z); if (!curSet || curLand) return g; const L = curSet.userData.low || (curSet.userData.low = allObbs(curSet).filter((q) => !/bed|bench|chair|sofa|table|seat/.test(q.name) && q.max[1] < 2.2 && q.max[0] - q.min[0] > 0.25 && q.max[2] - q.min[2] > 0.25 && q.u[1][1] > 0.99));
   let h = g; for (let i = 0; i < 8; i++) { const nx = topUnder(L, x + off, z, h - 0.02, h + 0.2); if (nx === null || nx <= h + 0.001) break; h = nx; } if (!L.length) return h;
   let s = 0; for (const [dx, dz] of [[0, 0], [0.12, 0], [-0.12, 0], [0, 0.12], [0, -0.12]]) { const v = topUnder(L, x + off + dx, z + dz, -0.5, h + 0.2); s += Math.max(gAt(x + dx, z + dz), v === null ? -1e9 : v); } return s / 5;
 }
@@ -3083,6 +3083,8 @@ window.__chkAll = (from = 0, to = shots.length, step = 0.2) => {
         // feet: on the ground (unless hopping, sitting or lying), and a planted foot must not slide
         const ps = B.o.seq ? B.o.seq.filter((q) => q.t <= lt).pop()?.pose : B.o.pose, low = Math.min(...[0, 1].map((k) => { const f = B.P['foot' + k]; return f.c[1] - f.h[0] * Math.abs(f.u[0][1]) - f.h[1] * Math.abs(f.u[1][1]) - f.h[2] * Math.abs(f.u[2][1]); }));
         if (low < B.y - 0.04) rep(B.who + 'sink', `${B.who}: a foot is under the floor`, B.y - low);
+        if (isSit(ps)) { const sq = B.o.seq || [{ t: 0 }], n = sq.filter((q) => q.t <= lt).length - 1, since = n > 0 && !isSit(sq[n - 1].pose) ? lt - sq[n].t : 9;     // someone seated must really touch the seat
+          if (since > 0.9) { const bot = (q) => q.c[1] - [0, 1, 2].reduce((s, k) => s + q.h[k] * Math.abs(q.u[k][1]), 0), lo = Math.min(bot(B.P.hips), bot(B.P.thigh0), bot(B.P.thigh1)), hx = B.P.hips.c[0], hz = B.P.hips.c[2], sup = Math.max(gAt(hx - off, hz), topUnder(L, hx, hz, -99, lo + 0.08, 0.02) ?? -99); if (lo - sup > 0.05) rep(B.who + 'air', `${B.who} sits in the air, ${(lo - sup).toFixed(2)} m above what is under them`); } }
         const pp = prev[B.who]; prev[B.who] = [B.c.root.position.x, B.c.root.position.z]; if (pp && !isGait(ps) && !isSit(ps) && B.o.path && B.o.seq) { const v = Math.hypot(pp[0] - prev[B.who][0], pp[1] - prev[B.who][1]) / step; if (v > 0.25) rep(B.who + 'slide', `${B.who} slides along at ${v.toFixed(1)} m/s in the pose "${ps || 'stand'}" (use a walk pose while moving)`); }
       }
       for (let a = 0; a < bodies.length; a++) for (let b = a + 1; b < bodies.length; b++) { const A = bodies[a], B = bodies[b]; if (Math.hypot(A.P.torso.c[0] - B.P.torso.c[0], A.P.torso.c[2] - B.P.torso.c[2]) > 2.6) continue;

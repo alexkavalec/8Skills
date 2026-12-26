@@ -259,7 +259,7 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   const still = (p) => isGait(p) && dist !== undefined && vel === 0 ? 'stand' : p;                                          // someone who is not getting anywhere does not walk on the spot
   const sitNow = isSit(cur.pose), sitPrev = si > 0 && isSit(seq[si - 1].pose), BT = sitNow !== sitPrev && si > 0 ? 0.8 : 0.35;
   if (seq.some((q) => isSit(q.pose))) {                                                                                       // sitting down: stand in front of the seat, then the hips go back and down onto it ("at" is the seat; a path ends in front of it)
-    const w0 = si > 0 ? smooth(0, BT, since) : 1, w = sitNow ? (sitPrev ? 1 : w0) : sitPrev ? 1 - w0 : 0, sh = (o.path || o.to ? -w : 1 - w) * SITSTEP * c.S; x += Math.sin(c.root.rotation.y) * sh; z += Math.cos(c.root.rotation.y) * sh; c.root.position.set(x, standY(x, z, off), z); }
+    const w0 = si > 0 ? smooth(0, BT, since) : 1, w = sitNow ? (sitPrev ? 1 : w0) : sitPrev ? 1 - w0 : 0, sh = (o.path || o.to ? -w : 1 - w) * SITSTEP * c.S; x += Math.sin(c.root.rotation.y) * sh; z += Math.cos(c.root.rotation.y) * sh; const ft = w * Math.max(0.46, SITSTEP * c.S); c.root.position.set(x, standY(x + Math.sin(c.root.rotation.y) * ft, z + Math.cos(c.root.rotation.y) * ft, off), z); }   // the floor is where the feet are, in front of the seat, never the seat itself
   let S = solvePose(pn(still(cur.pose)), oo, t, kk, pr);
   if (si > 0 && since < BT) S = blendS(solvePose(pn(still(seq[si - 1].pose)), oo, t, 1, pr), S, smooth(0, BT, since));
   c.torso.scale.set(1, 1 + Math.sin(t * 2.2 + pr) * 0.012, 1 + Math.sin(t * 2.2 + pr) * 0.01);
@@ -280,7 +280,7 @@ function poseChar(c, o, t, k, lt = 0) {      // o: the shot's description of thi
   const lieNow = cur.pose === 'lie', bl = si > 0 ? smooth(0, BT, since) : 1;
   c.hips.rotation.set(S.lean, S.twist * -0.5, S.roll); c.torso.rotation.set(0, S.twist, 0);
   { // height: seated on the real top of the seat (found under the hips), lying on the real top of the bed, else standing on the lowest sole
-    const L0 = curSet && !curLand ? allObbs(curSet) : [], sb = -(1 - bl) * SITSTEP * c.S, up = (hi) => { const f = sitNow && !sitPrev ? sb : sitPrev && !sitNow ? -bl * SITSTEP * c.S : 0; return topUnder(L0, x + off + Math.sin(c.root.rotation.y) * f, z + Math.cos(c.root.rotation.y) * f, c.root.position.y + 0.12, hi); }; let base = null;
+    const L0 = curSet && (!curLand || sitNow || sitPrev || lieNow) ? allObbs(curSet) : [], sb = -(1 - bl) * SITSTEP * c.S, up = (hi) => { const f = sitNow && !sitPrev ? sb : sitPrev && !sitNow ? -bl * SITSTEP * c.S : 0; return topUnder(L0, x + off + Math.sin(c.root.rotation.y) * f, z + Math.cos(c.root.rotation.y) * f, c.root.position.y + 0.12, hi); }; let base = null;
     if (sitNow || sitPrev) { base = up(c.root.position.y + 1.0); const hs = base !== null ? (base - c.root.position.y) / c.S + 0.157 : (o.seat ?? 0.56); const w = sitNow ? (sitPrev ? 1 : bl) : 1 - bl;
       const avail = hs - 0.04, phi = avail < 0.405 ? Math.acos(clamp(avail / 0.405, 0, 1)) : 0;                                    // knees go forward when the seat is low
       L.forEach((l) => { l.th.rotation.x = lerp(l.th.rotation.x, -1.555 - S.lean, w); l.sh.rotation.x = lerp(l.sh.rotation.x, 1.555 - phi, w); });
