@@ -31,6 +31,7 @@ function makeH(B) {
     for (const [cx, cz, r] of cr) { const d2 = ((x - cx) ** 2 + (z - cz) ** 2) / (r * r); if (d2 < 4) y += (-1.6 * Math.exp(-d2 * 1.6) + 0.5 * Math.exp(-((Math.sqrt(d2) - 1.1) ** 2) * 6)) * (r / 9); }
     y = Math.max(y, 0.04);
     if (B.river) { const d = Math.abs(x - rx(z)), ch = 1 - smooth(B.river.w, B.river.w + 26, d); y = lerp(y, -1.7, ch); }
+    if (B.drop) { y -= B.drop * smooth(-10, -120, z + 0.12 * Math.abs(x)); if (B.lake) y = lerp(y, -B.drop - 5, 1 - smooth(B.lake.r * 0.8, B.lake.r * 1.1, Math.hypot((x - B.lake.x) * 0.7, z - B.lake.z) + 24 * Math.sin(Math.atan2(z - B.lake.z, x - B.lake.x) * 3))); }
     if (B.sea) y = lerp(y, -7, smooth(B.sea.x * wd, B.sea.x * wd + 45, x));
     return y; };
   H.riverX = B.river ? rx : null; return H;
@@ -65,12 +66,13 @@ function buildLand(g, era, v) {
     const sn = smooth(B.snow, B.snow + 70, h + (fb2(x * 0.02, z * 0.02, sd + 12, 3) - 0.5) * 90) * (1 - smooth(0.3, 0.6, sl) * 0.7); c.lerp(tmp.copy(C(cs.snow)), sn);
     c.multiplyScalar(0.86 + 0.28 * vn2(x * 0.15, z * 0.15, sd + 8)); colr[k * 3] = c.r; colr[k * 3 + 1] = c.g; colr[k * 3 + 2] = c.b; }
   geo.setAttribute('color', new THREE.BufferAttribute(colr, 3));
-  const tm = surf(B.tex || 'grass', 1, 1, { color: 0xffffff, rough: 1 }).clone(); tm.vertexColors = true; tm.normalScale.set(0.3, 0.3); tm.needsUpdate = true; const terr = new THREE.Mesh(geo, tm); terr.receiveShadow = true; terr.castShadow = false; terr.frustumCulled = false; terr.userData.noAO = true; g.add(terr);
+  const tm = surf(B.tex || 'grass', 1, 1, { color: 0xffffff, rough: 1 }).clone(); tm.vertexColors = true; tm.normalScale.set(0.3, 0.3); tm.needsUpdate = true; const terr = new THREE.Mesh(geo, tm); terr.receiveShadow = true; terr.castShadow = false; terr.frustumCulled = false; terr.userData.noAO = true; terr.userData.soft = true; g.add(terr);
   if (B.river || B.sea) { const wp = reflPlane(g, 5200, 5200, B.sea ? 900 : 0, -0.8, 0, { amt: 0.85, water: 1, dist: 0.02, patch: 0, deep: B.sea ? 0x0b4a68 : 0x1d5a6a, q: 0.3, flow: B.sea ? 0.5 : 1.2 }); wp.material.polygonOffset = false; }
+  if (B.lake) reflPlane(g, 1400, 1100, 0, -B.drop - 0.9, B.lake.z, { amt: 0.8, water: 1, dist: 0.02, patch: 0, deep: 0x1d5f7c, q: 0.3, flow: 0.5 }).material.polygonOffset = false;
   // vegetation
   const GE = treeGeos(), tb = {}; for (const k of Object.keys(GE)) tb[k] = new Batch(GE[k], vegMat);
   const clx = B.clearX ?? 60, clz0 = -150, clz1 = 80, slopeAt = (x, z) => Math.hypot(H(x + 2, z) - H(x - 2, z), H(x, z + 2) - H(x, z - 2)) / 4;
-  const ok = (x, z, hmax = 400, smax = 0.35) => { if (Math.abs(x) < clx && z > clz0 && z < clz1) return false; if (H.riverX && Math.abs(x - H.riverX(z)) < B.river.w + 8) return false; const h = H(x, z); return h > 0.1 && h < hmax && slopeAt(x, z) < smax; };
+  const ok = (x, z, hmax = 400, smax = 0.35) => { if (Math.abs(x) < clx && z > clz0 && z < clz1) return false; if (H.riverX && Math.abs(x - H.riverX(z)) < B.river.w + 8) return false; const h = H(x, z); return h > 0.1 - (B.drop || 0) && h < hmax && slopeAt(x, z) < smax; };
   const spread = (n, kind, test, sc0 = 0.8, sc1 = 1.5) => { for (let i = 0, t = 0; i < n && t < n * 25; t++) { const s = rnd() < 0.5 ? -1 : 1, x = s * Math.pow(rnd(), 1.6) * 1250, z = -1400 + rnd() * 1900; if (!test(x, z)) continue; i++; const sc = sc0 + rnd() * (sc1 - sc0); tb[kind].add(x, H(x, z) - 0.1, z, sc, sc * (0.9 + rnd() * 0.3), sc, rnd() * 6.28, pick([0xffffff, 0xf0f4e8, 0xe4ecd8, 0xfff2e0])); } };
   const v0 = B.veg || {};
   if (B.dead) spread(260, 'dead', (x, z) => ok(x, z, 60, 0.3), 0.7, 1.3);
@@ -80,7 +82,7 @@ function buildLand(g, era, v) {
   for (const k of Object.keys(tb)) tb[k].build(g, true);
   const bb = new Batch(bushGeo, bushMat), rk = new Batch(rockGeo, rockMat); const bcol = [0x6f7f48, 0x7d8a52, 0x5f6f3e, 0x8a8250];
   for (let i = 0, t = 0; i < (v0.bush || 0) && t < 20000; t++) { const x = (rnd() * 2 - 1) * 900, z = -1200 + rnd() * 1500; if (!ok(x, z, 200, 0.5)) continue; i++; const s = 0.4 + rnd() * 0.6; bb.add(x, H(x, z) + s * 0.4, z, s * 1.3, s * 0.8, s, rnd() * 6, pick(bcol)); }
-  for (let i = 0, t = 0; i < 700 && t < 20000; t++) { const x = (rnd() * 2 - 1) * 1100, z = -1300 + rnd() * 1700; if (Math.abs(x) < clx && z > clz0 && z < clz1) continue; const h = H(x, z); if (h < 0.1) continue; const sl = Math.abs(H(x + 2, z) - H(x - 2, z)) / 4; if (sl < 0.25 && rnd() < 0.85) continue; i++; const s = 0.6 + rnd() * 2.4; rk.add(x, h + s * 0.2, z, s * 1.3, s * 0.8, s, rnd() * 6, pick([0x8a8070, 0x7a7266, 0x9a9080])); }
+  for (let i = 0, t = 0; i < 700 && t < 20000; t++) { const x = (rnd() * 2 - 1) * 1100, z = -1300 + rnd() * 1700; if (Math.abs(x) < clx && z > clz0 && z < clz1) continue; const h = H(x, z); if (h < 0.1) continue; const sl = Math.abs(H(x + 2, z) - H(x - 2, z)) / 4; if (sl < 0.25 && rnd() < 0.85) continue; i++; const s = 0.6 + rnd() * 2.4; rk.add(x, h + s * 0.2, z, s * 1.3, s * 0.8, s, rnd() * 6, pick(B.rocks || [0x8a8070, 0x7a7266, 0x9a9080])); }
   bb.build(g, true); rk.build(g, true);
   // meadow grass and wild flowers on the flat ground around the action
   if (B.tex === 'grass') { const dens = (x, z) => H(x, z) < 0.3 && !(H.riverX && Math.abs(x - H.riverX(z)) < B.river.w + 4); grassAssets(); const GB = new Batch(grassGeo, grassMat); const gc = B.fields ? [0x9aa84a, 0x8aa040, 0xb4a85a, 0x7a9a3c] : [0x6a8a44, 0x7a9a4c, 0x5c7c3c];

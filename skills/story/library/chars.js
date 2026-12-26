@@ -21,6 +21,8 @@ P('police', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x2a3a6a, botto
 P('detective', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0x8a7a5a, bottom: 0x4a4a4a, hat: 'bowler', hatColor: 0x6a5a3a, body: 'tie', bodyColor: 0x6a2a2a, hold: 'magnifier' });
 P('spy', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x15171d, bottom: 0x15171d, faceGear: 'sunglasses', body: 'tie', bodyColor: 0x15171d, hold: 'briefcase' });
 P('pilot', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0x2a3a5a, bottom: 0x2a3a5a, hat: 'pilot', hatColor: 0x1c2a44, faceGear: 'sunglasses', body: 'tie', bodyColor: 0x15171d });
+P('mars_astronaut', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xece6dc, bottom: 0xe2dbd0, shoes: 0x8a8078, hat: 'marshelmet', accent: 0xd8622a, body: 'lifesupport', bodyColor: 0xd6cec2 });
+P('mars_girl', { skin: SK.c, hair: HR.dbr, hairStyle: 'long', top: 0xe8a23a, bottom: 0x3f7f78, shoes: SK.c, scale: 0.66 });
 P('astronaut', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xf2f0ea, bottom: 0xf2f0ea, hat: 'astronaut', body: 'backpack', bodyColor: 0xdddddd, shoes: 0xdddddd });
 P('sailor', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0xf2f0ea, bottom: 0x2a3a7a, hat: 'sailor', body: 'stripes' });
 P('captain', { skin: SK.d, hair: HR.gry, hairStyle: 'short', top: 0x2a3a6a, bottom: 0x2a3a6a, hat: 'pilot', hatColor: 0xf2f0ea, faceGear: 'beard', faceColor: 0xdadada, body: 'medal', hold: 'telescope' });

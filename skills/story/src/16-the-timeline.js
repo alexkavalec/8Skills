@@ -6,7 +6,7 @@ function makeItem(type) {
   const g = new THREE.Group();
   if (type === 'bag') { const b = makeBag(); b.position.y = 0.38; g.add(b); }
   else if (type === 'key') { const k = makeKey(1.6); k.rotation.x = -Math.PI / 2; k.position.y = 0.03; g.add(k); const gl = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24), new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); gl.rotation.x = -Math.PI / 2; gl.position.y = 0.012; g.add(gl); }
-  else if (ITEMS[type] && !['orange', 'key', 'bag', 'bus'].includes(type)) { const it = buildItem(type); const bb = new THREE.Box3().setFromObject(it), ext = bb.getSize(new THREE.Vector3()); if (ext.y > 0.6) { it.rotation.x = -Math.PI / 2; } const b2 = new THREE.Box3().setFromObject(it); it.position.y = -b2.min.y; g.add(it); }
+  else if (ITEMS[type] && !['orange', 'key', 'bag', 'bus'].includes(type)) { const it = buildItem(type); const bb = new THREE.Box3().setFromObject(it), ext = bb.getSize(new THREE.Vector3()); if (ext.y > 0.6 && !ITEMS[type].hold.stand) { it.rotation.x = -Math.PI / 2; } const b2 = new THREE.Box3().setFromObject(it); it.position.y = -b2.min.y; g.add(it); }
   else if (type === 'orange') { const o = ball(0.075, fxMat(0xf08a1c, { rim: 0.2, m: { roughness: 0.55, emissive: 0xf08a1c, emissiveIntensity: 0.08 } })); o.castShadow = true; o.position.y = 0.075; g.add(o); const lf = rb(0.05, 0.01, 0.03, 0.005, mat(0x3f7f3a)); lf.position.set(0, 0.15, 0); g.add(lf); }
   else if (type === 'bus') { const body = rb(2.5, 2.7, 9.2, 0.35, mat(0xd8493a, { roughness: 0.45, metalness: 0.2 })); body.position.y = 1.75; body.castShadow = true; g.add(body);
     const st = rb(2.52, 0.4, 9.22, 0.1, mat(0xf2f0ea)); st.position.y = 1.2; g.add(st); const win = rb(2.54, 0.85, 8.0, 0.2, mat(0x1a2236, { roughness: 0.12, metalness: 0.5 })); win.position.y = 2.2; g.add(win);
@@ -93,7 +93,7 @@ function drawShot(i, t) {
       if (ph.hide) vis = false; if (ph.show) vis = true; }
     if (vis && pos) { ob.position.set(pos.x + off, pos.y + gAt(pos.x, pos.z), pos.z); ob.rotation.y = (it.rot || 0) * Math.PI / 180; ob.visible = true; }
   });
-  for (const o of (sh.chars || [])) { const c = cast[o.who]; if (c) { poseChar(c, o, t, k, lt); c.root.position.x += off; } }
+  for (const o of (sh.chars || [])) { const c = cast[o.who]; if (c) { poseChar(c, o, t, k, lt); c.root.position.x += off; if (c.helmet) { c.helmet.visible = o.helmet !== false; c.visor.rotation.x = -2.6 * smooth(0, 0.9, lt - (o.visorAt ?? 99)); } } }
   armyShow(sh, off, lt, set);
   // first person
   fp.visible = !!sh.fp;

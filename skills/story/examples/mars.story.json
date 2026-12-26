@@ -1,0 +1,2959 @@
+{
+ "title": "What if you woke up on Mars?",
+ "mood": "cold",
+ "clouds": 0.35,
+ "dof": 0.006,
+ "res": 1,
+ "out": "mars.mp4",
+ "cast": {
+  "you": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "top": 9411238,
+   "bottom": 4870752,
+   "style": "hoodie"
+  },
+  "suit": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "preset": "mars_astronaut"
+  },
+  "bare": {
+   "skin": 14262386,
+   "hair": 2759700,
+   "hairStyle": "short",
+   "scale": 0.92,
+   "preset": "mars_astronaut",
+   "hat": null
+  },
+  "girl": {
+   "preset": "mars_girl"
+  },
+  "p0": {
+   "skin": 9263674,
+   "hair": 1842204,
+   "hairStyle": "curly",
+   "top": 14274752,
+   "bottom": 4157304,
+   "scale": 0.92
+  },
+  "p1": {
+   "skin": 15780264,
+   "hair": 6961950,
+   "hairStyle": "long",
+   "top": 13132346,
+   "bottom": 3818066,
+   "scale": 0.88
+  },
+  "p2": {
+   "skin": 15251855,
+   "hair": 14540253,
+   "hairStyle": "white",
+   "top": 5933674,
+   "bottom": 4866104,
+   "scale": 0.9
+  },
+  "p3": {
+   "skin": 13208934,
+   "hair": 2759700,
+   "hairStyle": "bun",
+   "top": 14725194,
+   "bottom": 5913162,
+   "scale": 0.87
+  },
+  "p4": {
+   "skin": 6175270,
+   "hair": 1380364,
+   "hairStyle": "short",
+   "top": 4880552,
+   "bottom": 3095114,
+   "scale": 0.95
+  },
+  "p5": {
+   "skin": 15979192,
+   "hair": 13610602,
+   "hairStyle": "short",
+   "top": 12077642,
+   "bottom": 3817290,
+   "scale": 0.93
+  },
+  "p6": {
+   "skin": 14262374,
+   "hair": 2759956,
+   "hairStyle": "long",
+   "top": 8018592,
+   "bottom": 3817290,
+   "scale": 0.88
+  },
+  "p7": {
+   "skin": 9263674,
+   "hair": 1842204,
+   "hairStyle": "short",
+   "top": 15261904,
+   "bottom": 5925434,
+   "scale": 0.66
+  },
+  "p8": {
+   "skin": 15251855,
+   "hair": 6961950,
+   "hairStyle": "bun",
+   "top": 5808296,
+   "bottom": 6965818,
+   "scale": 0.64
+  }
+ },
+ "shots": [
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "1:00 PM",
+   "dur": 3.7,
+   "title": {
+    "text": "What if you woke up on Mars?",
+    "hl": "on Mars"
+   },
+   "text": "No roads. No trees. No people.",
+   "props": [
+    {
+     "type": "marsbase",
+     "at": [
+      -8,
+      -15
+     ],
+     "rot": 22
+    },
+    {
+     "type": "rover",
+     "at": [
+      5.6,
+      -8.5
+     ],
+     "rot": -28
+    },
+    {
+     "type": "marsflag",
+     "at": [
+      1.9,
+      -9.5
+     ],
+     "rot": 15
+    }
+   ],
+   "cam": {
+    "from": [
+     1.6,
+     1.5,
+     6.2
+    ],
+    "to": [
+     2.6,
+     4.6,
+     11.0
+    ],
+    "look": [
+     -0.6,
+     1.5,
+     -10
+    ],
+    "lookTo": [
+     -1.0,
+     2.0,
+     -16
+    ],
+    "fov": 56
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "worry"
+      },
+      {
+       "t": 1.0,
+       "pose": "look_around",
+       "face": "worry"
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.2,
+      0.6
+     ]
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch"
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "9:00 AM",
+   "dur": 3.2,
+   "text": "You wake up in a strange room.",
+   "cam": {
+    "from": [
+     1.7,
+     1.95,
+     2.9
+    ],
+    "to": [
+     1.4,
+     1.8,
+     2.3
+    ],
+    "look": [
+     -1.05,
+     0.95,
+     -2.2
+    ],
+    "lookTo": [
+     -1.05,
+     0.95,
+     -2.2
+    ],
+    "fov": 54
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_slump",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.4,
+       "pose": "sit_attentive",
+       "face": "worry",
+       "look": [
+        0.9,
+        1.5,
+        -0.6
+       ]
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -1.5,
+      -1.66
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch"
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "9:02 AM",
+   "dur": 2.9,
+   "text": "Dust covers everything.",
+   "cam": {
+    "from": [
+     1.55,
+     1.62,
+     1.35
+    ],
+    "to": [
+     1.7,
+     1.5,
+     1.0
+    ],
+    "look": [
+     2.85,
+     1.0,
+     -0.35
+    ],
+    "lookTo": [
+     2.85,
+     1.0,
+     -0.35
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "items": [
+    {
+     "type": "mug",
+     "pos": [
+      2.68,
+      0.885,
+      -0.42
+     ],
+     "rot": 40
+    }
+   ],
+   "chars": [],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch"
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "9:05 AM",
+   "dur": 3.3,
+   "text": "Outside, there is only red.",
+   "cam": {
+    "from": [
+     1.25,
+     1.75,
+     1.2
+    ],
+    "to": [
+     1.3,
+     1.7,
+     -1.1
+    ],
+    "look": [
+     0.85,
+     1.55,
+     -4.2
+    ],
+    "lookTo": [
+     1.1,
+     1.6,
+     -4.2
+    ],
+    "fov": 50
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        1.4,
+        1.5,
+        -9
+       ]
+      },
+      {
+       "t": 1.7,
+       "pose": "hand_on_heart",
+       "face": "worry",
+       "look": [
+        1.4,
+        1.5,
+        -9
+       ]
+      }
+     ],
+     "rot": 150,
+     "at": [
+      0.15,
+      -2.7
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch"
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "9:10 AM",
+   "dur": 3.2,
+   "text": "You call home. Nobody answers.",
+   "cam": {
+    "from": [
+     -0.6,
+     1.8,
+     1.9
+    ],
+    "to": [
+     -0.3,
+     1.75,
+     1.5
+    ],
+    "look": [
+     2.35,
+     1.3,
+     -1.0
+    ],
+    "lookTo": [
+     2.35,
+     1.3,
+     -1.0
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "you",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "talk",
+       "face": "worry",
+       "look": [
+        3.1,
+        1.5,
+        -0.9
+       ]
+      },
+      {
+       "t": 1.9,
+       "pose": "sad_head_down",
+       "face": "sad"
+      }
+     ],
+     "rot": 78,
+     "at": [
+      1.75,
+      -0.95
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "glitch",
+     "gain": -10
+    },
+    {
+     "t": 1.4,
+     "name": "glitch",
+     "gain": -12
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch",
+     "openAt": 0.9,
+     "over": 1.7
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "9:30 AM",
+   "dur": 3.2,
+   "text": "So you put on the suit.",
+   "stat": {
+    "label": "Air left",
+    "value": "20 hours",
+    "sub": ""
+   },
+   "cam": {
+    "from": [
+     0.8,
+     1.8,
+     -3.7
+    ],
+    "to": [
+     0.65,
+     1.75,
+     -3.0
+    ],
+    "look": [
+     0,
+     1.2,
+     4.2
+    ],
+    "lookTo": [
+     0,
+     1.2,
+     4.2
+    ],
+    "fov": 52
+   },
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "serious"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      -0.1,
+      1.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "whoosh",
+     "gain": -6
+    }
+   ],
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "10:30 AM",
+   "dur": 3.2,
+   "text": "The rover is buried in sand.",
+   "props": [
+    {
+     "type": "marsbase",
+     "at": [
+      -8,
+      -15
+     ],
+     "rot": 22
+    },
+    {
+     "type": "rover",
+     "at": [
+      5.6,
+      -8.5
+     ],
+     "rot": -28
+    },
+    {
+     "type": "marsflag",
+     "at": [
+      1.9,
+      -9.5
+     ],
+     "rot": 15
+    }
+   ],
+   "cam": {
+    "from": [
+     0.9,
+     1.7,
+     -2.4
+    ],
+    "to": [
+     -0.6,
+     2.3,
+     0.6
+    ],
+    "look": [
+     4.3,
+     0.95,
+     -8.4
+    ],
+    "lookTo": [
+     3.6,
+     1.0,
+     -8.4
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_slow",
+       "face": "worry",
+       "look": [
+        5.6,
+        1.0,
+        -8.5
+       ]
+      },
+      {
+       "t": 1.9,
+       "pose": "stand",
+       "face": "worry",
+       "look": [
+        5.6,
+        1.0,
+        -8.5
+       ]
+      }
+     ],
+     "rotEnd": 115,
+     "path": [
+      [
+       1.5,
+       -6.4
+      ],
+      [
+       2.9,
+       -7.2
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 1.8,
+     "ease": "smooth"
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "11:00 AM",
+   "dur": 3.1,
+   "text": "Then you see footprints.",
+   "props": [
+    {
+     "type": "marsbase",
+     "at": [
+      -8,
+      -15
+     ],
+     "rot": 22
+    },
+    {
+     "type": "rover",
+     "at": [
+      5.6,
+      -8.5
+     ],
+     "rot": -28
+    },
+    {
+     "type": "marsflag",
+     "at": [
+      1.9,
+      -9.5
+     ],
+     "rot": 15
+    },
+    {
+     "type": "footprints",
+     "path": [
+      [
+       -2.6,
+       -5.0
+      ],
+      [
+       -0.7,
+       -1.6
+      ],
+      [
+       0.15,
+       1.6
+      ],
+      [
+       0.5,
+       12
+      ]
+     ],
+     "kind": "bare",
+     "scale": 0.8,
+     "step": 0.34
+    }
+   ],
+   "cam": {
+    "from": [
+     0.75,
+     1.15,
+     3.7
+    ],
+    "to": [
+     0.55,
+     1.45,
+     3.4
+    ],
+    "look": [
+     0.1,
+     0.1,
+     1.3
+    ],
+    "lookTo": [
+     -0.6,
+     0.5,
+     -2.2
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        -0.6,
+        0.0,
+        -1.2
+       ]
+      }
+     ],
+     "rot": -60,
+     "at": [
+      0.6,
+      -1.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "chime",
+     "gain": -8
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "11:01 AM",
+   "dur": 3.1,
+   "text": "Small ones. With bare feet.",
+   "props": [
+    {
+     "type": "footprints",
+     "path": [
+      [
+       0.1,
+       -1.6
+      ],
+      [
+       0.1,
+       2.4
+      ]
+     ],
+     "kind": "bare",
+     "scale": 0.8,
+     "step": 0.34
+    },
+    {
+     "type": "footprints",
+     "path": [
+      [
+       0.62,
+       0.9
+      ],
+      [
+       0.62,
+       1.6
+      ]
+     ],
+     "kind": "boot",
+     "scale": 1.35,
+     "step": 0.5
+    }
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.05,
+     1.75
+    ],
+    "to": [
+     0.32,
+     0.72,
+     1.35
+    ],
+    "look": [
+     0.28,
+     0,
+     0.62
+    ],
+    "lookTo": [
+     0.28,
+     0,
+     0.62
+    ],
+    "fov": 46
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "squat_inspect",
+       "face": "surprise"
+      }
+     ],
+     "rot": -10,
+     "at": [
+      0.62,
+      -0.5
+     ]
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "11:02 AM",
+   "dur": 3.2,
+   "text": "Nobody can walk barefoot on Mars.",
+   "props": [
+    {
+     "type": "marsbase",
+     "at": [
+      -8,
+      -15
+     ],
+     "rot": 22
+    },
+    {
+     "type": "rover",
+     "at": [
+      5.6,
+      -8.5
+     ],
+     "rot": -28
+    },
+    {
+     "type": "marsflag",
+     "at": [
+      1.9,
+      -9.5
+     ],
+     "rot": 15
+    }
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     1.35,
+     2.7
+    ],
+    "to": [
+     0.4,
+     1.4,
+     2.1
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "lookTo": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 42
+   },
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sad_head_down",
+       "face": "surprise"
+      },
+      {
+       "t": 1.3,
+       "pose": "look_around",
+       "face": "worry"
+      }
+     ],
+     "rot": 8,
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "heartbeat",
+     "gain": -6
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "4:30 PM",
+   "dur": 3.5,
+   "text": "You follow them for hours.",
+   "stat": {
+    "label": "Air left",
+    "value": "13 hours",
+    "sub": ""
+   },
+   "shadowR": 70,
+   "props": [
+    {
+     "type": "footprints",
+     "path": [
+      [
+       0.4,
+       24
+      ],
+      [
+       1.2,
+       8
+      ],
+      [
+       -0.8,
+       -8
+      ],
+      [
+       0.9,
+       -26
+      ],
+      [
+       -1.2,
+       -50
+      ],
+      [
+       2,
+       -90
+      ],
+      [
+       -3,
+       -140
+      ]
+     ],
+     "kind": "bare",
+     "scale": 1.05,
+     "step": 0.42
+    }
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.7,
+     12.5
+    ],
+    "to": [
+     2.2,
+     6.4,
+     14.5
+    ],
+    "look": [
+     0,
+     1.0,
+     0
+    ],
+    "lookTo": [
+     -0.4,
+     0.2,
+     -5
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk",
+       "face": "serious"
+      }
+     ],
+     "path": [
+      [
+       -0.2,
+       7.5
+      ],
+      [
+       -1.6,
+       -1.0
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.7,
+     "ease": "smooth"
+    }
+   ],
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "6:36 PM",
+   "dur": 3.4,
+   "text": "On Mars, the sunset is blue.",
+   "stat": {
+    "label": "Air left",
+    "value": "10 hours",
+    "sub": ""
+   },
+   "shadowR": 60,
+   "cam": {
+    "from": [
+     1.9,
+     1.25,
+     2.9
+    ],
+    "to": [
+     2.5,
+     1.45,
+     3.5
+    ],
+    "look": [
+     -6,
+     2.0,
+     -4.6
+    ],
+    "lookTo": [
+     -6,
+     2.0,
+     -4.6
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "t": 1.6,
+       "pose": "awe",
+       "face": "smile"
+      }
+     ],
+     "rot": -133,
+     "at": [
+      -0.9,
+      -0.55
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "sparkle",
+     "gain": -10
+    }
+   ],
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "10:30 PM",
+   "dur": 3.3,
+   "text": "One of these stars is home.",
+   "props": [
+    {
+     "type": "boulder",
+     "at": [
+      0,
+      0
+     ],
+     "w": 0.8,
+     "h": 0.62,
+     "d": 0.7
+    },
+    {
+     "type": "earthstar",
+     "at": [
+      62,
+      -300,
+      118
+     ],
+     "size": 20
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      1.5,
+      1.8,
+      1.4
+     ],
+     "k": 3,
+     "color": 10469631
+    }
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     1.0,
+     5.3
+    ],
+    "to": [
+     0.6,
+     0.85,
+     5.7
+    ],
+    "look": [
+     0.55,
+     1.9,
+     0
+    ],
+    "lookTo": [
+     0.7,
+     2.2,
+     0
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "kneel_look_up",
+       "face": "sad",
+       "look": [
+        40,
+        50,
+        -100
+       ]
+      }
+     ],
+     "rot": 165,
+     "at": [
+      -0.2,
+      1.4
+     ]
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "11:50 PM",
+   "dur": 3.2,
+   "text": "Then a storm comes.",
+   "stat": {
+    "label": "Air left",
+    "value": "5 hours",
+    "sub": ""
+   },
+   "gloom": [
+    0.6,
+    0.85
+   ],
+   "props": [
+    {
+     "type": "duststorm",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      0.4,
+      2.4,
+      1.6
+     ],
+     "k": 9,
+     "color": 16758928
+    }
+   ],
+   "cam": {
+    "from": [
+     1.0,
+     1.45,
+     4.2
+    ],
+    "to": [
+     0.8,
+     1.4,
+     3.3
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "lookTo": [
+     0.25,
+     1.15,
+     0.2
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "walk_tired",
+       "face": "worry"
+      }
+     ],
+     "path": [
+      [
+       -0.9,
+       -1.0
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "moveFrom": 0,
+     "moveDur": 3.2,
+     "ease": "smooth"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "name": "riser",
+     "gain": -6
+    },
+    {
+     "t": 1.4,
+     "name": "whoosh",
+     "gain": -4
+    }
+   ],
+   "shadowR": 40,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "5:20 AM",
+   "dur": 3.2,
+   "text": "Your air is almost gone.",
+   "stat": {
+    "label": "Air left",
+    "value": "1 minute",
+    "sub": ""
+   },
+   "cam": {
+    "from": [
+     2.0,
+     1.3,
+     5.2
+    ],
+    "to": [
+     1.6,
+     1.15,
+     4.4
+    ],
+    "look": [
+     0,
+     0.95,
+     0
+    ],
+    "lookTo": [
+     0,
+     0.95,
+     0
+    ],
+    "fov": 48
+   },
+   "props": [
+    {
+     "type": "glowlight",
+     "at": [
+      1.2,
+      1.8,
+      1.5
+     ],
+     "k": 4,
+     "color": 12571903
+    }
+   ],
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "exhausted",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.2,
+       "pose": "kneel_plead",
+       "face": "sad"
+      }
+     ],
+     "rot": 25,
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "heartbeat",
+     "gain": -3
+    },
+    {
+     "t": 1.3,
+     "name": "heartbeat",
+     "gain": -3
+    },
+    {
+     "t": 2.2,
+     "name": "heartbeat",
+     "gain": -3
+    }
+   ],
+   "shadowR": 40,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "5:40 AM",
+   "dur": 3.2,
+   "text": "But something is growing here.",
+   "props": [
+    {
+     "type": "sprout",
+     "at": [
+      0.35,
+      1.15
+     ],
+     "n": 7
+    },
+    {
+     "type": "glowlight",
+     "at": [
+      0.9,
+      1.8,
+      0.9
+     ],
+     "k": 3,
+     "color": 16770760
+    }
+   ],
+   "cam": {
+    "from": [
+     0.95,
+     0.62,
+     2.9
+    ],
+    "to": [
+     0.8,
+     0.45,
+     2.45
+    ],
+    "look": [
+     0.28,
+     0.36,
+     1.0
+    ],
+    "lookTo": [
+     0.28,
+     0.36,
+     1.0
+    ],
+    "fov": 44
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "suit",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "kneel_plead",
+       "face": "surprise",
+       "look": [
+        0.35,
+        0.1,
+        1.15
+       ]
+      }
+     ],
+     "rot": 15,
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "sparkle",
+     "gain": -6
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "6:00 AM",
+   "dur": 3.1,
+   "text": "You open your helmet.",
+   "stat": {
+    "label": "Air left",
+    "value": "0",
+    "sub": ""
+   },
+   "cam": {
+    "from": [
+     0.7,
+     1.5,
+     2.9
+    ],
+    "to": [
+     0.5,
+     1.5,
+     2.4
+    ],
+    "look": [
+     0,
+     1.42,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.42,
+     0
+    ],
+    "fov": 42
+   },
+   "chars": [
+    {
+     "who": "suit",
+     "at": [
+      0,
+      0
+     ],
+     "rot": 10,
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "sad"
+      },
+      {
+       "t": 0.7,
+       "pose": "stand",
+       "face": "sleepy"
+      }
+     ],
+     "visorAt": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "buzz",
+     "gain": -8
+    },
+    {
+     "t": 1.8,
+     "name": "heartbeat",
+     "gain": -2
+    },
+    {
+     "t": 1.5,
+     "name": "whoosh",
+     "gain": -4
+    }
+   ],
+   "shadowR": 40,
+   "hud": true,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "mars",
+   "time": "6:30 AM",
+   "dur": 3.4,
+   "text": "And you can breathe.",
+   "cam": {
+    "from": [
+     0.5,
+     1.5,
+     2.1
+    ],
+    "to": [
+     0.9,
+     1.6,
+     4.7
+    ],
+    "look": [
+     0,
+     1.35,
+     0
+    ],
+    "lookTo": [
+     0.2,
+     1.0,
+     0
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 1.1,
+       "pose": "proud_chest",
+       "face": "happy"
+      }
+     ],
+     "rot": 10,
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "items": [
+    {
+     "type": "mars_helmet",
+     "pos": [
+      0.85,
+      0,
+      0.35
+     ],
+     "rot": 30
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "chime",
+     "gain": -4
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "8:30 AM",
+   "dur": 4.2,
+   "text": "Behind the hill, Mars is green.",
+   "shadowR": 170,
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    }
+   ],
+   "cam": {
+    "from": [
+     0.6,
+     1.7,
+     5.0
+    ],
+    "to": [
+     2.0,
+     15,
+     9
+    ],
+    "look": [
+     -3,
+     0,
+     -30
+    ],
+    "lookTo": [
+     -14,
+     -22,
+     -120
+    ],
+    "fov": 58
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 1.2,
+       "pose": "awe",
+       "face": "surprise"
+      }
+     ],
+     "rot": 184,
+     "at": [
+      0,
+      0.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "riser",
+     "gain": -12
+    },
+    {
+     "t": 1.4,
+     "name": "chime",
+     "gain": -2
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "9:00 AM",
+   "dur": 3.3,
+   "text": "The footprints were hers.",
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    }
+   ],
+   "cam": {
+    "from": [
+     0.9,
+     1.0,
+     3.2
+    ],
+    "to": [
+     0.6,
+     0.95,
+     2.6
+    ],
+    "look": [
+     0,
+     0.72,
+     0
+    ],
+    "lookTo": [
+     0,
+     0.72,
+     0
+    ],
+    "fov": 46
+   },
+   "chars": [
+    {
+     "who": "girl",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 1.2,
+       "pose": "wave_small",
+       "face": "happy"
+      }
+     ],
+     "rot": 14,
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "sparkle",
+     "gain": -8
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "habitat",
+   "props": [
+    {
+     "type": "hatch"
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -1.8,
+      1.5
+     ],
+     "lines": [
+      [
+       "OXYGEN",
+       "#ffb36a",
+       80
+      ],
+      [
+       "20 h",
+       "#ffffff",
+       150
+      ]
+     ]
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      -0.9,
+      1.55
+     ],
+     "lines": [
+      [
+       "SIGNAL",
+       "#ffb36a",
+       90
+      ],
+      [
+       "NONE",
+       "#ff5a3a",
+       170
+      ]
+     ],
+     "blink": true
+    },
+    {
+     "type": "screen",
+     "at": [
+      3.07,
+      0.0,
+      1.5
+     ],
+     "lines": [
+      [
+       "CREW",
+       "#ffb36a",
+       90
+      ],
+      [
+       "1",
+       "#ffffff",
+       170
+      ]
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      2.82,
+      -0.9,
+      0.888
+     ],
+     "w": 0.7,
+     "d": 2.66
+    },
+    {
+     "type": "deadplant",
+     "at": [
+      2.72,
+      0.12,
+      0.885
+     ]
+    },
+    {
+     "type": "dustcover",
+     "at": [
+      -0.2,
+      1.2,
+      0.02
+     ],
+     "w": 5.8,
+     "d": 5.2
+    }
+   ],
+   "time": "3:00 PM",
+   "dur": 3.6,
+   "text": "She came every day to see if you were awake.",
+   "cam": {
+    "from": [
+     0.1,
+     2.15,
+     3.5
+    ],
+    "to": [
+     0.0,
+     2.05,
+     2.8
+    ],
+    "look": [
+     -0.3,
+     1.05,
+     -4.0
+    ],
+    "lookTo": [
+     -0.3,
+     1.05,
+     -4.0
+    ],
+    "fov": 66
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "you",
+     "at": [
+      -1.98,
+      -2.32
+     ],
+     "rot": 0,
+     "pose": "lie",
+     "face": "sleepy"
+    },
+    {
+     "who": "girl",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "smile"
+      },
+      {
+       "t": 1.9,
+       "pose": "stand",
+       "face": "sad"
+      }
+     ],
+     "rot": 0,
+     "at": [
+      1.3,
+      -4.75
+     ]
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "11:00 AM",
+   "dur": 3.3,
+   "text": "In her town, they know you.",
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    },
+    {
+     "type": "statue",
+     "at": [
+      0,
+      -3.2
+     ],
+     "rot": 0,
+     "lines": [
+      [
+       "THE FIRST ONE HERE",
+       84
+      ],
+      [
+       "Asleep for 300 years",
+       74
+      ],
+      [
+       "Let them rest",
+       60
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     1.2,
+     4.2
+    ],
+    "to": [
+     0.2,
+     1.1,
+     4.8
+    ],
+    "look": [
+     0,
+     1.95,
+     -3.0
+    ],
+    "lookTo": [
+     0,
+     1.95,
+     -3.0
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise",
+       "look": [
+        0,
+        3.2,
+        -3.0
+       ]
+      }
+     ],
+     "rot": 155,
+     "at": [
+      -1.35,
+      -0.6
+     ]
+    },
+    {
+     "who": "girl",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "point_up",
+       "face": "happy"
+      }
+     ],
+     "rot": 205,
+     "at": [
+      1.35,
+      -0.9
+     ]
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "11:01 AM",
+   "dur": 3.4,
+   "text": "You slept for 300 years.",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      -3.2
+     ],
+     "rot": 0,
+     "lines": [
+      [
+       "THE FIRST ONE HERE",
+       84
+      ],
+      [
+       "Asleep for 300 years",
+       74
+      ],
+      [
+       "Let them rest",
+       60
+      ]
+     ]
+    }
+   ],
+   "cam": {
+    "from": [
+     0.3,
+     1.0,
+     1.15
+    ],
+    "to": [
+     0.1,
+     0.85,
+     0.75
+    ],
+    "look": [
+     0,
+     0.72,
+     -2.44
+    ],
+    "lookTo": [
+     0,
+     0.72,
+     -2.44
+    ],
+    "fov": 42
+   },
+   "noViewCheck": true,
+   "chars": [],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "boom",
+     "gain": -8
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "11:10 AM",
+   "dur": 3.4,
+   "text": "They all waited for you to wake up.",
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    }
+   ],
+   "cam": {
+    "from": [
+     0.3,
+     1.8,
+     5.6
+    ],
+    "to": [
+     0.1,
+     1.9,
+     6.4
+    ],
+    "look": [
+     0,
+     1.05,
+     -1.6
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -1.6
+    ],
+    "fov": 54
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "stand",
+       "face": "surprise"
+      },
+      {
+       "t": 1.4,
+       "pose": "hand_on_heart",
+       "face": "happy"
+      }
+     ],
+     "rot": 172,
+     "at": [
+      -0.75,
+      1.9
+     ]
+    },
+    {
+     "who": "p0",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "clap",
+       "face": "happy"
+      }
+     ],
+     "rot": 22,
+     "at": [
+      -2.5,
+      -1.7
+     ]
+    },
+    {
+     "who": "p1",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_big",
+       "face": "happy"
+      }
+     ],
+     "rot": 14,
+     "at": [
+      -1.5,
+      -2.5
+     ]
+    },
+    {
+     "who": "p2",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "cheer",
+       "face": "happy"
+      }
+     ],
+     "rot": 4,
+     "at": [
+      -0.4,
+      -1.9
+     ]
+    },
+    {
+     "who": "p3",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "clap",
+       "face": "happy"
+      }
+     ],
+     "rot": -6,
+     "at": [
+      0.7,
+      -2.6
+     ]
+    },
+    {
+     "who": "p4",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_big",
+       "face": "happy"
+      }
+     ],
+     "rot": -15,
+     "at": [
+      1.7,
+      -1.8
+     ]
+    },
+    {
+     "who": "p5",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "clap",
+       "face": "happy"
+      }
+     ],
+     "rot": -23,
+     "at": [
+      2.6,
+      -2.6
+     ]
+    },
+    {
+     "who": "p6",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "cheer",
+       "face": "happy"
+      }
+     ],
+     "rot": 29,
+     "at": [
+      -3.2,
+      -3.1
+     ]
+    },
+    {
+     "who": "p7",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "wave_small",
+       "face": "happy"
+      }
+     ],
+     "rot": 8,
+     "at": [
+      -0.85,
+      -0.75
+     ]
+    },
+    {
+     "who": "p8",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "clap",
+       "face": "happy"
+      }
+     ],
+     "rot": -10,
+     "at": [
+      1.15,
+      -0.8
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "sparkle",
+     "gain": -6
+    }
+   ],
+   "shadowR": 40,
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "6:50 PM",
+   "dur": 3.6,
+   "text": "Would you have opened the helmet?",
+   "shadowR": 60,
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    },
+    {
+     "type": "bench",
+     "at": [
+      0,
+      0
+     ],
+     "rot": 180,
+     "len": 2.4
+    },
+    {
+     "type": "earthstar",
+     "at": [
+      60,
+      -520,
+      190
+     ],
+     "size": 30
+    }
+   ],
+   "cam": {
+    "from": [
+     0.3,
+     1.5,
+     4.0
+    ],
+    "to": [
+     0.4,
+     1.75,
+     4.9
+    ],
+    "look": [
+     -1.0,
+     1.5,
+     -4
+    ],
+    "lookTo": [
+     -1.0,
+     1.5,
+     -4
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile"
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "look": [
+        -60,
+        22,
+        -80
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.55,
+      0
+     ]
+    },
+    {
+     "who": "girl",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "look": [
+        -60,
+        22,
+        -80
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.5,
+      -0.1
+     ]
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  },
+  {
+   "set": "land",
+   "variant": "marsgreen",
+   "time": "7:00 PM",
+   "dur": 3.3,
+   "shadowR": 170,
+   "props": [
+    {
+     "type": "colony",
+     "at": [
+      -40,
+      -230
+     ],
+     "r": 100,
+     "n": 120
+    },
+    {
+     "type": "bench",
+     "at": [
+      0,
+      0
+     ],
+     "rot": 180,
+     "len": 2.4
+    },
+    {
+     "type": "earthstar",
+     "at": [
+      60,
+      -520,
+      190
+     ],
+     "size": 30
+    }
+   ],
+   "cam": {
+    "from": [
+     0.4,
+     1.75,
+     4.9
+    ],
+    "to": [
+     1.0,
+     5.2,
+     11
+    ],
+    "look": [
+     -1.0,
+     1.5,
+     -4
+    ],
+    "lookTo": [
+     -2.9,
+     2.4,
+     -14
+    ],
+    "fov": 52
+   },
+   "noViewCheck": true,
+   "chars": [
+    {
+     "who": "bare",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "smile"
+      },
+      {
+       "t": 1.8,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "look": [
+        -60,
+        22,
+        -80
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      -0.55,
+      0
+     ]
+    },
+    {
+     "who": "girl",
+     "seq": [
+      {
+       "t": 0,
+       "pose": "sit_relaxed",
+       "face": "happy",
+       "look": [
+        -60,
+        22,
+        -80
+       ]
+      }
+     ],
+     "rot": 180,
+     "at": [
+      0.5,
+      -0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "chime",
+     "gain": -10
+    }
+   ],
+   "hud": false,
+   "hudTop": true
+  }
+ ]
+}

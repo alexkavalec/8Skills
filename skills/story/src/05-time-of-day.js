@@ -1,5 +1,5 @@
 // ------------------------------------------------------------ time of day
-const TOD = [ // hour, skyTop, skyHorizon, sun, sunInt, hemiSky, hemiGround, hemiInt, fog, night
+const TOD_EARTH = [ // hour, skyTop, skyHorizon, sun, sunInt, hemiSky, hemiGround, hemiInt, fog, night
   [0, 0x060a1c, 0x151c3c, 0x8fa6ff, 0.5, 0x3a4a8a, 0x141420, 0.6, 0x10152e, 1],
   [5, 0x1b2552, 0x6a5a7a, 0xffb48a, 0.6, 0x6a6aa0, 0x2a2030, 0.75, 0x4a4468, 0.7],
   [7, 0x6f9fe0, 0xf5cfa8, 0xffd2a0, 2.2, 0xbcd4ff, 0x8a7a68, 1.5, 0xdcc9b4, 0.1],
@@ -15,8 +15,9 @@ function parseHour(s) {
   let h = +m[1] + (m[2] ? +m[2] / 60 : 0); const ap = (m[3] || '').toLowerCase();
   if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h >= 12) h -= 12; return h % 24;
 }
+const MARS_TOD = {}, skyKind = () => (curLand ? curLand.B.sky : curSetName === 'habitat' ? 'mars' : null);   // other worlds bring their own table of skies
 function todAt(h) {
-  let a = TOD[0], b = TOD[1];
+  const TOD = MARS_TOD[skyKind()] || TOD_EARTH; let a = TOD[0], b = TOD[1];
   for (let i = 0; i < TOD.length - 1; i++) if (h >= TOD[i][0] && h <= TOD[i + 1][0]) { a = TOD[i]; b = TOD[i + 1]; break; }
   const k = (h - a[0]) / (b[0] - a[0] || 1), L = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k);
   return { top: L(a[1], b[1]), hor: L(a[2], b[2]), sun: L(a[3], b[3]), sunInt: lerp(a[4], b[4], k), hemiS: L(a[5], b[5]), hemiG: L(a[6], b[6]),
@@ -75,7 +76,7 @@ const INDOOR = new Set(['mansion', 'cabin', 'market', 'hallway']);
 // the darkness under an ash cloud, mixed in by a shot's gloom: [from, to]
 const GLOOM = { top: new THREE.Color(0x0e0a0a), hor: new THREE.Color(0x4a261c), sun: new THREE.Color(0xff9a6a), hemiS: new THREE.Color(0x8a7068), hemiG: new THREE.Color(0x40302a), fog: new THREE.Color(0x2e201c) };
 function applyTod(h, focus) {
-  const T = todAt(h); if (curGloom > 0) { const k = Math.min(1, curGloom * 1.12), A = GLOOM; for (const n of ['top', 'hor', 'sun', 'hemiS', 'hemiG', 'fog']) T[n].lerp(A[n], k); T.sunInt = lerp(T.sunInt, 0.5, k); T.hemiInt = lerp(T.hemiInt, 0.85, k); T.night = lerp(T.night, 0.92, k); } sky.material.uniforms.cover.value = lerp(SPEC.clouds ?? 0.55, -0.5, curGloom);
+  const T = todAt(h); if (curGloom > 0) { const k = Math.min(1, curGloom * 1.12), A = GLOOM; for (const n of ['top', 'hor', 'sun', 'hemiS', 'hemiG', 'fog']) T[n].lerp(A[n], k); T.sunInt = lerp(T.sunInt, 0.5, k); T.hemiInt = lerp(T.hemiInt, 0.85, k); T.night = lerp(T.night, 0.92, k); } sky.material.uniforms.cover.value = lerp(skyKind() === 'mars' ? -1.2 : SPEC.clouds ?? 0.55, -0.5, curGloom);
   night.v = T.night; FXU.night.value = T.night;
   sky.material.uniforms.top.value.copy(T.top); sky.material.uniforms.hor.value.copy(T.hor);
   scene.fog.color.copy(T.fog); scene.fog.near = lerp(50, 30, T.night); scene.fog.far = lerp(170, 120, T.night);
@@ -83,7 +84,7 @@ function applyTod(h, focus) {
   const dayT = clamp((h - 6) / 13, 0, 1), el = Math.sin(dayT * Math.PI);
   const moon = T.night > .6;
   const ang = (moon ? ((h + 12) % 24 - 6) / 13 : (h - 6) / 13) * Math.PI;
-  const dir = new THREE.Vector3(Math.cos(ang) * 0.9, Math.max(0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || curSetName === 'flat' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || ['deck', 'nest', 'pompeii', 'campania', 'roof'].includes(curSetName) ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
+  const dir = new THREE.Vector3(Math.cos(ang) * (curLand?.B.sunX ?? 0.9), Math.max(skyKind() ? 0.13 : 0.28, Math.sin(clamp(ang, 0, Math.PI))), curSetName === 'room' || curSetName === 'flat' || INDOOR.has(curSetName) ? 1.0 : curSetName === 'estate' || ['deck', 'nest', 'pompeii', 'campania', 'roof'].includes(curSetName) ? 0.75 : (SPEC.sunBack ?? -0.85)).normalize();
   sun.color.copy(T.sun); sun.intensity = T.sunInt * (SPEC.light || 1); sunDirW.copy(dir);
   updateEnv(T, dir); scene.environmentIntensity = (SPEC.gi ?? 1) * 0.62 * (1 - T.night * 0.35);
   bounce.color.copy(T.hemiG).lerp(T.sun, 0.35); bounce.intensity = (SPEC.gi ?? 1) * 0.3 * T.sunInt * (1 - T.night); bounce.target.position.copy(focus); bounce.position.copy(focus).add(new THREE.Vector3(0.2, -10, 0.4));

@@ -218,6 +218,7 @@ D('misc', 'ice_block', [['b', 0xcfe8f6, [0.26, 0.2, 0.24], [0, 0.1, 0], { m: 'gl
 D('food', 'roman_loaf', [['c', 0xb8752e, [0.15, 0.17, 0.09], [0, 0.045, 0], { m: 'food' }], ['e', 0xd8a050, [0.13, 0.05, 0.13], [0, 0.09, 0], { m: 'food' }], ['b', 0x8a5220, [0.25, 0.012, 0.014], [0, 0.135, 0]], ['b', 0x8a5220, [0.014, 0.012, 0.25], [0, 0.135, 0]]]);
 D('drink', 'clay_cup', [['c', 0xb8683c, [0.07, 0.05, 0.12], [0, 0.06, 0]], ['c', 0x8a4a28, [0.055, 0.055, 0.01], [0, 0.118, 0]]]);
 D('misc', 'pumice_stone', [['o', 0xa8a09a, [0.085], [0, 0.07, 0], { m: 'matte' }], ['o', 0x8a827c, [0.06], [0.055, 0.08, 0.02], { m: 'matte' }], ['o', 0xb8b0a8, [0.055], [-0.05, 0.06, 0.03], { m: 'matte' }], ['o', 0x6a625c, [0.014], [0.01, 0.1, 0.075]], ['o', 0x6a625c, [0.012], [-0.04, 0.075, 0.08]]]);
+D('tech', 'mars_helmet', [['o', WHITE, [0.4], [0, 0.42, -0.03], { m: 'gloss' }], ['e', 0x2a2420, [0.34, 0.27, 0.3], [0, 0.44, 0.1], { m: 'glass' }], ['c', 0x3a3530, [0.3, 0.3, 0.02], [0, 0.012, 0]], ['t', ORANGE, [0.32, 0.045], [0, 0.05, 0], { r: [1.5708, 0, 0] }], ['c', ORANGE, [0.08, 0.08, 0.84], [0, 0.42, -0.06], { r: [0, 0, 1.5708] }]], { stand: true });
 
 // ---- item builder: turns an ITEMS entry into a THREE.Group; materials by kind
 function itemMat(col, kind) {
@@ -269,6 +270,8 @@ P('police', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x2a3a6a, botto
 P('detective', { skin: SK.a, hair: HR.dbr, hairStyle: 'short', top: 0x8a7a5a, bottom: 0x4a4a4a, hat: 'bowler', hatColor: 0x6a5a3a, body: 'tie', bodyColor: 0x6a2a2a, hold: 'magnifier' });
 P('spy', { skin: SK.b, hair: HR.blk, hairStyle: 'short', top: 0x15171d, bottom: 0x15171d, faceGear: 'sunglasses', body: 'tie', bodyColor: 0x15171d, hold: 'briefcase' });
 P('pilot', { skin: SK.c, hair: HR.dbr, hairStyle: 'short', top: 0x2a3a5a, bottom: 0x2a3a5a, hat: 'pilot', hatColor: 0x1c2a44, faceGear: 'sunglasses', body: 'tie', bodyColor: 0x15171d });
+P('mars_astronaut', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xece6dc, bottom: 0xe2dbd0, shoes: 0x8a8078, hat: 'marshelmet', accent: 0xd8622a, body: 'lifesupport', bodyColor: 0xd6cec2 });
+P('mars_girl', { skin: SK.c, hair: HR.dbr, hairStyle: 'long', top: 0xe8a23a, bottom: 0x3f7f78, shoes: SK.c, scale: 0.66 });
 P('astronaut', { skin: SK.d, hair: HR.blk, hairStyle: 'short', top: 0xf2f0ea, bottom: 0xf2f0ea, hat: 'astronaut', body: 'backpack', bodyColor: 0xdddddd, shoes: 0xdddddd });
 P('sailor', { skin: SK.c, hair: HR.brn, hairStyle: 'short', top: 0xf2f0ea, bottom: 0x2a3a7a, hat: 'sailor', body: 'stripes' });
 P('captain', { skin: SK.d, hair: HR.gry, hairStyle: 'short', top: 0x2a3a6a, bottom: 0x2a3a6a, hat: 'pilot', hatColor: 0xf2f0ea, faceGear: 'beard', faceColor: 0xdadada, body: 'medal', hold: 'telescope' });
@@ -437,6 +440,10 @@ function addAccessories(c, d, fill, skin) {
     else if (H === 'beret') { const b = cyl(0.34, 0.3, 0.1, 20, C(hc)); b.position.set(0.04, 0.59, 0); b.rotation.z = 0.12; b.castShadow = true; head.add(b); hb(head, 0.04, 0.06, 0.04, 0.01, hc, 0.06, 0.66, 0); }
     else if (H === 'turban') { hb(head, 0.66, 0.3, 0.62, 0.14, 0xf0e0c0, 0, 0.58, 0); const j = ball(0.04, C(0xd83a3a)); j.position.set(0, 0.6, 0.32); head.add(j); }
     else if (H === 'astronaut') { const gl = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 16), new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.2 })); gl.position.set(0, 0.27, 0); gl.userData.noAO = true; head.add(gl); const rg = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.05, 8, 24), C(0xf2f0ea)); rg.rotation.x = Math.PI / 2; rg.position.set(0, -0.05, 0); head.add(rg); }
+    else if (H === 'marshelmet') { const hg = new THREE.Group(); hg.position.set(0, 0.3, 0.02); head.add(hg); c.helmet = hg; const O = C(ac), wm = new THREE.MeshStandardMaterial({ color: 0xded8ce, roughness: 0.55, side: THREE.DoubleSide }), S = (r, m, a0, a) => { const q = new THREE.Mesh(new THREE.SphereGeometry(r, 36, 22, a0, a), m); q.scale.y = 0.9; return q; };
+      const sh = S(0.6, wm, Math.PI, Math.PI); sh.castShadow = true; hg.add(sh); const rim = (r, m) => { const q = new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 8, 48), m); q.scale.y = 0.9; return q; }; hg.add(rim(0.6, O));
+      const vs = new THREE.Group(); hg.add(vs); c.visor = vs; const gl = S(0.575, new THREE.MeshStandardMaterial({ color: 0xffe6cc, transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0.5, depthWrite: false, side: THREE.DoubleSide }), 0, Math.PI); gl.userData.noAO = true; vs.add(gl); vs.add(rim(0.578, wm));
+      const rg = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.05, 10, 32), O); rg.rotation.x = Math.PI / 2; rg.position.set(0, -0.42, -0.02); hg.add(rg); for (const s of [-1, 1]) { const e = cyl(0.1, 0.1, 0.07, 18, O); e.rotation.z = Math.PI / 2; e.position.set(s * 0.61, 0, 0); hg.add(e); } }
     else if (H === 'police') { hb(head, 0.62, 0.22, 0.58, 0.06, 0x1c2a44, 0, 0.62, 0); hb(head, 0.5, 0.04, 0.34, 0.02, 0x10141c, 0, 0.55, 0.38); const b = ball(0.035, C(0xe2b33c)); b.position.set(0, 0.62, 0.3); head.add(b); }
     else if (H === 'pilot') { hb(head, 0.6, 0.18, 0.56, 0.08, hc, 0, 0.58, 0); hb(head, 0.64, 0.1, 0.1, 0.03, 0x8a929c, 0, 0.49, 0.28); }
     else if (H === 'sailor') { hb(head, 0.6, 0.18, 0.56, 0.1, 0xf2f0ea, 0, 0.58, 0); hb(head, 0.64, 0.06, 0.6, 0.02, 0x2a3a7a, 0, 0.5, 0); }
@@ -474,6 +481,7 @@ function addAccessories(c, d, fill, skin) {
     const tb = (w, h, dd, r, col, x, y, z, m) => put(torso, rb(w, h, dd, r, m || C(col)), x, y, z);
     if (B === 'cape') { tb(0.66, 1.0, 0.05, 0.03, bc, 0, 0.2, -0.22); tb(0.7, 0.12, 0.36, 0.05, bc, 0, 0.68, 0); }
     else if (B === 'backpack') { tb(0.44, 0.52, 0.22, 0.07, bc, 0, 0.36, -0.26); tb(0.3, 0.2, 0.06, 0.03, 0x20242c, 0, 0.2, -0.38); for (const s of [-1, 1]) tb(0.06, 0.5, 0.05, 0.02, 0x20242c, s * 0.18, 0.4, 0.18); }
+    else if (B === 'lifesupport') { tb(0.5, 0.6, 0.24, 0.07, bc, 0, 0.36, -0.28); tb(0.36, 0.1, 0.06, 0.03, ac, 0, 0.52, -0.4); tb(0.3, 0.2, 0.07, 0.03, 0xcfc8be, 0, 0.38, 0.18); tb(0.07, 0.05, 0.03, 0.01, 0x6ad0ff, -0.08, 0.41, 0.215, new THREE.MeshBasicMaterial({ color: 0x6ad0ff, toneMapped: false })); tb(0.07, 0.05, 0.03, 0.01, 0xff7a3a, 0.08, 0.41, 0.215, new THREE.MeshBasicMaterial({ color: 0xff7a3a, toneMapped: false })); tb(0.61, 0.06, 0.36, 0.02, ac, 0, 0.12, 0); }
     else if (B === 'apron') { tb(0.52, 0.5, 0.04, 0.02, 0xf2f0ea, 0, 0.26, 0.19); tb(0.3, 0.12, 0.05, 0.02, 0xe8e2d0, 0, 0.2, 0.22); for (const s of [-1, 1]) tb(0.05, 0.3, 0.04, 0.01, 0xf2f0ea, s * 0.18, 0.55, 0.18); }
     else if (B === 'tie') { tb(0.07, 0.34, 0.03, 0.01, bc, 0, 0.5, 0.18); tb(0.1, 0.08, 0.04, 0.02, bc, 0, 0.66, 0.18); }
     else if (B === 'bowtie') { tb(0.2, 0.08, 0.04, 0.02, bc, 0, 0.66, 0.18); }
