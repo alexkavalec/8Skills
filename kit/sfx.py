@@ -255,10 +255,33 @@ def camera():
     return norm(out, .35)
 
 
-EFFECTS = {'whoosh': whoosh, 'swipe': swipe, 'pop': pop, 'tick': tick, 'click': click, 'impact': impact, 'boom': boom,
+def rain(d=6.0):
+    """steady rain: soft hiss with many small drops"""
+    n = int(d * SR)
+    x = t_axis(d)
+    y = .5 * lowpass_sweep(RNG.standard_normal(n), 5200, 5200) + .35 * lowpass_sweep(RNG.standard_normal(n), 900, 900)
+    for i in RNG.integers(0, max(1, n - 900), int(d * 46)):
+        k = np.arange(800) / SR
+        y[i:i + 800] += RNG.uniform(.3, 1.1) * np.sin(2 * np.pi * RNG.uniform(1100, 3400) * k) * np.exp(-k * 260)
+    e = np.minimum(1, np.minimum(x / .5, (d - x) / .5))
+    return norm(y * e, .32)
+
+
+def bark():
+    """one short, friendly dog bark"""
+    d = .26
+    x = t_axis(d)
+    f = 430 * np.exp(-x * 3.2) + 90 * np.exp(-((x - .05) / .03) ** 2)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(np.sin(k * ph) * a for k, a in ((1, .7), (2, 1.0), (3, .8), (4, .4), (5, .25)))
+    y = np.tanh(1.6 * y) + .35 * lowpass_sweep(RNG.standard_normal(len(x)), 2600, 1200)
+    return norm(y * np.minimum(1, x / .008) * np.exp(-((x / .15) ** 3)), .6)
+
+
+EFFECTS = {'rain': rain, 'bark': bark, 'whoosh': whoosh, 'swipe': swipe, 'pop': pop, 'tick': tick, 'click': click, 'impact': impact, 'boom': boom,
            'riser': riser, 'sparkle': sparkle, 'chime': chime, 'thud': thud, 'blip': blip, 'pad': pad, 'hum': hum, 'wind': wind,
            'heartbeat': heartbeat, 'steps': steps, 'buzz': buzz, 'notify': notify, 'glitch': glitch, 'camera': camera}
-TAKES_DUR = {'pad', 'hum', 'wind', 'steps'}
+TAKES_DUR = {'rain', 'pad', 'hum', 'wind', 'steps'}
 ENDS_ON_T = {'riser', 'impact', 'boom'}          # these land on the beat: they are placed so they END (or hit) at t
 
 

@@ -23,7 +23,7 @@ const clockText = (h) => { const hh = Math.floor(((h % 24) + 24) % 24), mm = Mat
 let curSetName = 'street', curShadowR = 0, curFar = 0, curHour = 12, curGloom = 0, curPower = 1;
 const gAt = (x, z) => curSetName === 'land' ? landH(x, z) : ((curSetName === 'street' || curSetName === 'wall') && Math.abs(x) < 3.75 && !(curSetName === 'wall' && z < 2.4)) ? -0.22 : 0;
 const cp = new THREE.Vector3(), ct = new THREE.Vector3(), V = (a) => new THREE.Vector3(...a);
-let lastShot = -1;
+let lastShot = -1; const wet0 = FXU.wet.value;
 function camFor(sh, k, t) {
   const c = sh.cam || {}; let from, to, look, lookTo;
   if (c.pov) { const p = c.pov, yaw = (p.yaw || 0) * Math.PI / 180, eye = p.eye || 1.55, pitch = (p.pitch || 0) * Math.PI / 180; const dir = new THREE.Vector3(Math.sin(yaw), 0, -Math.cos(yaw));
@@ -53,7 +53,7 @@ function drawShot(i, t) {
   const fov = camFor(sh, k, t); camera.fov = fov; camera.updateProjectionMatrix();
   cp.x += off; ct.x += off; camera.position.copy(cp); camera.lookAt(ct);
   sky.position.copy(camera.position); stars.position.copy(camera.position);
-  curGloom = sh.gloom ? lerp(sh.gloom[0], sh.gloom[1], smooth(0, 1, clamp(lt / sh.dur, 0, 1))) : 0; curPower = Array.isArray(sh.power) ? lerp(sh.power[0], sh.power[1], clamp((lt - 0.6) / (sh.dur - 1.4), 0, 1)) : sh.power ?? 1; applyTod(hh, new THREE.Vector3(ct.x, 0, ct.z)); FXU.time.value = t;
+  FXU.wet.value = sh.wet ?? wet0; curGloom = sh.gloom ? lerp(sh.gloom[0], sh.gloom[1], smooth(0, 1, clamp(lt / sh.dur, 0, 1))) : 0; curPower = Array.isArray(sh.power) ? lerp(sh.power[0], sh.power[1], clamp((lt - 0.6) / (sh.dur - 1.4), 0, 1)) : sh.power ?? 1; applyTod(hh, new THREE.Vector3(ct.x, 0, ct.z)); FXU.time.value = t;
   camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); FXU.sunV.value.copy(sunDirW).transformDirection(camera.matrixWorldInverse);
   { const sp = cp.clone().addScaledVector(sunDirW, 500).applyMatrix4(camera.matrixWorldInverse), vd = sunDirW.clone().transformDirection(camera.matrixWorldInverse); const facing = clamp(-vd.z * 1.6 + 0.2, 0, 1);
     const clip = sp.clone().applyMatrix4(camera.projectionMatrix); const T0 = todAt(hh); const ru = raysPass.uniforms;
